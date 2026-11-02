@@ -33,8 +33,10 @@ function Header() {
     <Link className="brand" to="/" aria-label="CSEA home">CSEA<span>CEG</span></Link>
     <button className="menu-toggle" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>Menu</button>
     <nav id="main-nav" className={open ? 'nav open' : 'nav'} aria-label="Main navigation">
-      {links}<a href={cookiesUrl}>Cookies’26</a>
+      {links}<a href={cookiesUrl}>Cookies'26</a>
+      <Link className={location.pathname === '/gallery' ? 'active' : ''} to="/gallery" onClick={() => setOpen(false)}>Gallery</Link>
       <Link className={location.pathname === '/former-team' ? 'active' : ''} to="/former-team" onClick={() => setOpen(false)}>Former Team</Link>
+      <a href="https://drive.google.com/drive/folders/1K5URK7ZMEXfmAE0yy2e5qN0xqSfJ8LnL?usp=sharing" target="_blank" rel="noopener noreferrer">Study Materials <span aria-hidden="true">↗</span></a>
       <a href="https://placement.cseaceg.org.in" target="_blank" rel="noopener noreferrer">Placement Experiences <span aria-hidden="true">↗</span></a>
     </nav>
   </header>;
