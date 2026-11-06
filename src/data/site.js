@@ -1,3 +1,27 @@
-export const sections = ['about', 'vision', 'events', 'sponsors', 'team', 'bearers'];;
-export const cookiesUrl = 'https://cookies.cseaceg.org.in/main.html';;
-export const sponsors = ['Bonbloc', 'Motorq', 'Amazon', 'Ninjacart', 'Tesark', 'Collar JobsKart', 'M2P', 'Visa', 'Samsung', 'GeeksforGeeks', 'Freshworks', 'StuCred', 'Log2Base2', 'Groupon', 'Symantec', 'Pando', 'GrabOn', 'Gigamon'];;
+export const sections = ['about', 'vision', 'events', 'sponsors', 'team', 'bearers'];
+export const cookiesUrl = 'https://cookies.cseaceg.org.in';
+export const sponsors = [
+  { name: 'Bonbloc', logo: '/logos/BONbLOC.png' },
+  { name: 'Motorq', logo: '/logos/motorq1.png' },
+  { name: 'Amazon', logo: '/logos/amazon.png' },
+  { name: 'Ninjacart', logo: '/logos/ninja_cart.png' },
+  { name: 'Tesark', logo: '/logos/TESARKTech.png' },
+  { name: 'Collar JobsKart', logo: '/logos/Collar.png' },
+  { name: 'M2P', logo: '/logos/m2p-n.png' },
+  { name: 'Visa', logo: '/logos/visa.png' },
+  { name: 'Samsung', logo: '/logos/samsung.jpg' },
+  { name: 'GeeksforGeeks', logo: '/logos/geeksforgeeks.jpg' },
+  { name: 'Freshworks', logo: '/logos/freshworks.png' },
+  { name: 'StuCred', logo: '/logos/stucred.png' },
+  { name: 'Log2Base2', logo: '/logos/log2base2.jpg' },
+  { name: 'Groupon', logo: '/logos/groupon.png' },
+  { name: 'Symantec', logo: '/logos/symantec.png' },
+  { name: 'Pando', logo: '/logos/Pando_Logo.jpg' },
+  { name: 'GrabOn', logo: '/logos/grabon.png' },
+  { name: 'Gigamon', logo: '/logos/gigamon-logo.png' },
+  { name: 'Wekancode', logo: '/logos/wekancode1.jpg' },
+  { name: 'Appian', logo: '/logos/Appian_Logo.svg.png' },
+  { name: 'Spritle', logo: '/logos/spritle.png' },
+  { name: 'Magoosh', logo: '/logos/magoosh.png' },
+  { name: 'Kissflow', logo: '/logos/kissflow.png' },
+];

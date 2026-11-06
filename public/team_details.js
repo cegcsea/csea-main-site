@@ -7,15 +7,15 @@ const team = [
     },
     {
         id: 2,
-        name: "Dr. S. Chitrakala",
+        name: "Dr. V. Vetriselvi",
         designation: "President",
-        imgUrl: "/Team 2024-2025/president.png"
+        imgUrl: "/Team 2025-2026/president.jpg"
     },
     {
         id: 3,
-        name: "Ms. M. S. Karthika Devi",
+        name: "Dr. P. Velvizhy",
         designation: "Treasurer",
-        imgUrl: "/Team 2024-2025/treasurer.jpg"
+        imgUrl: "/Team 2025-2026/treasurer.jpg"
     }
 ]
 export default team;

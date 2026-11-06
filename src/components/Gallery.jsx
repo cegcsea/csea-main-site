@@ -23,7 +23,7 @@ function Gallery() {
   };
   return <section id="gallery" className="section"><SectionTitle>Gallery</SectionTitle>
     <div className="tabs" role="tablist" aria-label="Gallery years">{galleryYears.map((item, index) => <button role="tab" aria-selected={year === index} className={year === index ? 'selected' : ''} key={item.label} onClick={() => chooseYear(index)}>{item.label}</button>)}</div>
-    {galleryYears[year].groups.map((group) => <section className="gallery-group" key={group.title}><h3 className="gallery-heading">{group.title}</h3><div className="grid gallery">{group.files.map((file, index) => <img className={index === 0 ? 'wide' : ''} key={file} src={`/${group.folder}/${file}`} alt={`${group.title} event photo ${index + 1}`} loading="lazy" />)}</div></section>)}
+    {galleryYears[year].groups.map((group) => <section className="gallery-group" key={group.title}><h3 className="gallery-heading">{group.title}</h3><div className="grid gallery">{group.files.map((file, index) => <img className={index === 0 ? 'wide' : ''} key={file} src={`/${group.folder}/${file}`} alt={`${group.title} event photo ${index + 1}`} loading="lazy" decoding="async" fetchPriority="low" />)}</div></section>)}
   </section>;
 }
 export default Gallery;

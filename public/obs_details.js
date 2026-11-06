@@ -1,220 +1,269 @@
 const obs = [
-    {
-        id: 1,
-        name: "Sunil Kumar S",
-        linkedin: "https://www.linkedin.com/in/sunilsk17",
-        designation: "Chairperson",
-        imgUrl: "/Team 2024-2025/Sunil Kumar.jpg"
-    },
-    {
-        id: 2,
-        name: "Smrithi Prakash",
-        linkedin: "http://www.linkedin.com/in/smrithi-prakash-b2962a282",
-        designation: "Chairperson",
-        imgUrl: "/Team 2024-2025/Smrithi.jpeg"
-    },
-    {
-        id: 3,
-        name: "Padmasharan B",
-        linkedin: "https://www.linkedin.com/in/padmasharan-b-9b117122a",
-        designation: "Vice Chairperson",
-        imgUrl: "/Team 2024-2025/Padmasharan.jpg"
-    },
-    {
-        id: 4,
-        name: "Varsha B",
-        linkedin: "https://linkedin.com/in/varshacse",
-        designation: "Vice Chairperson",
-        imgUrl: "/Team 2024-2025/Varsha.jpeg"
-    },
-    {
-        id: 5,
-        name: "Nikhil Prasanna A",
-        linkedin: "https://www.linkedin.com/in/nikhil03a/",
-        designation: "General Secretary",
-        imgUrl: "/Team 2024-2025/Nikhil Prasanna.jpg"
-    },
-    {
-        id: 6,
-        name: "Arunprabhu U S",
-        linkedin: "https://www.linkedin.com/in/arun-prabhu-0a7023289",
-        designation: "Secretary - Contents",
-        imgUrl: "/Team 2024-2025/Arun Prabhu.jpg"
-    },
-    {
-        id: 7,
-        name: "Krithivarsha I",
-        linkedin: "https://www.linkedin.com/in/krithivarsha-ilamparithi",
-        designation: "Secretary - Contents",
-        imgUrl: "/Team 2024-2025/Krithivarsha.jpg"
-    },
-    {
-        id: 8,
-        name: "Poojaa S",
-        linkedin: "https://www.linkedin.com/in/poojaa-s/",
-        designation: "Secretary - Courses",
-        imgUrl: "/Team 2024-2025/Poojaa.jpeg"
-    },
-    {
-        id: 9,
-        name: "Ragul S",
-        linkedin: "https://www.linkedin.com/in/ragul-s-301b40252/",
-        designation: "Secretary - Courses",
-        imgUrl: "/Team 2024-2025/Ragul.jpg"
-    },
-    {
-        id: 10,
-        name: "Muthuramalakshmi K I",
-        linkedin: "https://linkedin.com/in/muthuramalakshmi-k-i-20727b280",
-        designation: "Secretary - Design",
-        imgUrl: "/Team 2024-2025/Muthuramalakshmi.jpg"
-    },
-    {
-        id: 11,
-        name: "Valarmathi B",
-        linkedin: "https://www.linkedin.com/in/valarmathi-b-1b2286227/",
-        designation: "Secretary - Design",
-        imgUrl: "/Team 2024-2025/Valarmathi.jpg"
-    },
-    {
-        id: 12,
-        name: "Vikneswaran M",
-        linkedin: "http://www.linkedin.com/in/vikneswaran-murugan-9bbb2326a",
-        designation: "Secretary - Design",
-        imgUrl: "/Team 2024-2025/Vikneshwaran.jpeg"
-    },
-    {
-        id: 13,
-        name: "Ajai Krishna T S",
-        linkedin: "https://www.linkedin.com/in/ajai-krishna-t-s-4b3508243",
-        designation: "Secretary - Events",
-        imgUrl: "/Team 2024-2025/Ajai Krishna.jpg"
-    },
-    {
-        id: 14,
-        name: "Dinesh Sundarrajan",
-        linkedin: "https://www.linkedin.com/in/dineshsunraj/",
-        designation: "Secretary - Events",
-        imgUrl: "/Team 2024-2025/Dinesh.jpg"
-    },
-    {
-        id: 15,
-        name: "Harini S",
-        linkedin: "https://www.linkedin.com/in/harinisaravanavel",
-        designation: "Secretary - Events",
-        imgUrl: "/Team 2024-2025/Harini.jpg"
-    },
-    {
-        id: 16,
-        name: "Infancy P",
-        linkedin: "https://www.linkedin.com/in/infancy-pio-96bb20224",
-        designation: "Secretary - Events",
-        imgUrl: "/Team 2024-2025/Infancy.jpg"
-    },
-    {
-        id: 17,
-        name: "Amritha R",
-        linkedin: "https://www.linkedin.com/in/amritha-r-727b96287/",
-        designation: "Secretary - HR & Hospitality",
-        imgUrl: "/Team 2024-2025/Amritha.jpg"
-    },
-    {
-        id: 18,
-        name: "Harrin Viknesh S",
-        linkedin: "https://www.linkedin.com/in/harrin-viknesh-367a65227",
-        designation: "Secretary - HR & Hospitality",
-        imgUrl: "/Team 2024-2025/Harrin Viknesh.jpg"
-    },
-    {
-        id: 19,
-        name: "Yalini U",
-        linkedin: "http://linkedin.com/in/yalini-uthayakumar-198389284",
-        designation: "Secretary - HR & Hospitality",
-        imgUrl: "/Team 2024-2025/Yalini.jpg"
-    },
-    {
-        id: 20,
-        name: "Nithyasree J",
-        linkedin: "https://www.linkedin.com/in/j-nithyasree/",
-        designation: "Secretary - Industrial Relations",
-        imgUrl: "/Team 2024-2025/Nithyasree.jpg"
-    },
-    {
-        id: 21,
-        name: "Parthiban R",
-        linkedin: "https://www.linkedin.com/in/parthiban-r-92724a225",
-        designation: "Secretary - Industrial Relations",
-        imgUrl: "/Team 2024-2025/Parthiban.jpeg"
-    },
-    {
-        id: 22,
-        name: "Atchudhan N",
-        linkedin: "https://www.linkedin.com/in/atchudhan-n-23163436a",
-        designation: "Secretary - Logistics",
-        imgUrl: "/Team 2024-2025/Atchudhan.jpg"
-    },
-    {
-        id: 23,
-        name: "Sudeep R",
-        linkedin: "https://www.linkedin.com/in/sudeep72",
-        designation: "Secretary - Logistics",
-        imgUrl: "/Team 2024-2025/Sudeep.jpg"
-    },
-    {
-        id: 24,
-        name: "Sujay S",
-        linkedin: "https://www.linkedin.com/in/sujay-s-283120281",
-        designation: "Secretary - Logistics",
-        imgUrl: "/Team 2024-2025/Sujay.jpg"
-    },
-    {
-        id: 25,
-        name: "Harish Kummar K G S",
-        linkedin: "https://www.linkedin.com/in/harish-kummar-k-g-s/",
-        designation: "Secretary - Marketing & Media",
-        imgUrl: "/Team 2024-2025/Harish Kummar.png"
-    },
-    {
-        id: 26,
-        name: "Pavithra Devi K",
-        linkedin: "https://www.linkedin.com/in/pavithra-devi-karthikeyan",
-        designation: "Secretary - Marketing & Media",
-        imgUrl: "/Team 2024-2025/Pavithra Devi.jpeg"
-    },
-    {
-        id: 27,
-        name: "Subasini J",
-        linkedin: "https://www.linkedin.com/in/subasini-jaganathan",
-        designation: "Secretary - Marketing & Media",
-        imgUrl: "/Team 2024-2025/Subasini.jpg"
-    },
-    {
-        id: 28,
-        name: "Tharani A",
-        linkedin: "https://www.linkedin.com/in/tharani-arumugam",
-        designation: "Secretary - Marketing & Media",
-        imgUrl: "/Team 2024-2025/Tharani.jpg"
-    },
-    {
-        id: 29,
-        name: "Puvis K",
-        linkedin: "https://www.linkedin.com/in/puvis/",
-        designation: "Quality Assurance and Control",
-        imgUrl: "/Team 2024-2025/Puvis.JPG"
-    },
-    {
-        id: 30,
-        name: "Mohanraj M",
-        linkedin: "https://www.linkedin.com/in/mohanraj-m-618902253/",
-        designation: "Secretary - Tech",
-        imgUrl: "/Team 2024-2025/Mohanraj.jpeg"
-    },
-    {
-        id: 31,
-        name: "Selva Rathinam M",
-        linkedin: "https://www.linkedin.com/in/selvarathinam-m/",
-        designation: "Secretary - Tech",
-        imgUrl: "/Team 2024-2025/Selva Rathinam.JPG"
-    }
-]
+  {
+    id: 1,
+    name: "Jaison Jecinth Vincent",
+    linkedin: "https://www.linkedin.com/in/jaison-jecinth-vincent-576633297/",
+    designation: "Chairperson",
+    imgUrl: "/Team 2026-2027/Jaison.jpeg",
+  },
+  {
+    id: 2,
+    name: "Varsha S",
+    linkedin: "https://www.linkedin.com/in/varsha-santhanam/",
+    designation: "Chairperson",
+    imgUrl: "/Team 2026-2027/Varsha Santhanam - Varsha Santhanam.jpeg",
+  },
+  {
+    id: 3,
+    name: "Dhanush T",
+    linkedin: "https://www.linkedin.com/in/dhanusht7",
+    designation: "Vice Chairperson",
+    imgUrl: "/Team 2026-2027/Dhanush T - Dhanush.jpeg",
+  },
+  {
+    id: 4,
+    name: "Nethra B",
+    linkedin: "https://www.linkedin.com/in/nethra-balan-8217a62b9/",
+    designation: "Vice Chairperson",
+    imgUrl: "/Team 2026-2027/Nethra B - Photo - Nethra Balan.jpg",
+  },
+  {
+    id: 5,
+    name: "Roopa Varshni R",
+    linkedin: "https://www.linkedin.com/in/roopa-varshni-23bb6b291/",
+    designation: "General Secretary",
+    imgUrl: "/Team 2026-2027/RoopaVarshni - Roopa Varshni R.jpg",
+  },
+  {
+    id: 6,
+    name: "Harsika Vetrivel",
+    linkedin: "https://www.linkedin.com/in/harsikavetrivel88",
+    designation: "Secretary - Contents",
+    imgUrl: "/Team 2026-2027/Harsika Vetrivel - Harsika Vetrivel.jpeg",
+  },
+  {
+    id: 7,
+    name: "Joshika Shree V",
+    linkedin: "https://www.linkedin.com/in/joshika-shree-v-1909b5321",
+    designation: "Secretary - Contents",
+    imgUrl: "/Team 2026-2027/joshikashree - Joshika Shree.jpg",
+  },
+  {
+    id: 8,
+    name: "Santhakumar S",
+    linkedin: "#",
+    designation: "Secretary - Contents",
+    imgUrl: "/Team 2026-2027/santhakumar.png",
+  },
+  {
+    id: 9,
+    name: "Trinesh G",
+    linkedin: "https://www.linkedin.com/in/trinesh-g-59370a344/",
+    designation: "Secretary - Courses",
+    imgUrl: "/Team 2026-2027/TRINESH G - Trinesh Gurunathan.jpeg",
+  },
+  {
+    id: 10,
+    name: "Suriya Senthilkumar",
+    linkedin: "https://www.linkedin.com/in/suriya-senthilkumar-63256628b",
+    designation: "Secretary - Courses",
+    imgUrl: "/Team 2026-2027/Suriya_senthilkumar - Suriya Senthilkumar_.jpg",
+  },
+  {
+    id: 11,
+    name: "Marushika Manohar",
+    linkedin: "https://www.linkedin.com/in/marushika-manohar/",
+    designation: "Secretary - Courses",
+    imgUrl: "/Team 2026-2027/Marushika_Manohar - Marushika Manohar.jpeg",
+  },
+  {
+    id: 12,
+    name: "Sriram T",
+    linkedin: "https://www.linkedin.com/in/sriramt7",
+    designation: "Secretary - Courses",
+    imgUrl: "/Team 2026-2027/Sriram - Sriram Thilagar.jpeg",
+  },
+  {
+    id: 13,
+    name: "Sri Pramod Y",
+    linkedin: "https://www.linkedin.com/in/sripramod/",
+    designation: "Secretary - Courses",
+    imgUrl: "/Team 2026-2027/Sripramod.jpeg",
+  },
+  {
+    id: 14,
+    name: "Siva Sankar S",
+    linkedin: "https://www.linkedin.com/in/siva-sankar-909b52293/",
+    designation: "Secretary - Design",
+    imgUrl: "/Team 2026-2027/Siva_Photo_Red - Siva Sankar.png",
+  },
+  {
+    id: 15,
+    name: "Srisivanandana U",
+    linkedin: "https://www.linkedin.com/in/srisivanandana-umaiyorupagam-287249369",
+    designation: "Secretary - Design",
+    imgUrl: "/Team 2026-2027/Srisivanandana - Srisivanandana Srisivanandana_.jpg",
+  },
+  {
+    id: 16,
+    name: "Jenny Alice",
+    linkedin: "https://www.linkedin.com/in/jenny-alice-n-808429298/",
+    designation: "Secretary - Design",
+    imgUrl: "/Team 2026-2027/Jenny Alice.jpeg",
+  },
+  {
+    id: 17,
+    name: "Pradeep Balaji T",
+    linkedin: "https://www.linkedin.com/in/pradeep-balaji-b70b55307",
+    designation: "Secretary - Events",
+    imgUrl: "/Team 2026-2027/PradeepBalaji - Pradeepbalaji.jpeg",
+  },
+  {
+    id: 18,
+    name: "Sanjay Kumaran S",
+    linkedin: "https://www.linkedin.com/in/sanjay-kumaran-s-922441292/",
+    designation: "Secretary - Events",
+    imgUrl: "/Team 2026-2027/SanjayKumaran_S - Sanjay Kumaran S.png",
+  },
+  {
+    id: 19,
+    name: "Balaji Tamilselvan",
+    linkedin: "https://www.linkedin.com/in/balaji-tamilselvan-b26105344/",
+    designation: "Secretary - Events",
+    imgUrl: "/Team 2026-2027/Balaji_.jpeg",
+  },
+  {
+    id: 20,
+    name: "Vidhya Lakshmi",
+    linkedin: "https://www.linkedin.com/in/vidhya-lakshmi-t-034628338/",
+    designation: "Secretary - Events",
+    imgUrl: "/Team 2026-2027/Vidhya Lakshmi.jpeg",
+  },
+  {
+    id: 21,
+    name: "Falina M",
+    linkedin: "https://linkedin.com/in/falina-mohamed-sulthan-525461297/",
+    designation: "Secretary - HR & Hospitality",
+    imgUrl: "/Team 2026-2027/WhatsApp Image 2026-07-28 at 10.57.01 PM - Falina M.jpeg",
+  },
+  {
+    id: 22,
+    name: "Tharunkkumar V",
+    linkedin: "https://www.linkedin.com/in/tharunkkumar-v/",
+    designation: "Secretary - HR & Hospitality",
+    imgUrl: "/Team 2026-2027/Tharunkkumar V - Tharunkkumar V.jpeg",
+  },
+  {
+    id: 23,
+    name: "Shibani Selvakumar",
+    linkedin: "https://www.linkedin.com/in/shibaniselvakumar/",
+    designation: "Secretary - HR & Hospitality",
+    imgUrl: "/Team 2026-2027/Shibani Selvakumar.jpeg",
+  },
+  {
+    id: 24,
+    name: "Deepak R",
+    linkedin: "https://www.linkedin.com/in/deepakraj007",
+    designation: "Secretary - Industrial Relations",
+    imgUrl: "/Team 2026-2027/Deepak.png",
+  },
+  {
+    id: 25,
+    name: "Dhinesh Babu C M",
+    linkedin: "https://www.linkedin.com/in/dhinesh-babu-3b782628a/",
+    designation: "Secretary - Industrial Relations",
+    imgUrl: "/Team 2026-2027/20260307_164407 - Dhinesh Manikandan.jpg",
+  },
+  {
+    id: 26,
+    name: "Keerthana Kathirvel",
+    linkedin: "https://www.linkedin.com/in/keerthana-kathirvel-668636379",
+    designation: "Secretary - Industrial Relations",
+    imgUrl: "/Team 2026-2027/Keerthana Kathirvel - keet kat.jpeg",
+  },
+  {
+    id: 27,
+    name: "Hari Prakash R",
+    linkedin: "https://www.linkedin.com/in/prakash-r-450ab0410",
+    designation: "Secretary - Logistics",
+    imgUrl: "/Team 2026-2027/Hari Prakash R - Prakash.jpeg",
+  },
+  {
+    id: 28,
+    name: "Sundara Mahaa Raja B",
+    linkedin: "https://www.linkedin.com/in/sundara-mahaa-raja-9128b6377",
+    designation: "Secretary - Logistics",
+    imgUrl: "/Team 2026-2027/IMG_20260801_235651 - Sundara Mahaa Raja_.jpg",
+  },
+  {
+    id: 29,
+    name: "Hemananth R",
+    linkedin: "https://www.linkedin.com/in/hemananth-r-59b9582a8/",
+    designation: "Secretary - Logistics",
+    imgUrl: "/Team 2026-2027/Hemananth_.jpeg",
+  },
+  {
+    id: 30,
+    name: "Sachin K",
+    linkedin: "https://www.linkedin.com/in/sachin-karthikeyan-851493336/",
+    designation: "Secretary - Marketing & Media",
+    imgUrl: "/Team 2026-2027/Sachin Sachin_.png",
+  },
+  {
+    id: 31,
+    name: "Raamji",
+    linkedin: "https://www.linkedin.com/in/ramanujam-murugan-617a59320",
+    designation: "Secretary - Marketing & Media",
+    imgUrl: "/Team 2026-2027/IMG_6260 - Raamji Murugan.jpeg",
+  },
+  {
+    id: 32,
+    name: "Nishal S",
+    linkedin: "https://www.linkedin.com/in/nishal17/",
+    designation: "Secretary - Marketing & Media",
+    imgUrl: "/Team 2026-2027/Nishal.jpeg",
+  },
+  {
+    id: 33,
+    name: "Saravana Kumar",
+    linkedin: "https://www.linkedin.com/in/saravanakumar7447/",
+    designation: "Secretary - Marketing & Media",
+    imgUrl: "/Team 2026-2027/Saravana.jpeg",
+  },
+  {
+    id: 34,
+    name: "Abirami",
+    linkedin: "https://www.linkedin.com/in/abirami-ramanathan-70752128",
+    designation: "Quality Assurance and Control",
+    imgUrl: "/Team 2026-2027/Abirami-pic - Abirami.jpg",
+  },
+  {
+    id: 35,
+    name: "Vishva Pranav",
+    linkedin: "https://www.linkedin.com/in/vishva-pranav-048003280",
+    designation: "Quality Assurance and Control",
+    imgUrl: "/Team 2026-2027/VishvaPranav - Vishva Pranav_.jpg",
+  },
+  {
+    id: 36,
+    name: "Shevaani A",
+    linkedin: "https://www.linkedin.com/in/shevaani-arun-12aa2828b/",
+    designation: "Secretary - Tech",
+    imgUrl: "/Team 2026-2027/Shevaani - Shevaani Arun.jpeg",
+  },
+  {
+    id: 37,
+    name: "Siva Sanjay S",
+    linkedin: "https://www.linkedin.com/in/siva-sanjay-s-3114762a6",
+    designation: "Secretary - Tech",
+    imgUrl: "/Team 2026-2027/Siva_Sanjay - Siva Sanjay S.jpg",
+  },
+  {
+    id: 38,
+    name: "Amish Godson P",
+    linkedin: "https://www.linkedin.com/in/amishgodson",
+    designation: "Secretary - Community Development",
+    imgUrl: "/Team 2026-2027/AMISH_GODSON_P_PHOTO - Nanthan Da_.jpg",
+  },
+];
 export default obs;
