@@ -6,7 +6,7 @@ import PeopleCarousel from '../components/PeopleCarousel.jsx';
 import './Home.css';
 function Home() {
   return <main>
-    <section className="hero"><div className="hero-copy"><p className="eyebrow">Welcome to</p><h1>CSEA</h1><p>Computer Science and Engineering Association</p><p>College of Engineering Guindy</p><a className="button" href="#events">Explore events</a></div><img src="/assets/csea.png" alt="CSEA logo" width="180" height="130" fetchPriority="high" decoding="async" /></section>
+    
     <section id="about" className="section"><SectionTitle>About</SectionTitle><p className="lead">The Computer Science and Engineering Association (CSEA) of College of Engineering Guindy is an association with a legacy of more than 35 years, established for the primary goal of &ldquo;Knowledge Advancement&rdquo;. Being the brainchild of Department of Computer Science and Engineering (DCSE) of CEG, one of the oldest engineering colleges of the country, the association ensures that the role of technocrats and specialists in various industries is implied. It extends to develop and promote the progression of Computer Science and technologies to its students as well as the members of the global community through its rich alumni support. Comprising students and faculty, CSEA is one of the most active Engineering Associations in the city.</p><div className="grid pillars">{[['code.jpg', 'We Code'], ['create.jpg', 'We Create'], ['learn.jpg', 'We Learn'], ['teach.jpg', 'We Teach']].map(([file, title]) => <article className="card pillar" key={title}><img src={`/assets/${file}`} alt={title} width="200" height="200" loading="lazy" /><b>{title}</b></article>)}</div></section>
     <section id="vision" className="section"><SectionTitle>Vision</SectionTitle><div className="grid thirds">{[
       'Engineering being a rewarding career, CSEA thrives to provide updated resources and a highly developed structure that facilitates an interactive environment for the students and the faculty.',
@@ -27,3 +27,4 @@ function Home() {
   </main>;
 }
 export default Home;
+
