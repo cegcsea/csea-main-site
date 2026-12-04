@@ -3,6 +3,8 @@ import bearers from '../data/bearers.js';
 import { sponsors } from '../data/site.js';
 import SectionTitle from '../components/SectionTitle.jsx';
 import PeopleCarousel from '../components/PeopleCarousel.jsx';
+import CircularCarousel from '../components/CircularCarousel.jsx';
+import OfficeBearersGallery from '../components/OfficeBearersGallery.jsx';
 import './Home.css';
 function Home() {
   return <main>
@@ -21,9 +23,9 @@ function Home() {
       ['FRESHERS\u2019 DAY', 'A welcome to new students', 'The Freshers Day is an event conducted every year in January, to welcome new students into the department with a variety of fun and creative events that unleashes the knack of the students in various aspects. This event seeks to kick-start the relationship between junior and seniors, where the seniors provide a heartwarming welcome to the juniors and aspire to start working and learning with them. Piloting the interactive environment of seniors and juniors, it paves way for the juniors to explore themselves and unwrap their potential.', ''],
       ['ALUMNI MEET', 'An annual alumni gathering', 'The alumni meet conducted every year in December, is an event where the alumni of the department come together to promote and foster interaction amongst the alumni and the students. The event ushers communication between Students and alumni by directing them into multiple groups and a variety of fun and creative events follow where they work together. The alumni share their experiences which guide the students about the opportunities in industries and various other aspects in the real world. They also bring up various fruitful opportunities to the association.', ''],
     ].map(([name, subtitle, copy, image]) => <article className="card event" key={name}>{image && <img src={`/assets/${image}`} alt={`${name} logo`} loading="lazy" />}<h3>{name}</h3><small>{subtitle}</small><p>{copy}</p></article>)}</div></section>
-    <section id="sponsors" className="section"><SectionTitle>Our Sponsors</SectionTitle><div className="grid sponsors">{sponsors.map((sponsor) => <div className="card sponsor" key={sponsor.name}><div className="sponsor-logo"><img src={sponsor.logo} alt={`${sponsor.name} logo`} loading="lazy" decoding="async" /></div><p className="sponsor-name">{sponsor.name}</p></div>)}</div></section>
+    <section id="sponsors" className="section"><SectionTitle>Our Sponsors</SectionTitle><div className="sponsor-carousel-wrap"><CircularCarousel items={sponsors.map((sponsor) => ({ src: sponsor.logo, alt: `${sponsor.name} logo`, title: sponsor.name }))} preset="cylinder" intro="rise" cardWidth={190} aspectRatio={166 / 110} curve={0} gap={18} speed={11} captions={false} depthFade={0} fadeColor="#F8F1E4" innerShade={0} className="sponsor-carousel" /></div></section>
     <section id="team" className="section"><SectionTitle>Team</SectionTitle><PeopleCarousel data={team} /></section>
-    <section id="bearers" className="section"><span id="obs" className="anchor-alias" aria-hidden="true" /><SectionTitle>Office Bearers</SectionTitle><PeopleCarousel data={bearers} linked /></section>
+    <section id="bearers" className="section"><span id="obs" className="anchor-alias" aria-hidden="true" /><SectionTitle>Office Bearers</SectionTitle><OfficeBearersGallery data={bearers} /></section>
   </main>;
 }
 export default Home;

@@ -1,0 +1,56 @@
+.rotating-text {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.rotating-text--highlight {
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.1em 0.28em;
+  border: 2px solid #111;
+  background: var(--rotating-highlight, #7B1E3A);
+  color: #fff;
+  box-shadow: 4px 4px 0 #111;
+}
+
+.rotating-text__word {
+  display: inline-flex;
+  overflow: hidden;
+  padding: 0.04em 0 0.12em;
+}
+
+.rotating-text__letter {
+  display: inline-block;
+  white-space: pre;
+}
+
+.rotating-text__word.is-entering .rotating-text__letter {
+  animation: rotating-text-slide-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--letter-delay, 0s);
+}
+
+.rotating-text__word.is-leaving .rotating-text__letter {
+  animation: rotating-text-slide-out 0.28s cubic-bezier(0.55, 0, 1, 0.45) both;
+  animation-delay: var(--letter-delay, 0s);
+}
+
+@keyframes rotating-text-slide-up {
+  from { transform: translateY(110%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes rotating-text-slide-out {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotating-text__word.is-entering .rotating-text__letter,
+  .rotating-text__word.is-leaving .rotating-text__letter {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}

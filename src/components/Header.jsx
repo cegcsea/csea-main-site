@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { sections, cookiesUrl } from '../data/site.js';
+import DepthText from './DepthText.jsx';
 import './Header.css';
 
 const nodes = [
@@ -28,7 +29,23 @@ const points = { csea: [14, 49], ...Object.fromEntries(nodes.map((node) => [node
 
 function Header() {
   const [active, setActive] = useState('');
+  const [pointer, setPointer] = useState(null);
   const location = useLocation();
+
+  const updateMagnification = (event) => {
+    if (event.pointerType === 'touch') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    setPointer({ x: event.clientX - rect.left, y: event.clientY - rect.top, width: rect.width, height: rect.height });
+  };
+  const magnificationAt = ([x, y]) => {
+    if (!pointer) return 1;
+    const dx = (x / 100) * pointer.width - pointer.x;
+    const dy = (y / 100) * pointer.height - pointer.y;
+    const radius = Math.max(100, Math.min(220, pointer.width * 0.2));
+    const reach = Math.min(Math.hypot(dx, dy) / radius, 1);
+    const falloff = Math.cos((reach * Math.PI) / 2) ** 2;
+    return Number((1 + 0.36 * falloff).toFixed(3));
+  };
 
   useEffect(() => {
     if (location.pathname !== '/') return undefined;
@@ -42,12 +59,12 @@ function Header() {
 
   const onHome = location.pathname === '/';
   return <header className={`network-header${onHome ? ' home-network-layout' : ''}`}>
-    {onHome && <div className="welcome-panel"><div className="hero-copy"><p className="eyebrow">Welcome to</p><h1>CSEA</h1><p>Computer Science and Engineering Association</p><p>College of Engineering Guindy</p><a className="button" href="#events">Explore events</a></div></div>}
-    <nav className="network-nav" aria-label="Main navigation">
+    {onHome && <div className="welcome-panel"><div className="hero-copy"><p className="eyebrow">Welcome to</p><h1><DepthText text="CSEA" faceColor="#7B1E3A" layers={34} depth={4.5} depthColor="#FFFFFF" extrusionColor="#7B1E3A" gradientDepth={false} hoverPush={0.5} float={false} tilt={7.5} pointerTracking smoothing={0.14} perspective={900} autoOrbit orbitSpeed={0.35} fontSize="clamp(3rem,12vw,7rem)" fontWeight={900} shadow outline={false} intro className="welcome-csea-ink" /></h1><p>Computer Science and Engineering Association</p><p>College of Engineering Guindy</p><a className="button" href="#events">Explore events</a></div></div>}
+    <nav className="network-nav" aria-label="Main navigation" onPointerMove={updateMagnification} onPointerLeave={() => setPointer(null)}>
       <svg className="network-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {edges.map(([from, to]) => <line key={`${from}-${to}`} x1={points[from][0]} y1={points[from][1]} x2={points[to][0]} y2={points[to][1]} />)}
       </svg>
-      <Link className="network-center" to="/" aria-label="CSEA home"><span>CSEA</span><small>CEG</small></Link>
+      <Link className="network-center" style={{ "--node-scale": magnificationAt(points.csea) }} to="/" aria-label="CSEA home"><span>CSEA</span><small>CEG</small></Link>
       {nodes.map((node) => {
         const label = node.external
           ? <a href={node.href} target="_blank" rel="noopener noreferrer">{node.label}</a>
@@ -59,9 +76,22 @@ function Header() {
                 ? <Link to="/former-team">{node.label}</Link>
                 : <a href={node.href} onClick={() => setActive(node.href.slice(2))}>{node.label}</a>;
         const isActive = (node.href.startsWith('/#') && location.pathname === '/' && active === node.href.slice(2)) || (node.href === '/gallery' && location.pathname === '/gallery') || (node.href === '/former-team' && location.pathname === '/former-team');
-        return <div key={node.id} className={`network-node ${node.kind}${isActive ? ' active' : ''}`} style={{ '--x': `${node.x}%`, '--y': `${node.y}%` }}>{label}</div>;
+        return <div key={node.id} className={`network-node ${node.kind}${isActive ? ' active' : ''}`} style={{ '--x': `${node.x}%`, '--y': `${node.y}%`, '--node-scale': magnificationAt(points[node.id]) }}>{label}</div>;
       })}
     </nav>
   </header>;
 }
 export default Header;
+
+
+
+
+
+
+
+
+
+
+
+
+
