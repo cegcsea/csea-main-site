@@ -1,1 +1,30 @@
-.gallery img{aspect-ratio:4/3}.tabs button{touch-action:manipulation}
+.gallery img {
+  aspect-ratio: 4 / 3;
+}
+
+.tabs button {
+  touch-action: manipulation;
+}
+
+.gallery-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.gallery-filters .tabs {
+  margin-bottom: 0;
+}
+
+.tabs--events button {
+  font-size: 13.5px;
+  padding: 6px 12px;
+}
+
+.gallery-bounce-wrap {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 16px 0;
+}
