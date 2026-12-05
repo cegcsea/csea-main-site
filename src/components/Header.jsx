@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { sections, cookiesUrl } from '../data/site.js';
 import DepthText from './DepthText.jsx';
+import TextLoop from './TextLoop.jsx';
 import './Header.css';
 
 const nodes = [
@@ -58,7 +59,8 @@ function Header() {
   }, [location.pathname]);
 
   const onHome = location.pathname === '/';
-  return <header className={`network-header${onHome ? ' home-network-layout' : ''}`}>
+  return <>
+  <header className={`network-header${onHome ? ' home-network-layout' : ''}`}>
     {onHome && <div className="welcome-panel"><div className="hero-copy"><p className="eyebrow">Welcome to</p><h1><DepthText text="CSEA" faceColor="#7B1E3A" layers={34} depth={4.5} depthColor="#FFFFFF" extrusionColor="#7B1E3A" gradientDepth={false} hoverPush={0.5} float={false} tilt={7.5} pointerTracking smoothing={0.14} perspective={900} autoOrbit orbitSpeed={0.35} fontSize="clamp(3rem,12vw,7rem)" fontWeight={900} shadow outline={false} intro className="welcome-csea-ink" /></h1><p>Computer Science and Engineering Association</p><p>College of Engineering Guindy</p><a className="button" href="#events">Explore events</a></div></div>}
     <nav className="network-nav" aria-label="Main navigation" onPointerMove={updateMagnification} onPointerLeave={() => setPointer(null)}>
       <svg className="network-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -79,7 +81,33 @@ function Header() {
         return <div key={node.id} className={`network-node ${node.kind}${isActive ? ' active' : ''}`} style={{ '--x': `${node.x}%`, '--y': `${node.y}%`, '--node-scale': magnificationAt(points[node.id]) }}>{label}</div>;
       })}
     </nav>
-  </header>;
+  </header>
+  <div className="network-divider">
+    <TextLoop
+      text="we code ✦ we create ✦ we learn ✦ we teach"
+      shape="wave"
+      speed={60}
+      direction="forward"
+      separator="✦"
+      curviness={36}
+      tilt={0}
+      fontSize={15}
+      fontWeight={800}
+      letterSpacing={2}
+      uppercase={false}
+      ribbon
+      ribbonColor="#7B1E3A"
+      ribbonWidth={37.5}
+      edgeFade={0}
+      cross={false}
+      crossAngle={16}
+      draggable={false}
+      scrollBoost={0}
+      outline={false}
+      pauseOnHover
+    />
+  </div>
+  </>;
 }
 export default Header;
 
