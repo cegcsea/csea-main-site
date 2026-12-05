@@ -5,7 +5,6 @@ import SectionTitle from '../components/SectionTitle.jsx';
 import CircularCarousel from '../components/CircularCarousel.jsx';
 import OfficeBearersGallery from '../components/OfficeBearersGallery.jsx';
 import HoloCard from '../components/HoloCard.jsx';
-import FlipCard from '../components/FlipCard.jsx';
 import RefineFrame from '../components/RefineFrame.jsx';
 import PixelSwap from '../components/PixelSwap.jsx';
 import './Home.css';
@@ -94,27 +93,7 @@ function Home() {
       </HoloCard>
     ))}</div></section>
     <section id="sponsors" className="section"><SectionTitle>Our Sponsors</SectionTitle><div className="sponsor-carousel-wrap"><CircularCarousel items={sponsors.map((sponsor) => ({ src: sponsor.logo, alt: `${sponsor.name} logo`, title: sponsor.name }))} preset="cylinder" intro="rise" cardWidth={190} aspectRatio={166 / 110} curve={0} gap={18} speed={11} captions={false} depthFade={0} fadeColor="#F8F1E4" innerShade={0} className="sponsor-carousel" /></div></section>
-    <section id="team" className="section"><SectionTitle>Team</SectionTitle><div className="team-flip-grid">{team.map((member) => (
-      <FlipCard
-        key={member.id}
-        className="team-flip-card"
-        ariaLabel={`${member.name}, ${member.designation}`}
-        front={<img src={member.imgUrl} alt={member.name} className="team-flip-photo" loading="lazy" />}
-        back={
-          <div className="team-flip-back">
-            <h3>{member.name}</h3>
-            <p>{member.designation}</p>
-          </div>
-        }
-        width={300}
-        height={340}
-        radius={14}
-        background="#ffffff"
-        color="#111111"
-        shadowColor="#7B1E3A"
-        shadowOpacity={0.3}
-      />
-    ))}</div></section>
+    <section id="team" className="section"><SectionTitle>Team</SectionTitle><OfficeBearersGallery data={team} /></section>
     <section id="bearers" className="section"><span id="obs" className="anchor-alias" aria-hidden="true" /><SectionTitle>Office Bearers</SectionTitle><OfficeBearersGallery data={bearers} /></section>
   </main>;
 }
