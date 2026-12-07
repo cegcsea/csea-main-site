@@ -811,6 +811,7 @@ const Folder = ({
   const isOpen = isControlled ? Boolean(open) : internalOpen;
   const book = mode === 'book';
   const glass = variant === 'glass';
+  const accessibleLabel = typeof label === 'string' ? label : label?.props?.text || coverLabel;
 
   const entries = useMemo(() => {
     const custom = Children.toArray(children).filter(isValidElement);
@@ -1849,7 +1850,7 @@ const Folder = ({
         role="button"
         tabIndex={0}
         aria-expanded={isOpen}
-        aria-label={label || coverLabel ? `${label || coverLabel} folder` : 'Folder'}
+        aria-label={accessibleLabel ? `${accessibleLabel} folder` : 'Folder'}
         onClick={toggle}
         onKeyDown={event => {
           if (event.target !== event.currentTarget) return;

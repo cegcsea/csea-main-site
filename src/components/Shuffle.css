@@ -1,0 +1,73 @@
+.shuffle-parent {
+  display: inline-flex;
+  justify-content: center;
+  font-family: 'Press Start 2P', sans-serif;
+  font-size: 4rem;
+  font-weight: 400;
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: pre;
+}
+
+.shuffle-word {
+  display: inline-flex;
+  flex: none;
+  white-space: nowrap;
+}
+
+.shuffle-word-group {
+  display: inline-flex;
+  flex: none;
+  white-space: nowrap;
+}
+
+.shuffle-word-space {
+  display: inline-block;
+  width: 0.62em;
+  flex: 0 0 0.62em;
+}
+
+.shuffle-char {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.shuffle-reel {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: inline-flex;
+  width: max-content;
+  height: 100%;
+  white-space: pre;
+  visibility: hidden;
+}
+
+.shuffle-glyph,
+.shuffle-face {
+  display: inline-block;
+}
+
+.shuffle-reel .shuffle-glyph {
+  width: 0.62em;
+  flex: 0 0 0.62em;
+  text-align: center;
+}
+
+.shuffle-face {
+  visibility: visible;
+}
+
+.shuffle-char.is-shuffling .shuffle-reel {
+  visibility: visible;
+}
+
+.shuffle-char.is-shuffling .shuffle-face {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shuffle-reel { display: none; }
+  .shuffle-char.is-shuffling .shuffle-face { visibility: visible; }
+}
