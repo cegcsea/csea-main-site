@@ -262,7 +262,7 @@ const obs = [
     id: 38,
     name: "Amish Godson P",
     linkedin: "https://www.linkedin.com/in/amishgodson",
-    designation: "Secretary - Community Development",
+    designation: "Secretary-Community Development",
     imgUrl: "/Team 2026-2027/AMISH_GODSON_P_PHOTO - Nanthan Da_.jpg",
   },
 ];

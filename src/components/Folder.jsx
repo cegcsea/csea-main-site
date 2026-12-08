@@ -764,6 +764,7 @@ const Folder = ({
   items,
   label,
   coverLabel = '',
+  coverContent = null,
   mode = 'flap',
   variant = 'solid',
   color = '#3d8bff',
@@ -1905,7 +1906,7 @@ const Folder = ({
         {book && <span ref={shadeRef} className="folder-layer folder-shade" aria-hidden="true" />}
 
         <div ref={frontRef} className="folder-layer folder-front" data-face="outer" aria-hidden="true">
-          <div className="folder-face folder-face-outer" />
+          <div className="folder-face folder-face-outer">{coverContent}</div>
           {coverLabel && <span className="folder-cover-label">{coverLabel}</span>}
           {book && (
             <div className="folder-face folder-face-inner">

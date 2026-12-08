@@ -29,7 +29,7 @@
   width: 100%;
   height: clamp(190px, 20vw, 280px);
   overflow: hidden;
-  background: var(--bg);
+  background: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

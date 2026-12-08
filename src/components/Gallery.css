@@ -1,18 +1,24 @@
 .tabs button {
   touch-action: manipulation;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.gallery-filters .tabs button:hover,
+.gallery-filters .tabs button:focus-visible {
+  transform: scale(1.08);
+  box-shadow: 5px 5px 0 var(--bd);
+  z-index: 1;
 }
 
 .gallery-filters {
   display: grid;
   gap: 10px;
-  margin: 0 auto 26px;
+  margin: 54px auto 54px;
 }
 
 .gallery-filter-group {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
+  display: flex;
+  justify-content: center;
 }
 
 .gallery-filter-label {
@@ -25,8 +31,13 @@
 
 .gallery-filter-group .tabs {
   margin: 0;
-  justify-content: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
 }
+
+#gallery.section { padding-top: 58px; }
+#gallery > .section-title { margin-bottom: 0; }
 
 .tabs--events button {
   font-size: 13.5px;
@@ -37,8 +48,10 @@
   position: relative;
   width: 100%;
   height: 460px;
+  margin-top: 0;
+  margin-bottom: 32px;
   overflow: hidden;
-  background: var(--bg);
+  background: transparent;
 }
 
 .gallery-spiral {
@@ -49,7 +62,27 @@
 .gallery-spiral .infinite-spiral__item {
   box-sizing: border-box;
   border-radius: 0;
+  border: 5px solid #fff;
   box-shadow: 4px 4px 0 var(--bd);
+}
+
+.gallery-spiral .infinite-spiral__item::before {
+  display: none;
+}
+
+.gallery-spiral .infinite-spiral__item::after {
+  inset: 5%;
+  border-width: 5px;
+}
+
+.gallery-spiral .infinite-spiral__image {
+  inset: 14% !important;
+  width: 72% !important;
+  height: 72% !important;
+  clip-path: none;
+  object-fit: cover !important;
+  object-position: center;
+  background: var(--ac);
 }
 
 @media (max-width: 1000px) {
@@ -59,15 +92,6 @@
 }
 
 @media (max-width: 700px) {
-  .gallery-filter-group {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
-  .gallery-filter-label {
-    font-size: 11px;
-  }
-
   .gallery-spiral-wrap {
     height: 360px;
   }

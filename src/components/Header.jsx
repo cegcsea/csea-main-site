@@ -67,7 +67,7 @@ function Header() {
       <svg className="network-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {edges.map(([from, to]) => <line key={`${from}-${to}`} x1={points[from][0]} y1={points[from][1]} x2={points[to][0]} y2={points[to][1]} />)}
       </svg>
-      <Link className="network-center" style={{ "--node-scale": magnificationAt(points.csea) }} to="/" aria-label="CSEA home"><span>CSEA</span><small>CEG</small></Link>
+      <Link className="network-center" style={{ "--node-scale": magnificationAt(points.csea) }} to="/" aria-label="CSEA home"><img src="/assets/csea-root-pc.png" alt="" /></Link>
       {nodes.map((node) => {
         const label = node.external
           ? <a href={node.href} target="_blank" rel="noopener noreferrer">{node.label}</a>
@@ -90,7 +90,7 @@ function Header() {
       speed={60}
       direction="forward"
       separator="✦"
-      curviness={36}
+      curviness={26}
       tilt={0}
       fontSize={15}
       fontWeight={800}
@@ -98,7 +98,7 @@ function Header() {
       uppercase={false}
       ribbon
       ribbonColor="#7B1E3A"
-      ribbonWidth={37.5}
+      ribbonWidth={23}
       edgeFade={0}
       cross={false}
       crossAngle={16}

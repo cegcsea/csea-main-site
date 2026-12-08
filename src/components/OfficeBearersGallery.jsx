@@ -18,6 +18,8 @@ function OfficeBearersGallery({ data }) {
       wave={0}
       fadeEdges={0}
       shadow={1}
+      itemSize={0.8}
+      itemAspect={0.95}
       className="office-bearers-gallery"
     />
   </div>;

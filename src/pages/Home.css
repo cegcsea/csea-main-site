@@ -2,19 +2,35 @@
   overflow-wrap: anywhere;
 }
 
+#about > .lead {
+  font-weight: 700;
+}
+
 .vision-folder-section {
+  width: 100%;
+  max-width: 1500px;
   margin-top: 72px;
   padding-top: 0;
-  padding-bottom: 48px;
+  padding-bottom: 16px;
+  overflow-x: clip;
 }
 
 .vision-folder-stage {
   display: flex;
-  min-height: 720px;
+  width: 100%;
+  min-height: 760px;
   align-items: flex-start;
   justify-content: center;
   overflow: visible;
   padding-top: 24px;
+}
+
+@media (max-width: 700px) {
+  .vision-folder-stage { min-height: 640px; }
+}
+
+.vision-folder-section + #events {
+  margin-top: -140px;
 }
 
 .vision-folder-page {

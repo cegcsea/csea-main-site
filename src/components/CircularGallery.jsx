@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import './CircularGallery.css';
 
-const DEFAULT_FONT = 'bold 30px Figtree';
-const DEFAULT_FONT_URL = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap';
+const DEFAULT_FONT = 'bold 30px Space Grotesk';
+const DEFAULT_FONT_URL = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap';
 const SEGMENTS_X = 32;
 const SEGMENTS_Y = 24;
 const INTRO_SECONDS = 1.4;
@@ -109,12 +109,15 @@ void main() {
   vec2 photoLocal = vLocal - vec2(0.0, uImageBandHeight * 0.5);
   vec2 photoExtent = vec2(extent.x, max(extent.y - uImageBandHeight * 0.5, 0.0));
   float frameWidth = min(uSize.x, photoExtent.y * 2.0) * 0.12;
-  float whiteInset = 0.0;
   vec2 matExtent = max(photoExtent - vec2(frameWidth), vec2(0.0));
-  vec2 imageExtent = max(matExtent - vec2(whiteInset), vec2(0.0));
+  float whiteInset = 18.0;
+  vec2 whiteExtent = max(matExtent - vec2(whiteInset), vec2(0.0));
+  vec2 imageExtent = whiteExtent;
   float matD = roundBox(photoLocal, matExtent, 0.0);
+  float whiteD = roundBox(photoLocal, whiteExtent, 0.0);
   float imageD = roundBox(photoLocal, imageExtent, 0.0);
   float matCover = clamp(0.5 - matD / pixel, 0.0, 1.0);
+  float whiteCover = clamp(0.5 - whiteD / pixel, 0.0, 1.0);
   float imageCover = clamp(0.5 - imageD / pixel, 0.0, 1.0);
   vec2 uv = photoLocal / (imageExtent * 2.0) + 0.5;
   float aspect = imageExtent.x / imageExtent.y;
@@ -122,6 +125,8 @@ void main() {
   vec3 image = texture(uTexture, (uv - 0.5) * crop + 0.5).rgb;
   vec3 color = uPlaceholder;
   color = mix(color, image, imageCover * uReady);
+  color = mix(color, uPlaceholder, clamp(whiteCover - imageCover, 0.0, 1.0));
+  color = mix(color, vec3(1.0), clamp(matCover - whiteCover, 0.0, 1.0));
   float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
   color = mix(color, vec3(luma), uGray) * (1.0 - uDim);
   outColor = vec4(color * cover, cover) * uAlpha * edgeFade();

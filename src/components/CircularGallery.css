@@ -55,7 +55,7 @@
 }
 
 .circular-gallery-label-designation {
-  font: 500 0.72em/1.25 Arial, sans-serif;
+  font: 500 0.72em/1.25 'Space Grotesk', sans-serif;
   color: inherit;
 }
 
@@ -129,6 +129,10 @@
 .office-bearers-gallery {
   width: 100%;
   height: 100%;
+}
+
+.office-bearers-gallery .circular-gallery-canvas {
+  filter: drop-shadow(8px 8px 0 #111111);
 }
 
 @media (max-width: 700px) {

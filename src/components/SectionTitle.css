@@ -6,6 +6,30 @@
   transform-style: preserve-3d;
 }
 
+.section-title .rotating-text--highlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-title .rotating-text--highlight::after {
+  position: absolute;
+  z-index: 2;
+  inset: -30% auto -30% -55%;
+  width: 34%;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.04) 24%, rgba(255,255,255,0.48) 50%, rgba(255,255,255,0.04) 76%, transparent 100%);
+  transform: skewX(-18deg);
+  animation: section-title-shine 3.2s ease-in-out infinite;
+}
+
+@keyframes section-title-shine {
+  0%, 18% { left: -55%; opacity: 0; }
+  28% { opacity: 1; }
+  62% { left: 125%; opacity: 0.85; }
+  100% { left: 125%; opacity: 0; }
+}
+
 .section-title__face {
   display: inline-block;
   width: max-content;
@@ -52,6 +76,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .section-title .rotating-text--highlight::after { animation: none; }
   .section-title--entering .section-title__flip,
   .section-title--leaving .section-title__flip {
     animation: none;
