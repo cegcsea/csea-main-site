@@ -19,3 +19,22 @@
 body { background: #F8F1E4; }
 .site-grid-scan-background { position: fixed !important; inset: 0; z-index: 0; width: 100%; height: 100vh !important; }
 .site-content { position: relative; z-index: 1; }
+
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px;
+  background: #F8F1E4;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.site-content {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,538 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import './VintageScrapbook.css';
+
+function parseTenureRange(yearStr = '') {
+  const nums = (yearStr.match(/\d{2,4}/g) || []).map((raw) => {
+    const n = parseInt(raw, 10);
+    if (raw.length === 2) return n >= 80 ? 1900 + n : 2000 + n;
+    return n;
+  });
+  if (nums.length >= 2) {
+    const start = nums[0];
+    let end = nums[1];
+    if (end < start) {
+      const century = Math.floor(start / 100) * 100;
+      end = century + (end % 100);
+      if (end < start) end += 100;
+    }
+    return { start, end };
+  }
+  if (nums.length === 1) return { start: nums[0], end: nums[0] };
+  return { start: 0, end: 0 };
+}
+
+function buildFacultySpreads(facultyList) {
+  const hods = facultyList.filter((p) =>
+    /head of the department|\bhod\b/i.test(p.desg2 || '')
+  );
+  const nonHods = facultyList.filter(
+    (p) => !/head of the department|\bhod\b/i.test(p.desg2 || '')
+  );
+
+  const groupsMap = new Map();
+  nonHods.forEach((person) => {
+    const key = (person.year || '').trim();
+    if (!groupsMap.has(key)) groupsMap.set(key, []);
+    groupsMap.get(key).push(person);
+  });
+
+  const spreads = [];
+  groupsMap.forEach((members, yearLabel) => {
+    const range = parseTenureRange(yearLabel);
+    const matchingHod =
+      hods.find((h) => {
+        const hr = parseTenureRange(h.year);
+        return hr.start <= range.start && hr.end >= range.end;
+      }) || hods[0] || null;
+
+    const president =
+      members.find((m) => /president/i.test(m.desg2 || '')) || members[0] || null;
+    const treasurer =
+      members.find((m) => /treasurer/i.test(m.desg2 || '')) ||
+      members.find((m) => m !== president) ||
+      null;
+
+    spreads.push({
+      id: `faculty-${yearLabel}`,
+      yearLabel: matchingHod
+        ? `${yearLabel} · HOD (${matchingHod.year})`
+        : yearLabel,
+      pageSubtitle: 'Faculty Advisory & Leadership',
+      leftItems: matchingHod ? [{ ...matchingHod, roleSlot: 'HOD' }] : [],
+      rightItems: [
+        ...(president ? [{ ...president, roleSlot: 'President' }] : []),
+        ...(treasurer ? [{ ...treasurer, roleSlot: 'Treasurer' }] : []),
+      ],
+    });
+  });
+
+  return spreads;
+}
+
+function buildOBSpreads(obList) {
+  const yearOrder = [];
+  const byYear = new Map();
+
+  obList.forEach((person) => {
+    const yr = (person.year || '').trim();
+    if (!byYear.has(yr)) {
+      byYear.set(yr, []);
+      yearOrder.push(yr);
+    }
+    byYear.get(yr).push(person);
+  });
+
+  return yearOrder.map((yr) => {
+    const members = byYear.get(yr);
+    const chairpersons = members.filter((m) =>
+      /^chairperson/i.test((m.designation || '').trim())
+    );
+    const others = members.filter(
+      (m) => !/^chairperson/i.test((m.designation || '').trim())
+    );
+
+    let leftItems = [];
+    let rightItems = [];
+
+    if (members.length === 5 && chairpersons.length === 2) {
+      leftItems = chairpersons.slice(0, 2);
+      rightItems = others.slice(0, 3);
+    } else if (members.length === 4) {
+      leftItems = members.slice(0, 2);
+      rightItems = members.slice(2, 4);
+    } else {
+      const split = Math.ceil(members.length / 2);
+      leftItems =
+        chairpersons.length > 0 && chairpersons.length < members.length
+          ? chairpersons
+          : members.slice(0, split);
+      rightItems =
+        chairpersons.length > 0 && chairpersons.length < members.length
+          ? others
+          : members.slice(split);
+    }
+
+    return {
+      id: `ob-${yr}`,
+      yearLabel: yr,
+      pageSubtitle: 'Executive Office Bearers',
+      leftItems,
+      rightItems,
+    };
+  });
+}
+
+function useIsMobileNotepad(breakpoint = 860) {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= breakpoint : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, [breakpoint]);
+
+  return isMobile;
+}
+
+function ScrapbookEntry({ person, isFaculty }) {
+  const primaryRole = isFaculty ? person.desg2 : person.designation;
+  const secondaryMeta = isFaculty ? person.desg1 : person.year;
+  const link = person.linkedin || person.linkedIn;
+
+  return (
+    <article className="scrap-entry">
+      <div className="scrap-photo-frame">
+        <span className="tape tape-tl" aria-hidden="true" />
+        <span className="tape tape-br" aria-hidden="true" />
+        <img
+          src={person.imgUrl}
+          alt={person.name}
+          className="scrap-photo"
+          loading="lazy"
+        />
+      </div>
+
+      <div className="scrap-details">
+        {primaryRole && <span className="scrap-role-tag">{primaryRole}</span>}
+        <h3 className="scrap-name">{person.name}</h3>
+        {secondaryMeta && <p className="scrap-sub">{secondaryMeta}</p>}
+        {isFaculty && person.year && (
+          <p className="scrap-tenure">Tenure: {person.year}</p>
+        )}
+        {link && link !== 'https://cseaceg.org.in/formerteam.html' && (
+          <a
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="scrap-link"
+          >
+            LinkedIn ↗
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export default function VintageScrapbook({
+  albumTitle,
+  albumCode,
+  items,
+  mode = 'obs', // 'faculty' | 'obs'
+  autoOpenDelayMs = 2500, // Stays still for ~2.5s before opening automatically
+}) {
+  const spreads = useMemo(
+    () => (mode === 'faculty' ? buildFacultySpreads(items) : buildOBSpreads(items)),
+    [items, mode]
+  );
+
+  const isMobile = useIsMobileNotepad(860);
+  const stageRef = useRef(null);
+
+  const [hasReachedCover, setHasReachedCover] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [pageIndex, setPageIndex] = useState(0);
+  const [flipDirection, setFlipDirection] = useState(null); // 'next' | 'prev' | null
+  const [dragDelta, setDragDelta] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const dragStartRef = useRef({ x: 0, y: 0, active: false, lockedAxis: null });
+  const flipTimeoutRef = useRef(null);
+  const openTimerRef = useRef(null);
+
+  // Detect scrolling into the closed book cover
+  useEffect(() => {
+    const node = stageRef.current;
+    if (!node || hasReachedCover) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setHasReachedCover(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        if (visible) {
+          setHasReachedCover(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.25,
+        rootMargin: '0px 0px -30px 0px',
+      }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasReachedCover]);
+
+  // Keep cover still for ~2.5s after reaching it, then automatically open into two pages
+  useEffect(() => {
+    if (!hasReachedCover || isOpen) return;
+    openTimerRef.current = window.setTimeout(() => {
+      setIsOpen(true);
+    }, autoOpenDelayMs);
+
+    return () => {
+      if (openTimerRef.current) window.clearTimeout(openTimerRef.current);
+    };
+  }, [hasReachedCover, isOpen, autoOpenDelayMs]);
+
+  useEffect(() => {
+    setPageIndex(0);
+  }, [mode, spreads.length]);
+
+  useEffect(() => {
+    return () => {
+      if (flipTimeoutRef.current) window.clearTimeout(flipTimeoutRef.current);
+      if (openTimerRef.current) window.clearTimeout(openTimerRef.current);
+    };
+  }, []);
+
+  const navigateToIndex = (targetIdx) => {
+    if (targetIdx < 0 || targetIdx >= spreads.length) return;
+    setHasReachedCover(true);
+
+    if (!isOpen) {
+      setPageIndex(targetIdx);
+      setIsOpen(true);
+      return;
+    }
+
+    if (targetIdx === pageIndex) return;
+
+    const dir = targetIdx > pageIndex ? 'next' : 'prev';
+    setFlipDirection(dir);
+    if (flipTimeoutRef.current) window.clearTimeout(flipTimeoutRef.current);
+    flipTimeoutRef.current = window.setTimeout(() => {
+      setPageIndex(targetIdx);
+      setFlipDirection(null);
+    }, 340);
+  };
+
+  const triggerTurn = (dir) => {
+    if (!isOpen) {
+      setHasReachedCover(true);
+      setIsOpen(true);
+      return;
+    }
+    if (dir === 'next' && pageIndex < spreads.length - 1) {
+      navigateToIndex(pageIndex + 1);
+    } else if (dir === 'prev' && pageIndex > 0) {
+      navigateToIndex(pageIndex - 1);
+    }
+  };
+
+  // Horizontal swipe/drag on desktop/book; vertical swipe/drag on mobile notepad
+  const handlePointerDown = (e) => {
+    if (!isOpen) return;
+    if (e.target.closest('button, a')) return;
+    dragStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      active: true,
+      lockedAxis: null,
+    };
+    setIsDragging(true);
+  };
+
+  const handlePointerMove = (e) => {
+    if (!dragStartRef.current.active) return;
+    const dx = e.clientX - dragStartRef.current.x;
+    const dy = e.clientY - dragStartRef.current.y;
+
+    if (!dragStartRef.current.lockedAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      dragStartRef.current.lockedAxis =
+        Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    }
+
+    if (isMobile) {
+      if (dragStartRef.current.lockedAxis === 'y') {
+        if (e.cancelable) e.preventDefault();
+        setDragDelta(Math.max(-140, Math.min(140, dy)));
+      }
+    } else if (dragStartRef.current.lockedAxis === 'x') {
+      setDragDelta(Math.max(-140, Math.min(140, dx)));
+    }
+  };
+
+  const finishPointerDrag = () => {
+    if (!dragStartRef.current.active) return;
+    const finalDelta = dragDelta;
+    dragStartRef.current = { x: 0, y: 0, active: false, lockedAxis: null };
+    setIsDragging(false);
+    setDragDelta(0);
+
+    if (finalDelta < -50) {
+      triggerTurn('next');
+    } else if (finalDelta > 50) {
+      triggerTurn('prev');
+    }
+  };
+
+  const currentSpread = spreads[pageIndex] || spreads[0];
+  const isFaculty = mode === 'faculty';
+
+  const interactiveTransform = isDragging
+    ? isMobile
+      ? `perspective(1300px) rotateX(${(-dragDelta * 0.08).toFixed(2)}deg) translateY(${(
+          dragDelta * 0.14
+        ).toFixed(1)}px)`
+      : `perspective(1500px) rotateY(${(dragDelta * 0.07).toFixed(2)}deg) translateX(${(
+          dragDelta * 0.14
+        ).toFixed(1)}px)`
+    : undefined;
+
+  return (
+    <section className="scrapbook-shell" aria-label={albumTitle}>
+      {/* Top Year Filter Strip & Navigation */}
+      <div className="scrapbook-toolbar">
+        <button
+          type="button"
+          className="scrap-nav-btn"
+          onClick={() => triggerTurn('prev')}
+          disabled={!isOpen || pageIndex === 0}
+          aria-label="Previous tenure page"
+        >
+          {isMobile ? '↑ Prev' : '← Prev'}
+        </button>
+
+        <div className="scrap-year-tabs" role="tablist" aria-label="Filter by tenure year">
+          {spreads.map((sp, idx) => (
+            <button
+              key={sp.id}
+              type="button"
+              role="tab"
+              aria-selected={idx === pageIndex}
+              className={`scrap-year-pill ${idx === pageIndex ? 'is-active' : ''}`}
+              onClick={() => navigateToIndex(idx)}
+            >
+              {sp.yearLabel.split('·')[0].trim()}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="scrap-nav-btn"
+          onClick={() => triggerTurn('next')}
+          disabled={!isOpen || pageIndex >= spreads.length - 1}
+          aria-label="Next tenure page"
+        >
+          {isMobile ? 'Next ↓' : 'Next →'}
+        </button>
+      </div>
+
+      {/* Centered Single-Page Closed Cover -> Full Two-Page Open Spread */}
+      <div
+        ref={stageRef}
+        className={`book-stage ${isMobile ? 'is-notepad-mobile' : 'is-book-desktop'} ${
+          isOpen ? 'is-open' : 'is-closed'
+        }`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={finishPointerDrag}
+        onPointerCancel={finishPointerDrag}
+        onPointerLeave={() => {
+          if (dragStartRef.current.active) finishPointerDrag();
+        }}
+      >
+        {/* Two-Page Spread */}
+        <div
+          className={`book-spread ${
+            flipDirection === 'next'
+              ? 'turning-next'
+              : flipDirection === 'prev'
+              ? 'turning-prev'
+              : ''
+          }`}
+          style={{ transform: interactiveTransform }}
+        >
+          {/* Paper Curl Overlay During Turn */}
+          <div className="page-curl-sheet" aria-hidden="true" />
+
+          {/* Left / Top Page */}
+          <div
+            className={`book-page book-page-left ${
+              isFaculty
+                ? 'layout-faculty-left'
+                : `layout-ob-left-${currentSpread.leftItems.length}`
+            }`}
+          >
+            <header className="page-header">
+              <span className="page-folio">Folio {pageIndex * 2 + 1}</span>
+              <span className="page-era">{currentSpread.yearLabel}</span>
+            </header>
+
+            <div className="page-entries">
+              {currentSpread.leftItems.map((person, idx) => (
+                <ScrapbookEntry
+                  key={`${currentSpread.id}-L-${person.id || person.name}-${idx}`}
+                  person={person}
+                  isFaculty={isFaculty}
+                />
+              ))}
+            </div>
+
+            <footer className="page-footer">
+              <span>{isFaculty ? 'Departmental Leadership' : 'Chairpersons'}</span>
+              <span>
+                {isMobile ? 'Swipe or drag up / down' : 'Swipe or drag left / right'}
+              </span>
+            </footer>
+          </div>
+
+          {/* Center / Middle Spine Crease */}
+          <div className="book-spine" aria-hidden="true" />
+
+          {/* Right / Bottom Page */}
+          <div
+            className={`book-page book-page-right ${
+              isFaculty
+                ? 'layout-faculty-right'
+                : `layout-ob-right-${currentSpread.rightItems.length}`
+            }`}
+          >
+            <header className="page-header">
+              <span className="page-era">{currentSpread.pageSubtitle}</span>
+              <span className="page-folio">Folio {pageIndex * 2 + 2}</span>
+            </header>
+
+            <div className="page-entries">
+              {currentSpread.rightItems.map((person, idx) => (
+                <ScrapbookEntry
+                  key={`${currentSpread.id}-R-${person.id || person.name}-${idx}`}
+                  person={person}
+                  isFaculty={isFaculty}
+                />
+              ))}
+            </div>
+
+            <footer className="page-footer">
+              <span>
+                {isFaculty
+                  ? 'President & Treasurer'
+                  : 'Vice Chairpersons & Secretariat'}
+              </span>
+              <span>
+                {pageIndex + 1} / {spreads.length}
+              </span>
+            </footer>
+          </div>
+        </div>
+
+        {/* Single-Page Centered Closed Cover */}
+        <div
+          className="book-cover"
+          onClick={() => {
+            setHasReachedCover(true);
+            setIsOpen(true);
+          }}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              setHasReachedCover(true);
+              setIsOpen(true);
+            }
+          }}
+        >
+          <div className="book-cover-inner">
+            <span className="cover-seal">CSEA · CEG</span>
+            <h2 className="cover-title">{albumTitle}</h2>
+            <p className="cover-code">{albumCode}</p>
+            <span className="cover-hint">
+              {hasReachedCover ? 'Opening Ledger…' : 'Scroll to View Album'}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Navigation Bar */}
+      <div className="scrapbook-bottom-bar">
+        <button
+          type="button"
+          className="scrap-nav-btn"
+          onClick={() => triggerTurn('prev')}
+          disabled={!isOpen || pageIndex === 0}
+        >
+          {isMobile ? '↑ Previous Page' : '← Previous Page'}
+        </button>
+        <button
+          type="button"
+          className="scrap-nav-btn"
+          onClick={() => triggerTurn('next')}
+          disabled={!isOpen || pageIndex >= spreads.length - 1}
+        >
+          {isMobile ? 'Next Page ↓' : 'Next Page →'}
+        </button>
+      </div>
+    </section>
+  );
+}

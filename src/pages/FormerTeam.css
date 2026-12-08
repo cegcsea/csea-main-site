@@ -1,16 +1,18 @@
-.page {
+.vintage-former-page {
   min-height: 60vh;
+  color: #64322e;
 }
 
-.page .section-title {
+.vintage-former-page .section-title {
   text-align: center;
+  color: #64322e;
 }
 
-.page .chroma-card {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+.vintage-former-page h1 {
+  color: #4c1722;
 }
 
-.page .chroma-card:hover {
-  transform: translateY(-8px) scale(1.03);
-  box-shadow: 0 14px 28px -8px rgba(123, 30, 58, 0.35);
+.vintage-former-page .eyebrow,
+.vintage-former-page .lead {
+  color: #64322e;
 }

@@ -1,0 +1,673 @@
+.scrapbook-shell {
+  --ink: #64322e;
+  --burgundy: #7b1e3a;
+  --burgundy-deep: #4c1722;
+  --paper: #efe6d5;
+  --paper-warm: #e5dccb;
+  --paper-edge: #cbb99e;
+  --rule: rgba(100, 50, 46, 0.24);
+
+  max-width: 1180px;
+  margin: 1.5rem auto 3.5rem;
+  padding: 0 0.75rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+}
+
+/* Toolbar & Year Filter Strip */
+.scrapbook-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.scrap-year-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.scrap-year-pill {
+  background: rgba(239, 230, 213, 0.82);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.7rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.scrap-year-pill:hover {
+  border-color: var(--burgundy);
+  background: rgba(123, 30, 58, 0.1);
+}
+
+.scrap-year-pill.is-active {
+  background: var(--burgundy);
+  border-color: var(--burgundy-deep);
+  color: var(--paper);
+}
+
+.scrap-nav-btn {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(100, 50, 46, 0.22);
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.scrap-nav-btn:hover:not(:disabled) {
+  background: var(--burgundy);
+  color: var(--paper);
+  border-color: var(--burgundy-deep);
+  transform: translateY(-1px);
+}
+
+.scrap-nav-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Book Stage: Centers Single-Page Cover & Expands Smoothly Into Two-Page Spread */
+.book-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  perspective: 2000px;
+  user-select: none;
+}
+
+.book-stage.is-book-desktop {
+  touch-action: pan-y;
+}
+
+.book-stage.is-notepad-mobile {
+  touch-action: pan-x;
+}
+
+/* Open Two-Page Spread */
+.book-spread {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 22px 1fr;
+  background: var(--paper-warm);
+  border: 1px solid rgba(100, 50, 46, 0.45);
+  border-radius: 6px;
+  box-shadow:
+    0 18px 36px rgba(68, 32, 28, 0.24),
+    0 3px 0 #cbb99e,
+    0 6px 0 #b8a384;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  cursor: grab;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease 0.15s,
+    clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Closed state keeps the underlying spread framed cleanly at single-page width in the center */
+.book-stage.is-closed .book-spread {
+  max-width: 540px;
+  opacity: 0.92;
+}
+
+.book-stage.is-open .book-spread {
+  max-width: 100%;
+  opacity: 1;
+}
+
+.book-spread:active {
+  cursor: grabbing;
+}
+
+/* Single-Page Centered Closed Cover */
+.book-cover {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) rotateY(0deg);
+  width: min(540px, 100%);
+  z-index: 6;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(155, 42, 74, 0.25), rgba(58, 17, 25, 0.76)),
+    linear-gradient(145deg, #7b1e3a 0%, #561826 55%, #3f101b 100%);
+  border: 2px solid #380d16;
+  border-radius: 5px 10px 10px 5px;
+  box-shadow:
+    inset 0 0 0 8px rgba(229, 220, 203, 0.14),
+    inset 0 0 0 10px rgba(229, 220, 203, 0.35),
+    0 16px 30px rgba(45, 16, 20, 0.36);
+  display: grid;
+  place-items: center;
+  padding: 1.75rem;
+  cursor: pointer;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition:
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease 0.3s;
+}
+
+.book-stage.is-open .book-cover {
+  transform: translateX(-50%) perspective(1800px) rotateY(-122deg) scale(0.97);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.book-cover-inner {
+  text-align: center;
+  color: var(--paper);
+  border: 1px solid rgba(239, 230, 213, 0.45);
+  padding: 2rem 2.25rem;
+  background: rgba(52, 14, 22, 0.45);
+}
+
+.cover-seal {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(239, 230, 213, 0.45);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.cover-title {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+}
+
+.cover-code {
+  margin: 0 0 1.1rem;
+  font-style: italic;
+  font-size: 0.92rem;
+  opacity: 0.88;
+}
+
+.cover-hint {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.84;
+}
+
+/* Realistic Paper Curl / Fold Overlay */
+.page-curl-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Desktop Horizontal Paper Curl Animations */
+.is-book-desktop .book-spread.turning-next {
+  animation: curlTurnNextX 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-book-desktop .book-spread.turning-next .page-curl-sheet {
+  opacity: 1;
+  background: linear-gradient(
+    -75deg,
+    rgba(255, 250, 238, 0.76) 0%,
+    rgba(218, 198, 170, 0.46) 14%,
+    rgba(100, 50, 46, 0.26) 24%,
+    transparent 44%
+  );
+  animation: curlShadowNextX 0.36s ease-out;
+}
+
+.is-book-desktop .book-spread.turning-prev {
+  animation: curlTurnPrevX 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-book-desktop .book-spread.turning-prev .page-curl-sheet {
+  opacity: 1;
+  background: linear-gradient(
+    75deg,
+    rgba(255, 250, 238, 0.76) 0%,
+    rgba(218, 198, 170, 0.46) 14%,
+    rgba(100, 50, 46, 0.26) 24%,
+    transparent 44%
+  );
+  animation: curlShadowPrevX 0.36s ease-out;
+}
+
+@keyframes curlTurnNextX {
+  0% {
+    transform: perspective(1600px) rotateY(0deg) skewY(0deg);
+  }
+  45% {
+    transform: perspective(1600px) rotateY(-9deg) skewY(-1.2deg) translateX(-10px);
+  }
+  100% {
+    transform: perspective(1600px) rotateY(0deg) skewY(0deg);
+  }
+}
+
+@keyframes curlTurnPrevX {
+  0% {
+    transform: perspective(1600px) rotateY(0deg) skewY(0deg);
+  }
+  45% {
+    transform: perspective(1600px) rotateY(9deg) skewY(1.2deg) translateX(10px);
+  }
+  100% {
+    transform: perspective(1600px) rotateY(0deg) skewY(0deg);
+  }
+}
+
+@keyframes curlShadowNextX {
+  0% {
+    opacity: 0;
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+  }
+  45% {
+    opacity: 0.95;
+    clip-path: polygon(62% 0, 100% 0, 100% 100%, 72% 100%);
+  }
+  100% {
+    opacity: 0;
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+  }
+}
+
+@keyframes curlShadowPrevX {
+  0% {
+    opacity: 0;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  45% {
+    opacity: 0.95;
+    clip-path: polygon(0 0, 38% 0, 28% 100%, 0 100%);
+  }
+  100% {
+    opacity: 0;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+}
+
+/* Individual Pages with Vintage Paper Texture & Subtle Dust */
+.book-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1.4rem;
+  min-height: 540px;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 250, 238, 0.55), rgba(100, 50, 46, 0.14) 100%),
+    radial-gradient(rgba(100, 50, 46, 0.11) 0.7px, transparent 0.7px),
+    repeating-linear-gradient(0deg, rgba(100, 50, 46, 0.045) 0 1px, transparent 1px 24px);
+  background-size: 100% 100%, 7px 7px, 100% 100%;
+}
+
+.book-page-left {
+  box-shadow: inset -14px 0 22px -16px rgba(70, 34, 30, 0.28);
+}
+
+.book-page-right {
+  box-shadow: inset 14px 0 22px -16px rgba(70, 34, 30, 0.28);
+}
+
+/* Center Binding Spine */
+.book-spine {
+  background: linear-gradient(
+    90deg,
+    rgba(72, 32, 28, 0.16) 0%,
+    rgba(100, 50, 46, 0.36) 48%,
+    rgba(56, 22, 19, 0.44) 52%,
+    rgba(72, 32, 28, 0.16) 100%
+  );
+  border-left: 1px solid rgba(100, 50, 46, 0.22);
+  border-right: 1px solid rgba(100, 50, 46, 0.22);
+}
+
+.page-header,
+.page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(100, 50, 46, 0.78);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.page-footer {
+  border-bottom: none;
+  border-top: 1px dashed var(--rule);
+  padding-top: 0.55rem;
+  padding-bottom: 0;
+  margin-top: 0.75rem;
+}
+
+/* Aligned Photo + Member Details Rows */
+.page-entries {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.95rem;
+  flex: 1;
+  padding: 0.85rem 0;
+}
+
+.layout-faculty-right .page-entries,
+.layout-ob-right-3 .page-entries {
+  gap: 0.75rem;
+}
+
+.scrap-entry {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 0.65rem;
+  background: rgba(255, 251, 242, 0.48);
+  border: 1px solid rgba(100, 50, 46, 0.22);
+  border-radius: 2px;
+}
+
+.scrap-photo-frame {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  padding: 4px;
+  background: #faf5ea;
+  border: 1px solid rgba(100, 50, 46, 0.35);
+  box-shadow: 2px 3px 6px rgba(70, 34, 30, 0.18);
+}
+
+.scrap-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  filter: sepia(0.18) contrast(1.03);
+}
+
+.tape {
+  position: absolute;
+  width: 24px;
+  height: 9px;
+  background: rgba(186, 134, 118, 0.52);
+  border: 1px solid rgba(100, 50, 46, 0.2);
+  z-index: 2;
+}
+
+.tape-tl {
+  top: -4px;
+  left: -6px;
+  transform: rotate(-28deg);
+}
+
+.tape-br {
+  bottom: -4px;
+  right: -6px;
+  transform: rotate(-28deg);
+}
+
+.scrap-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.scrap-role-tag {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--burgundy);
+  font-weight: bold;
+}
+
+.scrap-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: normal;
+  color: #3e1916;
+  line-height: 1.25;
+}
+
+.scrap-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.scrap-tenure {
+  margin: 0;
+  font-size: 0.76rem;
+  font-style: italic;
+  color: rgba(100, 50, 46, 0.85);
+}
+
+.scrap-link {
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  color: var(--burgundy);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(123, 30, 58, 0.35);
+  align-self: flex-start;
+}
+
+.scrap-link:hover {
+  color: var(--burgundy-deep);
+  border-bottom-color: var(--burgundy-deep);
+}
+
+.scrapbook-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.scrap-status {
+  font-size: 0.82rem;
+  color: rgba(100, 50, 46, 0.88);
+  font-style: italic;
+}
+
+/* Mobile Vertical Notepad Layout & Up-Down Paper Curl */
+@media (max-width: 860px) {
+  .book-spread {
+    grid-template-columns: 1fr;
+    border-radius: 4px 4px 10px 10px;
+    box-shadow:
+      0 14px 26px rgba(68, 32, 28, 0.24),
+      0 4px 0 #cbb99e;
+  }
+
+  .book-cover {
+    width: 100%;
+    max-width: 440px;
+    transform: translateX(-50%) rotateX(0deg);
+    transform-origin: top center;
+    border-radius: 4px 4px 10px 10px;
+    padding: 1.25rem;
+  }
+
+  .book-stage.is-open .book-cover {
+    transform: translateX(-50%) perspective(1400px) rotateX(112deg) scale(0.97);
+    opacity: 0;
+  }
+
+  .book-cover-inner {
+    padding: 1.5rem 1.25rem;
+  }
+
+  /* Notepad Spiral / Top Binding Spine */
+  .book-spine {
+    height: 14px;
+    width: 100%;
+    background:
+      radial-gradient(circle at 12% 50%, #3e1916 2.5px, transparent 3px),
+      radial-gradient(circle at 31% 50%, #3e1916 2.5px, transparent 3px),
+      radial-gradient(circle at 50% 50%, #3e1916 2.5px, transparent 3px),
+      radial-gradient(circle at 69% 50%, #3e1916 2.5px, transparent 3px),
+      radial-gradient(circle at 88% 50%, #3e1916 2.5px, transparent 3px),
+      linear-gradient(
+        180deg,
+        rgba(72, 32, 28, 0.16),
+        rgba(100, 50, 46, 0.34),
+        rgba(72, 32, 28, 0.16)
+      );
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .book-page {
+    min-height: auto;
+    padding: 1rem;
+  }
+
+  /* Up-Down Realistic Paper Curl Animations on Mobile */
+  .is-notepad-mobile .book-spread.turning-next {
+    animation: curlTurnNextY 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .is-notepad-mobile .book-spread.turning-next .page-curl-sheet {
+    opacity: 1;
+    background: linear-gradient(
+      0deg,
+      rgba(255, 250, 238, 0.76) 0%,
+      rgba(218, 198, 170, 0.45) 16%,
+      rgba(100, 50, 46, 0.25) 28%,
+      transparent 48%
+    );
+    animation: curlShadowNextY 0.36s ease-out;
+  }
+
+  .is-notepad-mobile .book-spread.turning-prev {
+    animation: curlTurnPrevY 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .is-notepad-mobile .book-spread.turning-prev .page-curl-sheet {
+    opacity: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 250, 238, 0.76) 0%,
+      rgba(218, 198, 170, 0.45) 16%,
+      rgba(100, 50, 46, 0.25) 28%,
+      transparent 48%
+    );
+    animation: curlShadowPrevY 0.36s ease-out;
+  }
+}
+
+@keyframes curlTurnNextY {
+  0% {
+    transform: perspective(1300px) rotateX(0deg) skewX(0deg);
+  }
+  45% {
+    transform: perspective(1300px) rotateX(8deg) skewX(-1deg) translateY(-10px);
+  }
+  100% {
+    transform: perspective(1300px) rotateX(0deg) skewX(0deg);
+  }
+}
+
+@keyframes curlTurnPrevY {
+  0% {
+    transform: perspective(1300px) rotateX(0deg) skewX(0deg);
+  }
+  45% {
+    transform: perspective(1300px) rotateX(-8deg) skewX(1deg) translateY(10px);
+  }
+  100% {
+    transform: perspective(1300px) rotateX(0deg) skewX(0deg);
+  }
+}
+
+@keyframes curlShadowNextY {
+  0% {
+    opacity: 0;
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  }
+  45% {
+    opacity: 0.95;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  }
+  100% {
+    opacity: 0;
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes curlShadowPrevY {
+  0% {
+    opacity: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+  45% {
+    opacity: 0.95;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  }
+  100% {
+    opacity: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+}
+
+@media (max-width: 480px) {
+  .scrapbook-shell {
+    padding: 0 0.35rem;
+  }
+
+  .scrap-entry {
+    grid-template-columns: 74px 1fr;
+    gap: 0.7rem;
+    padding: 0.5rem;
+  }
+
+  .scrap-photo-frame {
+    width: 74px;
+    height: 74px;
+  }
+
+  .scrap-name {
+    font-size: 0.92rem;
+  }
+
+  .scrap-sub {
+    font-size: 0.76rem;
+  }
+
+  .scrapbook-bottom-bar {
+    justify-content: center;
+  }
+}
