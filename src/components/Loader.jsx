@@ -1,119 +1,71 @@
-import { useEffect, useRef, useState } from 'react';
-import GridScan from './GridScan.jsx';
+import { useCallback, useEffect, useState } from 'react';
 import './Loader.css';
 
-export default function Loader({ duration = 2400 }) {
-  const imgRef = useRef(null);
-  const labelRef = useRef(null);
-  const blocksRef = useRef([]);
-  const [imgReady, setImgReady] = useState(false);
-  const [animDone, setAnimDone] = useState(false);
-  const [fading, setFading] = useState(false);
-  const [done, setDone] = useState(false);
+const COMPILE_TIME = 3000;
+const FADE_TIME = 450;
+
+export default function Loader({ onComplete }) {
+  const [phase, setPhase] = useState('compiling');
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (imgRef.current?.complete) {
-      setImgReady(true);
-    }
+    let startTime;
+    let frameId;
+    const updateProgress = (now) => {
+      if (startTime === undefined) startTime = now;
+      const next = Math.min(100, Math.floor(((now - startTime) / COMPILE_TIME) * 100));
+      setProgress(next);
+      if (next >= 100) setPhase('ready');
+      else frameId = window.requestAnimationFrame(updateProgress);
+    };
+    frameId = window.requestAnimationFrame(updateProgress);
+    return () => window.cancelAnimationFrame(frameId);
   }, []);
 
-  useEffect(() => {
-    const start = performance.now();
-    let raf = 0;
-    let lastPct = -1;
-
-    const tick = (now) => {
-      const t = Math.min(1, (now - start) / duration);
-      const pct = Math.min(100, Math.round(t * 100));
-      if (pct !== lastPct) {
-        lastPct = pct;
-        if (labelRef.current) {
-          labelRef.current.textContent = `BOOTING CSEA // CEG  ${pct}%`;
-        }
-        const filled = Math.round((pct / 100) * 10);
-        blocksRef.current.forEach((el, i) => {
-          if (el) el.classList.toggle('is-filled', i < filled);
-        });
-      }
-      if (t < 1) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        setAnimDone(true);
-      }
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [duration]);
+  const execute = useCallback(() => {
+    if (phase !== 'ready') return;
+    setPhase('exiting');
+    window.setTimeout(onComplete, FADE_TIME);
+  }, [onComplete, phase]);
 
   useEffect(() => {
-    if (!animDone || !imgReady) return undefined;
-    const fadeTimer = setTimeout(() => setFading(true), 350);
-    const doneTimer = setTimeout(() => setDone(true), 800);
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(doneTimer);
+    if (phase !== 'ready') return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Enter' && !event.repeat) {
+        event.preventDefault();
+        execute();
+      }
     };
-  }, [animDone, imgReady]);
-
-  if (done) return null;
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [execute, phase]);
 
   return (
     <div
-      className={`csea-loader${fading ? ' is-fading' : ''}`}
-      role="status"
+      className={`csea-loader${phase === 'exiting' ? ' is-exiting' : ''}`}
+      role="dialog"
+      aria-modal="true"
       aria-live="polite"
-      aria-label="Booting CSEA CEG"
-      style={{ '--boot-duration': `${duration}ms` }}
+      aria-label="CSEA site startup"
     >
-      <GridScan
-        className="site-grid-scan-background"
-        linesColor="#4d4757"
-        scanColor="#7B1E3A"
-        cells={8}
-        depth={3}
-        scanDuration={duration / 1000}
-        scanDelay={0}
-        clickEffect="ping"
-        lightMode
-      />
-      <div className="csea-loader__crt">
-        <div className="csea-loader__monitor">
-          <div className="csea-loader__screen">
-            <img
-              ref={imgRef}
-              src="/assets/Red-building loader.jpeg"
-              alt="College of Engineering Guindy Red Building"
-              className="csea-loader__building-img"
-              onLoad={() => setImgReady(true)}
-              onError={() => setImgReady(true)}
-            />
-            <div className="csea-loader__scanline" aria-hidden="true" />
-            <div className="csea-loader__crt-lines" aria-hidden="true" />
-          </div>
-          <div className="csea-loader__bezel-bottom" aria-hidden="true">
-            <span className="csea-loader__led" />
-          </div>
+      <div className="csea-loader__computer">
+        <img className="csea-loader__pc-art" src="/assets/loader-pc-cutout.png" alt="Desktop computer with monitor, keyboard, and mouse" />
+        <div className="csea-loader__screen-status" aria-live="polite">
+          {phase === 'compiling' ? (
+            <>
+              <span className="csea-loader__spinner" aria-hidden="true" />
+              <span className="csea-loader__status-label">Compiling</span>
+              <span className="csea-loader__progress" aria-label={`${progress}% compiled`}>{progress}%</span>
+            </>
+          ) : (
+            <>
+              <span className="csea-loader__execute-prompt csea-loader__execute-prompt--keyboard">Press Enter to execute</span>
+              <button className="csea-loader__execute-prompt csea-loader__execute-prompt--touch" type="button" onClick={execute}>
+                Tap to execute
+              </button>
+            </>
+          )}
         </div>
-
-        <div className="csea-loader__stand-neck" aria-hidden="true" />
-        <div className="csea-loader__stand-base" aria-hidden="true" />
-
-        <div className="csea-loader__progress-box" aria-hidden="true">
-          {Array.from({ length: 10 }, (_, i) => (
-            <span
-              key={i}
-              ref={(el) => {
-                blocksRef.current[i] = el;
-              }}
-              className="csea-loader__block"
-            />
-          ))}
-        </div>
-
-        <p ref={labelRef} className="csea-loader__label">
-          BOOTING CSEA // CEG &nbsp;0%
-        </p>
       </div>
     </div>
   );

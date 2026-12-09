@@ -7,6 +7,7 @@ import './Gallery.css';
 function Gallery() {
   const initialYear = oldTab ? Math.max(0, Math.min(3, 4 - Number(oldTab))) : 0;
   const [year, setYear] = useState(initialYear);
+  const [viewportWidth, setViewportWidth] = useState(() => typeof window === 'undefined' ? 1280 : window.innerWidth);
 
   useEffect(() => {
     const updateFromHistory = () => {
@@ -15,6 +16,12 @@ function Gallery() {
     };
     window.addEventListener('popstate', updateFromHistory);
     return () => window.removeEventListener('popstate', updateFromHistory);
+  }, []);
+
+  useEffect(() => {
+    const updateWidth = () => setViewportWidth(window.innerWidth);
+    window.addEventListener('resize', updateWidth, { passive: true });
+    return () => window.removeEventListener('resize', updateWidth);
   }, []);
 
   const chooseYear = (index) => {
@@ -59,10 +66,10 @@ function Gallery() {
           items={spiralItems}
           animationMode="all"
           speed={0.55}
-          radius={255}
-          cardWidth={150}
-          cardHeight={150}
-          verticalSpacing={90}
+          radius={viewportWidth <= 700 ? Math.min(210, Math.max(155, viewportWidth * 0.47)) : 255}
+          cardWidth={viewportWidth <= 700 ? Math.min(138, Math.max(112, viewportWidth * 0.34)) : 150}
+          cardHeight={viewportWidth <= 700 ? Math.min(138, Math.max(112, viewportWidth * 0.34)) : 150}
+          verticalSpacing={viewportWidth <= 700 ? 76 : 90}
           perspective={1000}
           cardRadius={0}
           centerScale={1.2}

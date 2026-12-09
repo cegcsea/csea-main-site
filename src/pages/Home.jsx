@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import team from '../data/team.js';
 import bearers from '../data/bearers.js';
 import { sponsors } from '../data/site.js';
@@ -37,6 +37,16 @@ const eventItems = [
 ];
 
 function Home() {
+  const [viewportWidth, setViewportWidth] = useState(() => typeof window === 'undefined' ? 1280 : window.innerWidth);
+  useEffect(() => {
+    const updateWidth = () => setViewportWidth(window.innerWidth);
+    window.addEventListener('resize', updateWidth, { passive: true });
+    return () => window.removeEventListener('resize', updateWidth);
+  }, []);
+  const compact = viewportWidth <= 700;
+  const eventCardWidth = compact ? Math.min(380, Math.max(280, viewportWidth - 40)) : 440;
+  const eventCardHeight = compact ? Math.round(eventCardWidth * 1.42) : 560;
+  const sponsorCardWidth = compact ? Math.min(150, Math.max(112, viewportWidth * 0.38)) : 190;
   return <main>
     
     <section id="about" className="section">
@@ -91,9 +101,9 @@ function Home() {
         ))}
       </div>
     </section>
-    <section id="vision" className="section vision-folder-section"><SectionTitle>Vision</SectionTitle><div className="vision-folder-stage"><Folder className="vision-folder-effect" items={visionItems} color="#C9A3B0" paperColor="#ffffff" size={2.3} cornerRadius={14} layout="spread" openOn="click" draggable={false} zoomOnClick={false} intro coverContent={<LineSpiral className="vision-cover-spiral" colors={['#F8F1E4']} colorSpread={0} colorSpeed={0} lines={5} layers={3} twist={1} speed={1} spin={0.2} streaks={0.6} glow={0.6} mouseInteraction clickBurst />} /></div></section>
-    <section id="events" className="section"><SectionTitle>Events</SectionTitle><DepthCarousel className="event-depth-carousel" items={eventItems} cardWidth={440} cardHeight={560} radius={0} depth={210} spread={170} tilt={17} tiltDirection="right" perspective={1400} visibleCards={3} falloff={0.16} blur={0.5} duration={700} autoplay autoplayDelay={4200} loop showControls showIndicators /></section>
-    <section id="sponsors" className="section"><SectionTitle>Our Sponsors</SectionTitle><div className="sponsor-carousel-wrap"><CircularCarousel items={sponsors.map((sponsor) => ({ src: sponsor.logo, alt: `${sponsor.name} logo`, title: sponsor.name }))} preset="cylinder" intro="rise" cardWidth={190} aspectRatio={166 / 110} curve={0} gap={18} speed={11} captions={false} depthFade={0} fadeColor="#F8F1E4" innerShade={0} className="sponsor-carousel" /></div></section>
+    <section id="vision" className="section vision-folder-section"><SectionTitle>Vision</SectionTitle><div className="vision-folder-stage"><Folder className="vision-folder-effect" items={visionItems} color="#C9A3B0" paperColor="#ffffff" size={compact ? 1.3 : 2.3} cornerRadius={14} layout="spread" openOn="click" draggable={false} zoomOnClick={false} intro coverContent={<LineSpiral className="vision-cover-spiral" colors={['#F8F1E4']} colorSpread={0} colorSpeed={0} lines={5} layers={3} twist={1} speed={1} spin={0.2} streaks={0.6} glow={0.6} mouseInteraction clickBurst />} /></div></section>
+    <section id="events" className="section"><SectionTitle>Events</SectionTitle><DepthCarousel className="event-depth-carousel" items={eventItems} cardWidth={eventCardWidth} cardHeight={eventCardHeight} radius={0} depth={compact ? 150 : 210} spread={compact ? 105 : 170} tilt={compact ? 12 : 17} tiltDirection="right" perspective={compact ? 1050 : 1400} visibleCards={compact ? 2 : 3} falloff={0.16} blur={0.5} duration={700} autoplay autoplayDelay={4200} loop showControls showIndicators /></section>
+    <section id="sponsors" className="section"><SectionTitle>Our Sponsors</SectionTitle><div className="sponsor-carousel-wrap"><CircularCarousel items={sponsors.map((sponsor) => ({ src: sponsor.logo, alt: `${sponsor.name} logo`, title: sponsor.name }))} preset="cylinder" intro="rise" cardWidth={sponsorCardWidth} aspectRatio={166 / 110} curve={0} gap={compact ? 12 : 18} speed={11} captions={false} depthFade={0} fadeColor="#F8F1E4" innerShade={0} className="sponsor-carousel" /></div></section>
     <section id="team" className="section"><SectionTitle>Team</SectionTitle><OfficeBearersGallery data={team} /></section>
     <section id="bearers" className="section"><span id="obs" className="anchor-alias" aria-hidden="true" /><SectionTitle>Office Bearers</SectionTitle><OfficeBearersGallery data={bearers} /></section>
   </main>;
