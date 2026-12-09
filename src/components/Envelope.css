@@ -238,13 +238,12 @@
 }
 
 .vision-folder-stage .envelope-root {
-  transform: translateY(calc(100px * var(--envelope-scale)));
+  transform: translateY(calc(60px * var(--envelope-scale)));
 }
 
 @media (max-width: 640px) {
   .vision-folder-stage .envelope-root {
-    transform: translateY(calc(140px * var(--envelope-scale)));
-    text-size
+    transform: translateY(calc(60px * var(--envelope-scale)));
   }
 }
 
