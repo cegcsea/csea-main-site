@@ -13,7 +13,7 @@
 .gallery-filters {
   display: grid;
   gap: 10px;
-  margin: 54px auto 54px;
+  margin: 36px auto 28px;
 }
 
 .gallery-filter-group {
@@ -21,78 +21,421 @@
   justify-content: center;
 }
 
-.gallery-filter-label {
-  color: var(--ac);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .gallery-filter-group .tabs {
   margin: 0;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
 }
 
-#gallery.section { padding-top: 58px; }
-#gallery > .section-title { margin-bottom: 0; }
-
-.tabs--events button {
-  font-size: 13.5px;
-  padding: 6px 12px;
+#gallery.section {
+  padding-top: 58px;
 }
 
-.gallery-spiral-wrap {
+#gallery > .section-title {
+  margin-bottom: 0;
+}
+
+/* Realistic Vintage Film Roll Stage */
+.film-roll-stage {
+  --film-burgundy: #5a1529;
+  --film-burgundy-deep: #360b17;
+  --film-cream: #efe6d5;
+  --film-ink: #582521;
+  --film-amber: #c89d66;
+
   position: relative;
-  width: 100%;
-  height: 460px;
-  margin-top: 0;
-  margin-bottom: 32px;
+  display: flex;
+  align-items: stretch;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1rem 0.5rem;
+  font-family: Georgia, 'Times New Roman', serif;
   overflow: hidden;
-  background: transparent;
 }
 
-.gallery-spiral {
-  width: 100%;
-  height: 100%;
+/* 35mm Film Canister on Left */
+.film-canister-unit {
+  position: relative;
+  z-index: 4;
+  flex-shrink: 0;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin-right: -4px;
 }
 
-.gallery-spiral .infinite-spiral__item {
-  box-sizing: border-box;
-  border-radius: 0;
-  border: 5px solid #fff;
-  box-shadow: 4px 4px 0 var(--bd);
+.canister-spool-cap {
+  width: 72px;
+  height: 16px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(90deg, #3b1311 0%, #8c5a49 38%, #54221e 72%, #2c0d0c 100%);
+  border: 1px solid #2b0c0b;
+  box-shadow: 0 3px 6px rgba(45, 14, 18, 0.35);
 }
 
-.gallery-spiral .infinite-spiral__item::before {
+.canister-spool-bottom {
+  border-radius: 2px 2px 6px 6px;
+}
+
+.canister-body {
+  flex: 1;
+  width: 86px;
+  background:
+    linear-gradient(
+      90deg,
+      #340b16 0%,
+      #7b1e3a 28%,
+      #96294a 52%,
+      #5c152b 82%,
+      #2d0912 100%
+    );
+  border-left: 1px solid #260710;
+  border-right: 1px solid #260710;
+  color: var(--film-cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.65rem 0.35rem;
+  gap: 0.35rem;
+  box-shadow: 6px 8px 18px rgba(48, 14, 21, 0.34);
+}
+
+.canister-brand {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--film-amber);
+}
+
+.canister-year {
+  font-size: 0.85rem;
+  line-height: 1.15;
+  color: var(--film-cream);
+}
+
+.canister-count {
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+
+.film-leader-tongue {
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 76%;
+  background: linear-gradient(90deg, rgba(54, 11, 23, 0.72), rgba(123, 30, 58, 0.25));
+  pointer-events: none;
+}
+
+/* Unrolling Viewport */
+.film-strip-viewport {
+  flex: 1;
+  min-width: 0;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.25;
+  transition:
+    clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease;
+}
+
+.film-roll-stage.is-unrolled .film-strip-viewport {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+.film-strip-track {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.35rem 1.2rem;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.film-strip-track::-webkit-scrollbar {
   display: none;
 }
 
-.gallery-spiral .infinite-spiral__item::after {
-  inset: 5%;
-  border-width: 5px;
+.film-strip-track:active {
+  cursor: grabbing;
 }
 
-.gallery-spiral .infinite-spiral__image {
-  inset: 14% !important;
-  width: 72% !important;
-  height: 72% !important;
-  clip-path: none;
-  object-fit: cover !important;
+/* Individual 35mm Rectangular Film Frame */
+.film-frame {
+  flex: 0 0 auto;
+  width: 310px;
+  background:
+    linear-gradient(180deg, #2d0913 0%, #461020 14%, #3a0d1a 86%, #260710 100%);
+  border-top: 1px solid rgba(239, 230, 213, 0.22);
+  border-bottom: 1px solid rgba(239, 230, 213, 0.22);
+  border-right: 2px dashed rgba(239, 230, 213, 0.26);
+  padding: 6px 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(45, 13, 19, 0.24);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.film-frame:not(.is-active) {
+  filter: sepia(0.22) brightness(0.92);
+}
+
+.film-frame.is-active {
+  transform: translateY(-4px) scale(1.015);
+  filter: sepia(0.06) brightness(1.02);
+  z-index: 2;
+}
+
+/* Perforated Sprocket Holes Along Top & Bottom of Film Strip */
+.film-sprocket-row {
+  height: 11px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--film-cream) 0 8px,
+    transparent 8px 18px
+  );
+  background-size: 18px 8px;
+  background-position: 0 1.5px;
+  background-repeat: repeat-x;
+  opacity: 0.88;
+}
+
+.film-frame-meta,
+.film-frame-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(239, 230, 213, 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.film-frame-meta span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Rectangular Photo Window (Matches Mostly Rectangular Photos) */
+.film-photo-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #efe6d5;
+  border: 2px solid #efe6d5;
+  box-shadow: inset 0 0 12px rgba(45, 13, 19, 0.35);
+  overflow: hidden;
+}
+
+.film-photo-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   object-position: center;
-  background: var(--ac);
+  display: block;
 }
 
-@media (max-width: 1000px) {
-  .gallery-spiral-wrap {
-    height: 420px;
+/* Transport Controls Below Film Strip */
+.film-controls-bar {
+  max-width: 1240px;
+  margin: 0.85rem auto 2rem;
+  padding: 0.65rem 0.9rem;
+  background: rgba(239, 230, 213, 0.82);
+  border: 1px solid rgba(100, 50, 46, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #582521;
+}
+
+.film-status-readout {
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.film-current-event {
+  font-style: italic;
+  color: #7b1e3a;
+}
+
+.film-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.film-control-btn {
+  background: #7b1e3a;
+  color: #efe6d5;
+  border: 1px solid #481020;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding: 0.42rem 0.78rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.2s ease;
+}
+
+.film-control-btn:hover {
+  background: #581328;
+  transform: translateY(-1px);
+}
+
+.film-control-secondary {
+  background: #efe6d5;
+  color: #582521;
+  border-color: rgba(100, 50, 46, 0.55);
+}
+
+.film-control-secondary:hover {
+  background: #e2d5be;
+  color: #360b17;
+}
+
+/* Lightbox Modal */
+.film-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(36, 9, 15, 0.78);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.film-lightbox-card {
+  width: min(860px, 100%);
+  background: #efe6d5;
+  border: 3px solid #5a1529;
+  box-shadow: 0 20px 44px rgba(24, 5, 10, 0.55);
+  padding: 0.85rem;
+  color: #582521;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.film-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px dashed rgba(100, 50, 46, 0.35);
+}
+
+.film-lightbox-close {
+  background: #7b1e3a;
+  color: #efe6d5;
+  border: none;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.film-lightbox-img-wrap {
+  width: 100%;
+  max-height: 72vh;
+  background: #260710;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+
+.film-lightbox-img-wrap img {
+  max-width: 100%;
+  max-height: calc(72vh - 16px);
+  object-fit: contain;
+  display: block;
+}
+
+/* Tablet & Mobile Responsiveness */
+@media (max-width: 780px) {
+  .film-canister-unit {
+    width: 68px;
+  }
+
+  .canister-spool-cap {
+    width: 54px;
+    height: 13px;
+  }
+
+  .canister-body {
+    width: 64px;
+    padding: 0.45rem 0.2rem;
+  }
+
+  .canister-year {
+    font-size: 0.74rem;
+  }
+
+  .film-frame {
+    width: 245px;
+    padding: 5px 9px;
+  }
+
+  .film-photo-window {
+    aspect-ratio: 4 / 3;
   }
 }
 
-@media (max-width: 700px) {
-  .gallery-spiral-wrap {
-    height: 360px;
+@media (max-width: 520px) {
+  .film-canister-unit {
+    width: 56px;
+  }
+
+  .canister-spool-cap {
+    width: 44px;
+    height: 11px;
+  }
+
+  .canister-body {
+    width: 54px;
+  }
+
+  .canister-brand,
+  .canister-count {
+    font-size: 0.48rem;
+  }
+
+  .film-frame {
+    width: 210px;
+    padding: 5px 8px;
+  }
+
+  .film-controls-bar {
+    justify-content: center;
+    text-align: center;
   }
 }
