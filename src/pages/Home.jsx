@@ -124,8 +124,31 @@ function Home() {
       </div>
     </section>
 
-    <section id="events" className="section"><SectionTitle>Events</SectionTitle><DepthCarousel className="event-depth-carousel" items={eventItems} cardWidth={440} cardHeight={560} radius={0} depth={210} spread={170} tilt={17} tiltDirection="right" perspective={1400} visibleCards={3} falloff={0.16} blur={0.5} duration={700} autoplay autoplayDelay={4200} loop showControls showIndicators /></section>
-    <section id="sponsors" className="section"><SectionTitle>Our Sponsors</SectionTitle><div className="sponsor-carousel-wrap"><CircularCarousel items={sponsors.map((sponsor) => ({ src: sponsor.logo, alt: `${sponsor.name} logo`, title: sponsor.name }))} preset="cylinder" intro="rise" cardWidth={190} aspectRatio={166 / 110} curve={0} gap={18} speed={11} captions={false} depthFade={0} fadeColor="#F8F1E4" innerShade={0} className="sponsor-carousel" /></div></section>
+    <section id="events" className="section">
+      <SectionTitle>Events</SectionTitle>
+      <DepthCarousel
+        className="event-depth-carousel"
+        items={eventItems}
+        cardWidth={440}
+        cardHeight={560}
+        radius={0}
+        depth={210}
+        spread={170}
+        tilt={17}
+        tiltDirection="right"
+        perspective={1400}
+        visibleCards={3}
+        falloff={0.16}
+        blur={0.5}
+        duration={700}
+        autoplay
+        autoplayDelay={3800}
+        loop
+        showControls
+        showIndicators
+      />
+    </section>
+    <section id="sponsors" className="section"><SectionTitle>Our Sponsors</SectionTitle><div className="sponsor-carousel-wrap"><CircularCarousel items={sponsors.map((sponsor) => ({ src: sponsor.logo, alt: `${sponsor.name} logo`, title: sponsor.name }))} preset="cylinder" intro="rise" cardWidth={190} aspectRatio={166 / 110} curve={0} gap={18} speed={1} captions={false} depthFade={0} fadeColor="#F8F1E4" innerShade={0} className="sponsor-carousel" /></div></section>
     <section id="team" className="section"><SectionTitle>Team</SectionTitle><TeamDeck members={team} /></section>
     <section id="bearers" className="section"><span id="obs" className="anchor-alias" aria-hidden="true" /><SectionTitle>Office Bearers</SectionTitle><OfficeBearersGallery data={bearers} /></section>
   </main>;
