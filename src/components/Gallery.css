@@ -400,6 +400,10 @@
     font-size: 0.74rem;
   }
 
+  .film-strip-track {
+    padding: 0.35rem 1.2rem;
+  }
+
   .film-frame {
     width: 245px;
     padding: 5px 9px;
@@ -429,8 +433,12 @@
     font-size: 0.48rem;
   }
 
+  .film-strip-track {
+    padding: 0.35rem 1.2rem;
+  }
+
   .film-frame {
-    width: 210px;
+    width: 168px;
     padding: 5px 8px;
   }
 

@@ -5,15 +5,15 @@ import './StampNavbar.css';
 
 const NAV_STAMPS = [
   //{ id: 'home', label: 'Home', code: '01', href: '/' },
-  { id: 'about', label: 'About', code: '02', href: '/#about' },
-  { id: 'vision', label: 'Vision', code: '03', href: '/#vision' },
-  { id: 'events', label: 'Events', code: '04', href: '/#events' },
-  { id: 'sponsors', label: 'Sponsors', code: '05', href: '/#sponsors' },
-  { id: 'team', label: 'Team', code: '06', href: '/#team' },
-  { id: 'bearers', label: 'Office Bearers', code: '07', href: '/#bearers' },
+  { id: 'about and vision', label: 'About & Vision', code: '02', href: '/#about' },
+  //{ id: 'vision', label: 'Vision', code: '03', href: '/#vision' },
+  { id: 'events', label: 'Events & Sponsors', code: '04', href: '/#events' },
+  //{ id: 'sponsors', label: 'Sponsors', code: '05', href: '/#sponsors' },
+  { id: 'team and bearers', label: 'Team & Office Bearers', code: '06', href: '/#team' },
+  //{ id: 'bearers', label: 'Office Bearers', code: '07', href: '/#bearers' },
   { id: 'former', label: 'Former Team', code: '08', href: '/former-team' },
   { id: 'gallery', label: 'Gallery', code: '09', href: '/gallery' },
-  { id: 'cookies', label: "Cookies'26", code: '10', href: cookiesUrl, external: true },
+  { id: 'cookies', label: "Cookies'26 ↗", code: '10', href: cookiesUrl, external: true },
   {
     id: 'study',
     label: 'Study Materials ↗',

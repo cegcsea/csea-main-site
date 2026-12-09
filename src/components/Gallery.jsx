@@ -268,11 +268,10 @@ function Gallery() {
       <div className="film-controls-bar">
         <button
           type="button"
-          className="film-control-btn"
-          onClick={() => stepFrame(-1)}
-          aria-label="Previous film frame"
+          className="film-control-btn film-control-secondary"
+          onClick={() => setIsPaused((prev) => !prev)}
         >
-          ← Prev Frame
+          {isPaused ? '▶ Resume Roll' : '❚❚ Pause Roll'}
         </button>
 
         <div className="film-status-readout">
@@ -289,10 +288,11 @@ function Gallery() {
         <div className="film-controls-right">
           <button
             type="button"
-            className="film-control-btn film-control-secondary"
-            onClick={() => setIsPaused((prev) => !prev)}
+            className="film-control-btn"
+            onClick={() => stepFrame(-1)}
+            aria-label="Previous film frame"
           >
-            {isPaused ? '▶ Resume Roll' : '❚❚ Pause Roll'}
+            ← Prev Frame
           </button>
           <button
             type="button"

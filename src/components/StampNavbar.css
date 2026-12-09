@@ -128,8 +128,8 @@
 /* Circular Vintage Postmark Cancellation Stamp */
 .postmark-seal {
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   border: 1.5px double rgba(100, 50, 46, 0.55);
   display: flex;
