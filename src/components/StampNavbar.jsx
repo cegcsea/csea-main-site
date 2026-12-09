@@ -3,22 +3,21 @@ import { Link, useLocation } from 'react-router-dom';
 import { sections, cookiesUrl } from '../data/site.js';
 import './StampNavbar.css';
 
-const NAV_SEALS = [
-  { id: 'about', label: 'About', code: '02', shape: 'rect', tilt: -2.4, href: '/#about' },
-  { id: 'vision', label: 'Vision', code: '03', shape: 'rect', tilt: 1.8, href: '/#vision' },
-  { id: 'events', label: 'Events', code: '04', shape: 'rect', tilt: -1.6, href: '/#events' },
-  { id: 'sponsors', label: 'Sponsors', code: '05', shape: 'rect', tilt: 2.1, href: '/#sponsors' },
-  { id: 'team', label: 'Team', code: '06', shape: 'rect', tilt: -2.2, href: '/#team' },
-  { id: 'bearers', label: 'Office Bearers', code: '07', shape: 'rect', tilt: 1.4, href: '/#bearers' },
-  { id: 'former', label: 'Former Team', code: '08', shape: 'rect', tilt: -1.8, href: '/former-team' },
-  { id: 'gallery', label: 'Gallery', code: '09', shape: 'rect', tilt: 2.0, href: '/gallery' },
-  { id: 'cookies', label: "Cookies'26", code: '10', shape: 'rect', tilt: -2.5, href: cookiesUrl, external: true },
+const NAV_STAMPS = [
+  //{ id: 'home', label: 'Home', code: '01', href: '/' },
+  { id: 'about and vision', label: 'About & Vision', code: '02', href: '/#about' },
+  //{ id: 'vision', label: 'Vision', code: '03', href: '/#vision' },
+  { id: 'events', label: 'Events & Sponsors', code: '04', href: '/#events' },
+  //{ id: 'sponsors', label: 'Sponsors', code: '05', href: '/#sponsors' },
+  { id: 'team and bearers', label: 'Team & Office Bearers', code: '06', href: '/#team' },
+  //{ id: 'bearers', label: 'Office Bearers', code: '07', href: '/#bearers' },
+  { id: 'former', label: 'Former Team', code: '08', href: '/former-team' },
+  { id: 'gallery', label: 'Gallery', code: '09', href: '/gallery' },
+  { id: 'cookies', label: "Cookies'26 ↗", code: '10', href: cookiesUrl, external: true },
   {
     id: 'study',
     label: 'Study Materials ↗',
     code: '11',
-    shape: 'rect',
-    tilt: 1.5,
     href: 'https://drive.google.com/drive/folders/1K5URK7ZMEXfmAE0yy2e5qN0xqSfJ8LnL?usp=sharing',
     external: true,
   },
@@ -26,8 +25,6 @@ const NAV_SEALS = [
     id: 'placement',
     label: 'Placements ↗',
     code: '12',
-    shape: 'round',
-    tilt: -1.7,
     href: 'https://placement.cseaceg.org.in',
     external: true,
   },
@@ -75,34 +72,18 @@ export default function StampNavbar() {
     return location.pathname === item.href;
   };
 
-  const renderSealItem = (item) => {
+  const renderStampItem = (item) => {
     const isActive = checkActive(item);
-    const className = `ink-seal-link seal-${item.shape}${isActive ? ' is-active' : ''}`;
-    const style = { '--seal-tilt': `${item.tilt}deg` };
-
-    const inner =
-      item.shape === 'round' ? (
-        /*<span className="round-seal-ring">
-          <span className="seal-top-arc">CEG · {item.code}</span>
-          <span className="seal-center-word">{item.label}</span>
-          <span className="seal-bottom-arc">✦ CSEA ✦</span>
-        </span>*/
-        <span className="rect-seal-frame">
-          <span className="rect-seal-header">
-            <span>DCSE · {item.code}</span>
-            <span>✦</span>
-          </span>
-          <span className="rect-seal-word">{item.label}</span>
+    const className = `postage-stamp-link${isActive ? ' is-active' : ''}`;
+    const inner = (
+      <span className="stamp-inner-box">
+        <span className="stamp-meta">
+          <span>CEG · {item.code}</span>
+          <span>✦</span>
         </span>
-      ) : (
-        <span className="rect-seal-frame">
-          <span className="rect-seal-header">
-            <span>DCSE · {item.code}</span>
-            <span>✦</span>
-          </span>
-          <span className="rect-seal-word">{item.label}</span>
-        </span>
-      );
+        <span className="stamp-label">{item.label}</span>
+      </span>
+    );
 
     if (item.external) {
       return (
@@ -112,7 +93,6 @@ export default function StampNavbar() {
           target="_blank"
           rel="noopener noreferrer"
           className={className}
-          style={style}
         >
           {inner}
         </a>
@@ -125,7 +105,6 @@ export default function StampNavbar() {
           key={item.id}
           href={item.href}
           className={className}
-          style={style}
           onClick={() => {
             setActiveSection(item.href.slice(2));
             setMenuOpen(false);
@@ -141,7 +120,6 @@ export default function StampNavbar() {
         key={item.id}
         to={item.href}
         className={className}
-        style={style}
         onClick={() => setMenuOpen(false)}
       >
         {inner}
@@ -151,57 +129,60 @@ export default function StampNavbar() {
 
   return (
     <>
-      <nav className="stamp-navbar" aria-label="Primary vintage seal navigation">
+      <nav className="stamp-navbar" aria-label="Primary stamp navigation">
         <div className="stamp-navbar-inner">
-          {/* Brand Official Seal */}
-          <Link to="/" className="brand-official-seal" aria-label="CSEA Home">
-            <span className="brand-seal-outer">
-              <span className="brand-seal-emblem">
-                <img
-                  src="/assets/csea-cream.png"
-                  alt="CSEA Logo"
-                  className="stamp-brand-logo"
-                />
-              </span>
-              <span className="brand-seal-text">
+          {/* Brand Postage Seal */}
+          <Link to="/" className="stamp-brand" aria-label="CSEA Home">
+            <span className="stamp-brand-perforation">
+              <img
+                src="/assets/csea-cream.png"
+                alt="CSEA Logo"
+                className="stamp-brand-logo"
+              />
+              <span className="stamp-brand-text">
                 <strong>CSEA · CEG</strong>
-                <small>GUINDY · EST. 1989</small>
+                <small>EST. 1989 · MADRAS</small>
               </span>
             </span>
           </Link>
 
-          {/* Desktop Mixed Round & Rectangular Seals */}
-          <div className="stamp-links-desktop">
-            {NAV_SEALS.map(renderSealItem)}
+          {/* Circular Vintage Postmark Accent */}
+          <div className="postmark-seal" aria-hidden="true">
+            <span>GUINDY</span>
+            <hr />
+            <span>DCSE</span>
           </div>
 
-          {/* Mobile Round Seal Menu Trigger */}
+          {/* Desktop Stamp Strip */}
+          <div className="stamp-links-desktop">
+            {NAV_STAMPS.map(renderStampItem)}
+          </div>
+
+          {/* Mobile Menu Toggle Stamp */}
           <button
             type="button"
-            className={`seal-menu-toggle${menuOpen ? ' is-open' : ''}`}
+            className={`stamp-menu-toggle${menuOpen ? ' is-open' : ''}`}
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
-            aria-label="Toggle navigation seals"
+            aria-label="Toggle navigation stamps"
           >
-            <span className="round-seal-ring">
-              <span className="seal-top-arc">CSEA</span>
-              <span className="seal-center-word">{menuOpen ? 'CLOSE' : 'MENU'}</span>
-              <span className="seal-bottom-arc">{menuOpen ? '✕' : '☰'}</span>
+            <span className="stamp-inner-box">
+              <span className="stamp-label">{menuOpen ? 'Close ✕' : 'Menu ☰'}</span>
             </span>
           </button>
         </div>
 
-        {/* Mobile Seal Sheet Drawer */}
+        {/* Mobile Stamp Sheet Drawer */}
         {menuOpen && (
           <div className="stamp-mobile-drawer">
             <div className="stamp-mobile-grid">
-              {NAV_SEALS.map(renderSealItem)}
+              {NAV_STAMPS.map(renderStampItem)}
             </div>
           </div>
         )}
       </nav>
 
-      {/* Spacer matching fixed navbar height */}
+      {/* Spacer so content below never hides behind the fixed navbar */}
       <div className="stamp-navbar-spacer" aria-hidden="true" />
     </>
   );

@@ -47,8 +47,8 @@ const DepthCarousel = ({
   items = DEFAULT_ITEMS,
   cardWidth = 300,
   cardHeight = 380,
-  radius = 18,
-  tint = '#05060a',
+  radius = 0,
+  tint = '#3d1612',
   depth = 220,
   spread = 90,
   tilt = 22,
@@ -59,8 +59,8 @@ const DepthCarousel = ({
   blur = 6,
   duration = 700,
   ease = 'power3.out',
-  autoplay = false,
-  autoplayDelay = 3200,
+  autoplay = true,
+  autoplayDelay = 3600,
   loop = true,
   showControls = true,
   showIndicators = true,
@@ -83,7 +83,6 @@ const DepthCarousel = ({
   const onChangeRef = useRef(onChange);
 
   const dragRef = useRef(null);
-  const wheelTimerRef = useRef(null);
   const autoTimerRef = useRef(null);
   const reducedRef = useRef(false);
 
@@ -136,7 +135,7 @@ const DepthCarousel = ({
       let opacity = d < 0 ? Math.max(0, 1 + d) : 1;
       if (!shown) opacity = 0;
 
-      const brightness = Math.max(0.15, 1 - back * cfg.falloff);
+      const brightness = Math.max(0.22, 1 - back * cfg.falloff);
       const blurPx = cfg.blur > 0 ? Math.min(cfg.blur, (back / Math.max(1, cfg.visibleCards)) * cfg.blur) : 0;
       const zi = Math.round(2000 - d * 20);
 
@@ -147,7 +146,7 @@ const DepthCarousel = ({
       el.style.pointerEvents = shown && opacity > 0.05 ? 'auto' : 'none';
 
       const ov = overlayRefs.current[i];
-      if (ov) ov.style.opacity = clamp(back * cfg.falloff * 1.25, 0, 0.86).toFixed(3);
+      if (ov) ov.style.opacity = clamp(back * cfg.falloff * 1.1, 0, 0.72).toFixed(3);
     }
   }, []);
 
@@ -219,29 +218,6 @@ const DepthCarousel = ({
     return () => ro.disconnect();
   }, [layout]);
 
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    const onWheel = e => {
-      const cfg = cfgRef.current;
-      if (cfg.count < 2) return;
-      e.preventDefault();
-      tweenRef.current?.kill();
-      const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      const delta = e.deltaMode === 1 ? raw * 24 : raw;
-      const step = clamp(delta / (cfg.cardWidth * 0.9), -0.6, 0.6);
-      posRef.current += step;
-      layout(posRef.current);
-      if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current);
-      wheelTimerRef.current = setTimeout(() => setFocus(Math.round(posRef.current), true), 130);
-    };
-    el.addEventListener('wheel', onWheel, { passive: false });
-    return () => {
-      el.removeEventListener('wheel', onWheel);
-      if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current);
-    };
-  }, [layout, setFocus]);
-
   const onPointerDown = useCallback(e => {
     const cfg = cfgRef.current;
     if (cfg.count < 2) return;
@@ -312,25 +288,33 @@ const DepthCarousel = ({
     [setFocus]
   );
 
+  // Automatic one-by-one shifting without any scroll trigger
   useEffect(() => {
-    reducedRef.current = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    reducedRef.current =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!autoplay || reducedRef.current || count < 2) return;
+
     const root = rootRef.current;
     let hovered = false;
     let focused = false;
+
     const stop = () => {
-      if (autoTimerRef.current) clearInterval(autoTimerRef.current);
-      autoTimerRef.current = null;
+      if (autoTimerRef.current) {
+        clearInterval(autoTimerRef.current);
+        autoTimerRef.current = null;
+      }
     };
+
     const start = () => {
       stop();
-      autoTimerRef.current = window.setInterval(
-        () => {
-          if (!hovered && !focused) navigateBy(1);
-        },
-        Math.max(cfgRef.current.autoplayDelay, 600)
-      );
+      autoTimerRef.current = window.setInterval(() => {
+        if (!hovered && !focused) {
+          navigateBy(1);
+        }
+      }, Math.max(cfgRef.current.autoplayDelay, 800));
     };
+
     const onEnter = () => {
       hovered = true;
     };
@@ -343,11 +327,13 @@ const DepthCarousel = ({
     const onFocusOut = () => {
       focused = false;
     };
+
     root?.addEventListener('mouseenter', onEnter);
     root?.addEventListener('mouseleave', onLeave);
     root?.addEventListener('focusin', onFocusIn);
     root?.addEventListener('focusout', onFocusOut);
     start();
+
     return () => {
       stop();
       root?.removeEventListener('mouseenter', onEnter);
@@ -359,12 +345,25 @@ const DepthCarousel = ({
 
   useEffect(() => {
     layout(posRef.current);
-  }, [layout, depth, spread, tilt, tiltDirection, visibleCards, falloff, blur, cardWidth, cardHeight, radius, count, perspective]);
+  }, [
+    layout,
+    depth,
+    spread,
+    tilt,
+    tiltDirection,
+    visibleCards,
+    falloff,
+    blur,
+    cardWidth,
+    cardHeight,
+    radius,
+    count,
+    perspective
+  ]);
 
   useEffect(
     () => () => {
       tweenRef.current?.kill();
-      if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current);
       if (autoTimerRef.current) clearInterval(autoTimerRef.current);
     },
     []
@@ -377,7 +376,7 @@ const DepthCarousel = ({
       style={{ '--dc-perspective': `${perspective}px` }}
       role="group"
       aria-roledescription="carousel"
-      aria-label="Depth carousel"
+      aria-label="Events carousel"
       tabIndex={0}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -397,11 +396,25 @@ const DepthCarousel = ({
             aria-hidden={active !== i}
             onClick={() => onCardClick(i)}
           >
-            <article className="event-depth-card" style={{ '--event-image-bg': item.imageBackground || '#111' }}>
+            <article
+              className="event-depth-card"
+              style={{ '--event-image-bg': item.imageBackground || '#F8F1E4' }}
+            >
               <div className="event-depth-card__inner">
-                <div className="event-depth-card__media">
-                  <img className="depth-carousel__img" src={item.image} alt={item.alt || ''} draggable={false} />
+                <div className="event-depth-card__kicker">
+                  <span>CSEA CHRONICLE</span>
+                  <span>NO. 0{i + 1}</span>
                 </div>
+
+                <div className="event-depth-card__media">
+                  <img
+                    className="depth-carousel__img"
+                    src={item.image}
+                    alt={item.alt || ''}
+                    draggable={false}
+                  />
+                </div>
+
                 <div className="event-depth-card__copy">
                   <h3>{item.title}</h3>
                   {item.subtitle && <small>{item.subtitle}</small>}

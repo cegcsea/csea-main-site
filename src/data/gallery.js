@@ -8,7 +8,7 @@ export const galleryYears = [
     { title: 'ABACUS', folder: 'csea-gallery-2025', files: imageFiles('ab', 9) },
     { title: 'CSE Batch of 2025', folder: 'csea-gallery-2025', files: imageFiles('b25-', 6) },
   ] },
-  { label: '2023-24', groups: [{ title: 'Gallery 2023-24', folder: 'csea-gallery-2024', files: [...imageFiles('', 16), '17.jpeg', ...Array.from({ length: 9 }, (_, index) => `${index + 18}.jpg`)] }] },
-  { label: '2022-23', groups: [{ title: 'Gallery 2022-23', folder: 'csea-gallery-2023', files: imageFiles('', 21) }] },
+  { label: '2023-24', groups: [{ title: 'Gallery', folder: 'csea-gallery-2024', files: [...imageFiles('', 16), '17.jpeg', ...Array.from({ length: 9 }, (_, index) => `${index + 18}.jpg`)] }] },
+  { label: '2022-23', groups: [{ title: 'Gallery', folder: 'csea-gallery-2023', files: imageFiles('', 21) }] },
 ];
 export const oldTab = new URLSearchParams(window.location.search).get('image_tab');

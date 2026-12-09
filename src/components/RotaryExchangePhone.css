@@ -1,0 +1,482 @@
+.exchange-phone-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #29221F;
+  user-select: none;
+}
+
+.exchange-phone-top-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.exchange-step-btn,
+.exchange-all-btn {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid #29221F;
+  background: #F5EBDD;
+  color: #29221F;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.exchange-step-btn:hover,
+.exchange-all-btn:hover {
+  background: #D9BFA7;
+  transform: translateY(-1px);
+}
+
+.exchange-all-btn.is-current {
+  background: #702B3B;
+  color: #F5EBDD;
+}
+
+.exchange-phone-assembly {
+  position: relative;
+  width: 440px;
+  max-width: 94vw;
+  padding-top: 44px;
+  display: flex;
+  justify-content: center;
+}
+
+.exchange-coiled-cord {
+  position: absolute;
+  right: 12px;
+  top: 72px;
+  width: 84px;
+  height: 112px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Curved Handset Resting on Top Cradles */
+.exchange-handset-rig {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 92px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.exchange-cradle {
+  position: absolute;
+  top: 56px;
+  width: 34px;
+  height: 22px;
+  background: linear-gradient(180deg, #8A374A 0%, #702B3B 100%);
+  border: 2.5px solid #29221F;
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: inset 0 2px 0 rgba(245, 235, 221, 0.35);
+}
+
+.exchange-cradle--left {
+  left: 58px;
+}
+
+.exchange-cradle--right {
+  right: 58px;
+}
+
+.exchange-cradle-screw {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #D9BFA7;
+  border: 1px solid #29221F;
+}
+
+.exchange-handset {
+  position: relative;
+  width: 100%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exchange-handset-earpiece,
+.exchange-handset-mouthpiece {
+  position: relative;
+  width: 88px;
+  height: 62px;
+  border-radius: 26px 26px 18px 18px;
+  background: radial-gradient(circle at 35% 28%, #933D51 0%, #702B3B 68%, #521D29 100%);
+  border: 2.5px solid #29221F;
+  box-shadow:
+    0 5px 0 #29221F,
+    inset 0 2px 4px rgba(245, 235, 221, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exchange-handset-grip {
+  flex: 1;
+  height: 24px;
+  margin: 0 -6px;
+  background: linear-gradient(180deg, #8F3A4D 0%, #702B3B 55%, #531E2A 100%);
+  border-top: 2.5px solid #29221F;
+  border-bottom: 2.5px solid #29221F;
+  box-shadow:
+    0 4px 0 #29221F,
+    inset 0 3px 3px rgba(245, 235, 221, 0.25);
+  border-radius: 999px;
+}
+
+.exchange-perforations-svg {
+  width: 58px;
+  height: 42px;
+}
+
+/* Telephone Base Body */
+.exchange-phone-base {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 58px 22px 24px;
+  border-radius: 42px 42px 32px 32px;
+  background:
+    radial-gradient(circle at 50% 25%, #F5EBDD 0%, #EADAC4 62%, #D9BFA7 100%);
+  border: 3px solid #29221F;
+  box-shadow:
+    0 10px 0 #29221F,
+    0 18px 28px rgba(41, 34, 31, 0.22),
+    inset 0 2px 0 rgba(255, 252, 246, 0.85),
+    inset 0 -6px 14px rgba(184, 149, 130, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.exchange-base-screw {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #B89582;
+  border: 1.5px solid #29221F;
+  box-shadow: inset 1px 1px 0 #F5EBDD;
+}
+
+.exchange-base-screw::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 1px;
+  right: 1px;
+  height: 1.2px;
+  background: #29221F;
+  transform: rotate(28deg);
+}
+
+.exchange-base-screw--tl { top: 22px; left: 22px; }
+.exchange-base-screw--tr { top: 22px; right: 22px; }
+.exchange-base-screw--bl { bottom: 18px; left: 24px; }
+.exchange-base-screw--br { bottom: 18px; right: 24px; }
+
+.exchange-engraved-plate {
+  margin-bottom: 6px;
+  padding: 3px 14px;
+  border: 1.5px solid #29221F;
+  border-radius: 3px;
+  background: #D9BFA7;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 242, 0.75),
+    0 1px 0 #29221F;
+}
+
+.exchange-engraved-plate span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #29221F;
+  text-shadow: 0 1px 0 rgba(255, 250, 242, 0.8);
+}
+
+.exchange-fixed-indicator {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 8;
+  margin-bottom: -4px;
+}
+
+/* Rotating Category Ring + Rotary Wheel */
+.exchange-dial-zone {
+  position: relative;
+  width: 356px;
+  height: 356px;
+  max-width: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.exchange-dial-zone.is-dragging {
+  cursor: grabbing;
+  touch-action: none;
+}
+
+.exchange-dial-zone:focus-visible {
+  outline: 2.5px dashed #702B3B;
+  outline-offset: 4px;
+}
+
+.exchange-category-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      transparent 52%,
+      rgba(184, 149, 130, 0.28) 52.5%,
+      rgba(184, 149, 130, 0.28) 98%,
+      #29221F 98.5%
+    );
+  border: 2px solid #29221F;
+  will-change: transform;
+}
+
+.exchange-ring-spoke {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 50%;
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+.exchange-ring-label {
+  pointer-events: auto;
+  position: relative;
+  top: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #29221F;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.exchange-ring-label:hover {
+  background: #D9BFA7;
+  border-color: #29221F;
+}
+
+.exchange-ring-label.is-selected {
+  background: #702B3B;
+  color: #F5EBDD;
+  border-color: #29221F;
+}
+
+/* Inner Rotary Dial Wheel */
+.exchange-rotary-wheel {
+  position: relative;
+  z-index: 4;
+  width: 194px;
+  height: 194px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 5px 0 #29221F,
+    0 8px 14px rgba(41, 34, 31, 0.25);
+}
+
+.exchange-rotary-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.exchange-finger-stop {
+  position: absolute;
+  top: 14px;
+  right: 26px;
+  width: 12px;
+  height: 18px;
+  border-radius: 4px;
+  background: #702B3B;
+  border: 2px solid #29221F;
+  z-index: 5;
+}
+
+/* Central Category Display */
+.exchange-center-display {
+  position: relative;
+  z-index: 6;
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #863548 0%, #702B3B 75%, #561E2C 100%);
+  border: 2.5px solid #29221F;
+  box-shadow:
+    inset 0 2px 5px rgba(245, 235, 221, 0.28),
+    0 2px 0 #29221F;
+  color: #F5EBDD;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+  gap: 1px;
+}
+
+.exchange-center-eyebrow {
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #D9BFA7;
+  text-transform: uppercase;
+}
+
+.exchange-center-value {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #F5EBDD;
+  max-width: 86px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exchange-center-count {
+  font-size: 9px;
+  color: #F5EBDD;
+  opacity: 0.9;
+}
+
+.exchange-base-speaker {
+  margin-top: 10px;
+  display: flex;
+  gap: 5px;
+}
+
+.exchange-base-speaker span {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: #29221F;
+  opacity: 0.72;
+}
+
+.exchange-instruction-hint {
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #702B3B;
+}
+
+@media (max-width: 768px) {
+  .exchange-phone-assembly {
+    width: 344px;
+    padding-top: 38px;
+  }
+
+  .exchange-handset-rig {
+    width: 274px;
+    height: 78px;
+  }
+
+  .exchange-handset-earpiece,
+  .exchange-handset-mouthpiece {
+    width: 72px;
+    height: 52px;
+  }
+
+  .exchange-cradle {
+    top: 48px;
+    width: 28px;
+    height: 18px;
+  }
+
+  .exchange-cradle--left {
+    left: 46px;
+  }
+
+  .exchange-cradle--right {
+    right: 46px;
+  }
+
+  .exchange-phone-base {
+    padding: 46px 12px 18px;
+    border-radius: 34px 34px 26px 26px;
+  }
+
+  .exchange-dial-zone {
+    width: 312px;
+    height: 312px;
+  }
+
+  .exchange-ring-label {
+    font-size: 8.8px;
+    padding: 1.5px 4px;
+  }
+
+  .exchange-rotary-wheel {
+    width: 168px;
+    height: 168px;
+  }
+
+  .exchange-center-display {
+    width: 84px;
+    height: 84px;
+  }
+
+  .exchange-center-value {
+    font-size: 11.5px;
+  }
+
+  .exchange-coiled-cord {
+    width: 64px;
+    height: 88px;
+    right: 4px;
+    top: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exchange-category-ring,
+  .exchange-step-btn,
+  .exchange-all-btn,
+  .exchange-ring-label {
+    transition: none !important;
+  }
+}
