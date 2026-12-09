@@ -1,0 +1,136 @@
+.exchange-profile-card {
+  flex: 0 0 auto;
+  width: 224px;
+  animation: exchangeCardFadeIn 0.36s ease both;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+@keyframes exchangeCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.exchange-profile-card-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 10px 10px 12px;
+  background: #F5EBDD;
+  border: 2px solid #29221F;
+  box-shadow: 4px 4px 0 #29221F;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.exchange-profile-card-btn:hover {
+  transform: translate(-2px, -3px) rotate(-0.4deg);
+  box-shadow: 6px 7px 0 #702B3B;
+}
+
+.exchange-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #D9BFA7;
+  border: 1.5px solid #29221F;
+}
+
+.exchange-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: sepia(18%) contrast(0.98) saturate(0.84);
+  transition: transform 0.28s ease, filter 0.28s ease;
+}
+
+.exchange-profile-card-btn:hover .exchange-portrait-frame img {
+  transform: scale(1.035);
+  filter: sepia(0%) contrast(1.02) saturate(1.06);
+}
+
+.exchange-portrait-tag {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 2;
+  padding: 2px 7px;
+  background: #702B3B;
+  color: #F5EBDD;
+  border: 1px solid #29221F;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.exchange-card-meta {
+  padding-top: 9px;
+  border-top: 1px solid #B89582;
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exchange-bearer-name {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #29221F;
+  transition: color 0.2s ease;
+}
+
+.exchange-bearer-role {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #702B3B;
+  transition: letter-spacing 0.2s ease, font-weight 0.2s ease;
+}
+
+.exchange-profile-card-btn:hover .exchange-bearer-name {
+  color: #702B3B;
+}
+
+.exchange-profile-card-btn:hover .exchange-bearer-role {
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .exchange-profile-card {
+    width: 176px;
+  }
+
+  .exchange-bearer-name {
+    font-size: 13px;
+  }
+
+  .exchange-bearer-role {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exchange-profile-card {
+    animation: none;
+  }
+  .exchange-profile-card-btn,
+  .exchange-portrait-frame img,
+  .exchange-bearer-name,
+  .exchange-bearer-role {
+    transition: none !important;
+  }
+}

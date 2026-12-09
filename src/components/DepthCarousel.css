@@ -1,3 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+
+.depth-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: var(--dc-perspective, 1400px);
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.depth-carousel:active {
+  cursor: grabbing;
+}
+
+.depth-carousel:focus-visible {
+  outline: 2px solid rgba(123, 30, 58, 0.5);
+  outline-offset: 4px;
+}
+
+.depth-carousel__stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.depth-carousel__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  overflow: hidden;
+  background: #F8F1E4;
+  box-shadow:
+    0 24px 48px -18px rgba(48, 18, 22, 0.45),
+    0 8px 18px -10px rgba(20, 12, 10, 0.35);
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.depth-carousel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.depth-carousel__tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
 .depth-carousel__arrow {
   position: absolute;
   top: 50%;
@@ -63,73 +129,7 @@
   background: #F8F1E4;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
-
-.depth-carousel {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 320px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: var(--dc-perspective, 1400px);
-  perspective-origin: 50% 50%;
-  touch-action: pan-y;
-  outline: none;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grab;
-}
-
-.depth-carousel:active {
-  cursor: grabbing;
-}
-
-.depth-carousel:focus-visible {
-  outline: 2px solid rgba(123, 30, 58, 0.5);
-  outline-offset: 4px;
-}
-
-.depth-carousel__stage {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-}
-
-.depth-carousel__card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform-origin: center center;
-  overflow: hidden;
-  background: #7B1E3A;
-  box-shadow:
-    0 24px 48px -18px rgba(48, 18, 22, 0.5),
-    0 8px 18px -10px rgba(20, 12, 10, 0.35);
-  will-change: transform, opacity, filter;
-  cursor: pointer;
-  transform: translate(-50%, -50%);
-}
-
-.depth-carousel__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  pointer-events: none;
-  -webkit-user-drag: none;
-}
-
-.depth-carousel__tint {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-}
-
-/* Inverted Vintage Broadsheet Card: Burgundy Ground + Cream Frame & Ink */
+/* Vintage Broadsheet / Parchment Event Card */
 .event-depth-carousel {
   min-height: 690px;
   height: 690px;
@@ -143,34 +143,33 @@
 }
 
 .event-depth-card {
-  --burgundy-base: #7B1E3A;
-  --burgundy-dark: #541125;
-  --vintage-cream: #F8F1E4;
-  --vintage-cream-soft: rgba(248, 241, 228, 0.88);
-  --vintage-ink: #191210;
+  --parchment-base: #F6EFE0;
+  --parchment-shadow: #DFCEB0;
+  --vintage-burgundy: #7B1E3A;
+  --vintage-ink: #1C1311;
 
   width: 100%;
   height: 100%;
   box-sizing: border-box;
   padding: 12px;
   border: 2.5px solid var(--vintage-ink);
-  background-color: var(--burgundy-base);
+  background-color: var(--parchment-base);
   background-image:
     radial-gradient(
-      ellipse at 50% 42%,
-      rgba(155, 42, 76, 0.45) 15%,
-      rgba(123, 30, 58, 0.2) 72%,
-      rgba(56, 11, 24, 0.55) 100%
+      ellipse at 50% 45%,
+      rgba(255, 251, 242, 0.82) 20%,
+      rgba(218, 194, 162, 0.25) 75%,
+      rgba(123, 30, 58, 0.16) 100%
     ),
     repeating-linear-gradient(
       0deg,
-      rgba(248, 241, 228, 0.035) 0 1px,
+      rgba(123, 30, 58, 0.035) 0 1px,
       transparent 1px 14px
     );
   box-shadow:
     8px 8px 0 var(--vintage-ink),
-    inset 0 0 26px rgba(34, 7, 15, 0.35);
-  color: var(--vintage-cream);
+    inset 0 0 26px rgba(120, 72, 48, 0.16);
+  color: var(--vintage-ink);
   font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
 }
 
@@ -183,8 +182,8 @@
   flex-direction: column;
   gap: 10px;
   padding: 10px 12px 12px;
-  border: 1.5px solid var(--vintage-cream);
-  outline: 1px solid rgba(248, 241, 228, 0.45);
+  border: 1.5px solid var(--vintage-burgundy);
+  outline: 1px solid rgba(123, 30, 58, 0.45);
   outline-offset: 3px;
 }
 
@@ -193,13 +192,13 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 6px;
-  border-bottom: 1.5px double rgba(248, 241, 228, 0.55);
+  border-bottom: 1.5px double rgba(123, 30, 58, 0.55);
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--vintage-cream-soft);
+  color: var(--vintage-burgundy);
 }
 
 .event-depth-card__media {
@@ -211,11 +210,9 @@
   justify-content: center;
   overflow: hidden;
   padding: 12px;
-  border: 1.5px solid var(--vintage-cream);
+  border: 1.5px solid var(--vintage-ink);
   background: var(--event-image-bg, #F8F1E4);
-  box-shadow:
-    3px 3px 0 var(--vintage-ink),
-    inset 0 0 10px rgba(25, 18, 16, 0.14);
+  box-shadow: inset 0 0 12px rgba(25, 18, 16, 0.18);
 }
 
 .event-depth-card__media .depth-carousel__img {
@@ -232,8 +229,8 @@
   display: flex;
   flex-direction: column;
   padding: 6px 4px 4px;
-  border-top: 1.5px double rgba(248, 241, 228, 0.55);
-  color: var(--vintage-cream);
+  border-top: 1.5px double rgba(123, 30, 58, 0.55);
+  color: var(--vintage-ink);
 }
 
 .event-depth-card__copy h3 {
@@ -243,7 +240,7 @@
   font-size: 24px;
   line-height: 1.12;
   letter-spacing: 0.04em;
-  color: var(--vintage-cream);
+  color: var(--vintage-burgundy);
   text-align: center;
 }
 
@@ -251,13 +248,13 @@
   display: block;
   margin-bottom: 8px;
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(248, 241, 228, 0.32);
+  border-bottom: 1px solid rgba(123, 30, 58, 0.3);
   font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
   font-style: italic;
   font-weight: 600;
   font-size: 13px;
   line-height: 1.25;
-  color: var(--vintage-cream-soft);
+  color: #54222b;
   text-align: center;
 }
 
@@ -269,8 +266,8 @@
   font-size: 14px;
   line-height: 1.48;
   text-align: justify;
-  color: var(--vintage-cream);
-  scrollbar-color: rgba(248, 241, 228, 0.55) transparent;
+  color: var(--vintage-ink);
+  scrollbar-color: rgba(123, 30, 58, 0.5) transparent;
 }
 
 @media (max-width: 700px) {
@@ -306,7 +303,6 @@
     line-height: 1.42;
   }
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   .depth-carousel__card {
