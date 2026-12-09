@@ -1,0 +1,406 @@
+.envelope-root {
+  --envelope-ground: rgba(72, 32, 28, 0.28);
+  --envelope-ink: #4b1d19;
+  --envelope-burgundy: #7b1e3a;
+  --envelope-burgundy-dark: #481020;
+  --envelope-cream: #f2e8d5;
+
+  position: relative;
+  display: inline-block;
+  width: var(--envelope-w);
+  height: calc(var(--envelope-h) + calc(18px * var(--envelope-scale)));
+  vertical-align: middle;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.envelope-stage {
+  position: relative;
+  width: var(--envelope-w);
+  height: var(--envelope-h);
+  perspective: var(--envelope-depth);
+  perspective-origin: calc(var(--envelope-w) / 2) calc(var(--envelope-h) / 2);
+  cursor: pointer;
+  outline: none;
+  isolation: isolate;
+}
+
+.envelope-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 0%;
+  will-change: transform, opacity;
+}
+
+.envelope-ground {
+  width: var(--envelope-w);
+  height: calc(var(--envelope-h) * 0.16);
+  margin-top: calc(var(--envelope-h) * -0.08);
+  border-radius: 50%;
+  background: var(--envelope-ground);
+  filter: blur(calc(var(--envelope-h) * 0.06));
+  pointer-events: none;
+}
+
+
+/* Completely Opaque Crinkled Parchment Texture */
+.envelope-back-paper {
+  box-sizing: border-box;
+  width: var(--envelope-w);
+  height: var(--envelope-h);
+  background-color: #d8c2a1;
+  background-image:
+    radial-gradient(
+      ellipse at 50% 45%,
+      #ead8ba 12%,
+      #d4ba96 68%,
+      #b5926e 100%
+    ),
+    conic-gradient(
+      from 32deg at 26% 30%,
+      rgba(116, 62, 46, 0.14),
+      rgba(255, 248, 232, 0.18),
+      rgba(104, 52, 40, 0.12),
+      rgba(255, 248, 232, 0.14)
+    ),
+    repeating-linear-gradient(
+      22deg,
+      rgba(98, 48, 38, 0.08) 0 1px,
+      transparent 1px 11px
+    ),
+    repeating-linear-gradient(
+      -36deg,
+      rgba(255, 250, 240, 0.18) 0 1px,
+      transparent 1px 14px
+    );
+  border: 1.5px solid rgba(100, 50, 46, 0.48);
+  box-shadow:
+    inset 0 0 28px rgba(92, 42, 34, 0.28),
+    0 14px 26px rgba(62, 24, 20, 0.25);
+}
+
+.envelope-pocket {
+  width: var(--envelope-w);
+  height: var(--envelope-h);
+  pointer-events: none;
+}
+
+.envelope-pocket-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Fully opaque side & bottom folds so cards inside never show through */
+.envelope-side-fold-left {
+  fill: #cdb28e;
+  stroke: rgba(100, 50, 46, 0.42);
+  stroke-width: 1.1;
+}
+
+.envelope-side-fold-right {
+  fill: #c3a680;
+  stroke: rgba(100, 50, 46, 0.42);
+  stroke-width: 1.1;
+}
+
+.envelope-bottom-pocket {
+  fill: #e2cca9;
+  stroke: rgba(100, 50, 46, 0.45);
+  stroke-width: 1.1;
+  filter: drop-shadow(0 -2px 5px rgba(72, 30, 24, 0.2));
+}
+
+/* Upper Triangular Flap */
+
+.envelope-top-flap-wrap {
+  box-sizing: border-box;
+  width: var(--envelope-w);
+  height: var(--envelope-flap-h);
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+}
+
+.envelope-top-flap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.envelope-top-triangle {
+  fill: #e0c8a5;
+  stroke: rgba(100, 50, 46, 0.46);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 5px 8px rgba(68, 26, 20, 0.24));
+}
+
+/* Burgundy Seal with CSEA Logo Rotated 45 Degrees */
+.envelope-csea-seal {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--envelope-flap-h) * 0.90);
+  transform: translate(-50%, -50%);
+  width: calc(54px * var(--envelope-scale));
+  height: calc(54px * var(--envelope-scale));
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, opacity 0.25s ease;
+}
+
+.envelope-csea-seal:hover {
+  transform: translate(-50%, -52%) scale(1.06);
+}
+
+.envelope-seal-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #9e2b4d 0%,
+    var(--envelope-burgundy) 56%,
+    var(--envelope-burgundy-dark) 100%
+  );
+  border: calc(2px * var(--envelope-scale)) solid rgba(242, 232, 213, 0.85);
+  box-shadow:
+    0 5px 12px rgba(48, 12, 20, 0.38),
+    inset 0 0 0 calc(1px * var(--envelope-scale)) rgba(48, 12, 20, 0.55);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.envelope-seal-logo {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  transform: rotate(-45deg);
+  pointer-events: none;
+  display: block;
+}
+
+/* Pop-Up Cards (Hidden initially, revealed when seal is clicked) */
+.envelope-card-slot {
+  width: var(--envelope-doc-w);
+  height: var(--envelope-doc-h);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  outline: none;
+}
+
+.envelope-fallback-card {
+  width: 100%;
+  height: 100%;
+  background: var(--envelope-cream);
+  border: 1.5px solid var(--envelope-burgundy);
+  padding: calc(10px * var(--envelope-scale));
+  box-sizing: border-box;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--envelope-ink);
+}
+
+/* Push entire Vision section & envelope down with plenty of breathing space from title */
+/* Vision Section */
+
+#vision.vision-folder-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.vision-folder-section > .section-title {
+  margin-bottom: 5rem;
+}
+
+.vision-folder-stage {
+  position: relative;
+  margin-top: 2rem;
+
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: visible;
+}
+
+.vision-folder-stage .envelope-root {
+  transform: translateY(calc(100px * var(--envelope-scale)));
+}
+
+@media (max-width: 640px) {
+  .vision-folder-stage .envelope-root {
+    transform: translateY(calc(140px * var(--envelope-scale)));
+    text-size
+  }
+}
+
+@media (max-width: 640px) {
+  #vision.vision-folder-section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .vision-folder-section > .section-title {
+    margin-bottom: 3.5rem;
+  }
+
+  .vision-folder-stage {
+    margin-top: 1rem;
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+  }
+}
+
+/* Grand Vintage Card Design & Typography */
+.vintage-vision-card {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: calc(4px * var(--envelope-scale));
+  padding: calc(7px * var(--envelope-scale));
+  background-color: #f3ead8;
+  background-image:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(255, 251, 242, 0.78) 25%,
+      rgba(206, 142, 146, 0.24) 74%,
+      rgba(123, 30, 58, 0.34) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(123, 30, 58, 0.04) 0 1px,
+      transparent 1px 14px
+    );
+  border: 1.5px solid rgba(123, 30, 58, 0.48);
+  box-shadow:
+    0 calc((6px + var(--envelope-lift, 0) * 14px) * var(--envelope-scale))
+      calc((16px + var(--envelope-lift, 0) * 24px) * var(--envelope-scale))
+      rgba(54, 16, 22, 0.26),
+    inset 0 0 calc(16px * var(--envelope-scale)) rgba(123, 30, 58, 0.14);
+}
+.vintage-vision-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+
+  border: 1px solid rgba(123, 30, 58, 0.36);
+  outline: 1.5px solid rgba(123, 30, 58, 0.14);
+  outline-offset: calc(2px * var(--envelope-scale));
+
+  border-radius: calc(2px * var(--envelope-scale));
+
+  padding: calc(10px * var(--envelope-scale))
+           calc(9px * var(--envelope-scale));
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+
+  overflow: hidden;
+}
+
+.vintage-vision-crest {
+  flex-shrink: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: calc(8px * var(--envelope-scale));
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7b1e3a;
+  border-bottom: 1px solid rgba(123, 30, 58, 0.25);
+  padding-bottom: calc(3px * var(--envelope-scale));
+  width: 100%;
+}
+
+.vintage-vision-text {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+
+  margin: calc(6px * var(--envelope-scale)) 0;
+  padding: 0 calc(3px * var(--envelope-scale));
+
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: calc(9.2px * var(--envelope-scale));
+  line-height: 1.45;
+  color: #481815;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(123, 30, 58, 0.45) transparent;
+  text-align: left;
+}
+
+.vintage-vision-text::-webkit-scrollbar {
+  width: 3px;
+}
+
+.vintage-vision-text::-webkit-scrollbar-thumb {
+  background: rgba(123, 30, 58, 0.45);
+  border-radius: 10px;
+}
+
+.vintage-vision-text::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vintage-vision-flourish {
+  flex-shrink: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: calc(9px * var(--envelope-scale));
+  color: #7b1e3a;
+  opacity: 0.78;
+}
+
+.vintage-vision-crest {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: calc(8px * var(--envelope-scale));
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7b1e3a;
+  border-bottom: 1px solid rgba(123, 30, 58, 0.25);
+  padding-bottom: calc(3px * var(--envelope-scale));
+  width: 100%;
+}
+
+.vintage-vision-flourish {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: calc(9px * var(--envelope-scale));
+  color: #7b1e3a;
+  opacity: 0.78;
+}
+
+@media screen and (max-width: 640px) {
+  .vintage-vision-text,
+  .vintage-vision-text p {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+  }
+
+  .vintage-vision-crest {
+    font-size: 9px !important;
+  }
+
+  .vintage-vision-flourish {
+    font-size: 10px !important;
+  }
+}
