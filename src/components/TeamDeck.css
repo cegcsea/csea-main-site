@@ -1,0 +1,402 @@
+.team-deck-wrapper {
+  --deck-burgundy: #7b1e3a;
+  --deck-burgundy-dark: #46101f;
+  --deck-rose-vignette: rgba(138, 48, 62, 0.34);
+  --deck-cream: #f4ecdc;
+  --deck-cream-deep: #e6dac3;
+  --deck-ink: #562420;
+  --deck-gold-ink: #7b1e3a;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+  margin-top: 1.5rem;
+  padding: 0 0.75rem;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* Mobile flow places the deck at the top and deals cards downward */
+.team-deck-wrapper.is-mobile-flow {
+  flex-direction: column-reverse;
+  gap: 1.65rem;
+}
+
+/* Aligned Three-Card Row */
+.revealed-cards-row {
+  width: 100%;
+  max-width: 990px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  align-items: stretch;
+}
+
+.playing-card-slot {
+  perspective: 1300px;
+  min-height: 375px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(72px) scale(0.88);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* On mobile notepad flow, cards emerge downward from the deck above */
+.is-mobile-flow .playing-card-slot {
+  transform: translateY(-42px) scale(0.92);
+}
+
+.playing-card-slot.is-dealt {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.playing-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 375px;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.playing-card-slot.is-flipped .playing-card-inner {
+  transform: rotateY(180deg);
+}
+
+.playing-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 28px rgba(58, 17, 25, 0.22);
+}
+
+/* Back Face: Burgundy Card with csea-burgundy.png */
+.playing-card-back {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(168, 42, 78, 0.32), rgba(46, 10, 19, 0.88)),
+    linear-gradient(155deg, var(--deck-burgundy) 0%, var(--deck-burgundy-dark) 100%);
+  border: 2px solid var(--deck-burgundy-dark);
+  padding: 12px;
+  display: flex;
+}
+
+.card-back-frame {
+  flex: 1;
+  border: 1px solid rgba(244, 236, 220, 0.48);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: rgba(54, 12, 22, 0.25);
+}
+
+.csea-deck-logo {
+  width: 138px;
+  max-width: 85%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.card-back-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--deck-cream);
+  opacity: 0.92;
+}
+
+/* Front Face: Grand Vintage Pinteresty Rosy Vignette & Cream Archival Card */
+.playing-card-front {
+  transform: rotateY(180deg);
+  background-color: var(--deck-cream);
+  background-image:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(255, 250, 238, 0.72) 22%,
+      rgba(214, 152, 152, 0.24) 68%,
+      var(--deck-rose-vignette) 100%
+    ),
+    radial-gradient(rgba(100, 50, 46, 0.1) 0.7px, transparent 0.7px),
+    repeating-linear-gradient(
+      0deg,
+      rgba(123, 30, 58, 0.035) 0 1px,
+      transparent 1px 18px
+    );
+  background-size: 100% 100%, 6px 6px, 100% 100%;
+  border: 1.5px solid rgba(123, 30, 58, 0.42);
+  padding: 10px;
+  display: flex;
+}
+
+.vintage-card-mat {
+  position: relative;
+  flex: 1;
+  border: 1px solid rgba(123, 30, 58, 0.34);
+  outline: 2px solid rgba(123, 30, 58, 0.14);
+  outline-offset: 3px;
+  border-radius: 9px;
+  padding: 0.9rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 0 26px rgba(123, 30, 58, 0.14);
+}
+
+/* Vintage Corner Accents */
+.corner-flourish {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--deck-gold-ink);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.corner-tl {
+  top: 5px;
+  left: 5px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.corner-tr {
+  top: 5px;
+  right: 5px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.corner-bl {
+  bottom: 5px;
+  left: 5px;
+  border-bottom: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.corner-br {
+  bottom: 5px;
+  right: 5px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.card-portrait-wrap {
+  width: 100%;
+  height: 215px;
+  border-radius: 6px;
+  overflow: hidden;
+  padding: 4px;
+  background: rgba(255, 250, 240, 0.78);
+  border: 1px solid rgba(123, 30, 58, 0.32);
+  box-shadow: 0 5px 12px rgba(72, 24, 30, 0.14);
+  box-sizing: border-box;
+}
+
+.card-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 4px;
+  display: block;
+  filter: sepia(0.14) contrast(1.03);
+}
+
+.vintage-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--deck-gold-ink);
+  font-size: 0.72rem;
+  opacity: 0.7;
+  margin: 0.25rem 0;
+}
+
+.vintage-divider::before,
+.vintage-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(123, 30, 58, 0.35),
+    transparent
+  );
+}
+
+.card-member-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+}
+
+.card-role-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--deck-burgundy);
+  border-bottom: 1px solid rgba(123, 30, 58, 0.25);
+  padding-bottom: 0.2rem;
+}
+
+.card-member-name {
+  margin: 0.1rem 0 0;
+  font-size: 1.08rem;
+  font-weight: normal;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  color: #3d1614;
+}
+
+/* Burgundy Card Deck */
+.deck-bottom-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.burgundy-card-deck {
+  position: relative;
+  width: 152px;
+  height: 210px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.22s ease;
+}
+
+.burgundy-card-deck:hover {
+  transform: translateY(-4px);
+}
+
+.deck-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  background: var(--deck-burgundy-dark);
+  border: 1.5px solid rgba(244, 236, 220, 0.3);
+}
+
+.deck-layer-3 {
+  transform: translate(-7px, 7px);
+  opacity: 0.78;
+}
+
+.deck-layer-2 {
+  transform: translate(-3.5px, 3.5px);
+  opacity: 0.9;
+}
+
+.deck-top-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  padding: 8px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(168, 42, 78, 0.32), rgba(46, 10, 19, 0.88)),
+    linear-gradient(155deg, var(--deck-burgundy) 0%, var(--deck-burgundy-dark) 100%);
+  border: 2px solid var(--deck-burgundy-dark);
+  box-shadow: 0 12px 22px rgba(58, 17, 25, 0.3);
+  display: flex;
+}
+
+.deck-inner-border {
+  flex: 1;
+  border: 1px solid rgba(244, 236, 220, 0.48);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(54, 12, 22, 0.25);
+}
+
+.deck-logo-img {
+  width: 98px;
+  max-width: 85%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.deck-caption {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--deck-cream);
+  font-weight: 600;
+  text-align: center;
+}
+
+.deck-helper-text {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--deck-ink);
+  opacity: 0.85;
+  text-align: center;
+}
+
+/* Tablet & Mobile Responsiveness */
+@media (max-width: 860px) {
+  .revealed-cards-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.05rem;
+  }
+
+  .playing-card-slot,
+  .playing-card-inner {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 680px) {
+  .revealed-cards-row {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    gap: 1.15rem;
+  }
+
+  .playing-card-slot,
+  .playing-card-inner {
+    min-height: 350px;
+  }
+
+  .card-portrait-wrap {
+    height: 205px;
+  }
+
+  .burgundy-card-deck {
+    width: 138px;
+    height: 190px;
+  }
+
+  .deck-logo-img {
+    width: 88px;
+  }
+}

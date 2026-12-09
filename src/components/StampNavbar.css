@@ -1,0 +1,310 @@
+.stamp-navbar {
+  --ink: #64322e;
+  --burgundy: #7b1e3a;
+  --burgundy-deep: #481020;
+  --cream: #e5dccb;
+  --cream-aged: #d6cbb6;
+  --stamp-paper: #ece3d2;
+  --stamp-edge: rgba(100, 50, 46, 0.42);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+
+  /* Matched directly to CEGBlueprintBg parchment, vignette & 16px/80px grid */
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(
+      ellipse at 50% 46%,
+      rgba(246, 236, 206, 0.62) 20%,
+      rgba(188, 134, 122, 0.2) 70%,
+      rgba(118, 62, 58, 0.34) 100%
+    ),
+    repeating-linear-gradient(0deg, rgba(100, 50, 46, 0.07) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgba(100, 50, 46, 0.07) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(0deg, rgba(100, 50, 46, 0.15) 0 1px, transparent 1px 80px),
+    repeating-linear-gradient(90deg, rgba(100, 50, 46, 0.15) 0 1px, transparent 1px 80px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  border-bottom: 1.5px solid rgba(100, 50, 46, 0.55);
+  box-shadow:
+    0 2px 0 rgba(229, 220, 203, 0.75),
+    0 4px 0 rgba(100, 50, 46, 0.22),
+    0 10px 22px rgba(70, 34, 30, 0.16);
+}
+
+/* Perforated bottom postal edge along the bar */
+.stamp-navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 6px;
+  background-image: radial-gradient(
+    circle at 6px 0,
+    var(--burgundy) 2.2px,
+    transparent 2.4px
+  );
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.stamp-navbar-spacer {
+  height: 76px;
+}
+
+.stamp-navbar-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0.45rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+/* Brand Stamp */
+.stamp-brand {
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+  padding: 3px;
+  background: var(--burgundy);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 rgba(72, 16, 32, 0.24);
+  transition: transform 0.18s ease;
+}
+
+.stamp-brand:hover {
+  transform: rotate(-1.2deg) translateY(-1px);
+}
+
+.stamp-brand-perforation {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.28rem 0.6rem;
+  background: var(--cream);
+  border: 1.5px dashed var(--burgundy);
+}
+
+.stamp-brand-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+}
+
+.stamp-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.stamp-brand-text strong {
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  color: var(--burgundy-deep);
+}
+
+.stamp-brand-text small {
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  opacity: 0.85;
+}
+
+/* Circular Vintage Postmark Cancellation Stamp */
+.postmark-seal {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px double rgba(100, 50, 46, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.52rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  color: rgba(100, 50, 46, 0.78);
+  transform: rotate(-11deg);
+  user-select: none;
+}
+
+.postmark-seal hr {
+  width: 76%;
+  border: none;
+  border-top: 1px solid rgba(100, 50, 46, 0.45);
+  margin: 2px 0;
+}
+
+/* Desktop Stamp Row */
+.stamp-links-desktop {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  flex: 1;
+}
+
+/* Individual Postage Stamp Link */
+.postage-stamp-link {
+  position: relative;
+  text-decoration: none;
+  color: var(--ink);
+  background-color: var(--stamp-paper);
+  padding: 4px;
+  border: 1px dashed rgba(100, 50, 46, 0.55);
+  box-shadow:
+    0 0 0 2px var(--stamp-paper),
+    0 0 0 3px rgba(100, 50, 46, 0.25),
+    1px 2px 4px rgba(70, 34, 30, 0.14);
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.stamp-inner-box {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(100, 50, 46, 0.38);
+  padding: 0.18rem 0.48rem 0.24rem;
+  min-width: max-content;
+}
+
+.stamp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  border-bottom: 1px dotted rgba(100, 50, 46, 0.28);
+  margin-bottom: 2px;
+  padding-bottom: 1px;
+}
+
+.stamp-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.postage-stamp-link:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  background-color: #e4d2d1;
+  color: var(--burgundy-deep);
+  box-shadow:
+    0 0 0 2px #e4d2d1,
+    0 0 0 3px var(--burgundy),
+    2px 4px 8px rgba(72, 16, 32, 0.22);
+}
+
+/* Active Stamp State: Deep Burgundy Ink with Cream Perforation */
+.postage-stamp-link.is-active {
+  background-color: var(--burgundy);
+  color: var(--cream);
+  border-color: rgba(229, 220, 203, 0.7);
+  box-shadow:
+    0 0 0 2px var(--burgundy),
+    0 0 0 3px var(--burgundy-deep),
+    2px 3px 6px rgba(58, 17, 25, 0.25);
+}
+
+.postage-stamp-link.is-active .stamp-inner-box {
+  border-color: rgba(229, 220, 203, 0.52);
+}
+
+.postage-stamp-link.is-active .stamp-meta {
+  border-bottom-color: rgba(229, 220, 203, 0.35);
+  opacity: 0.88;
+}
+
+/* Mobile Toggle Button */
+.stamp-menu-toggle {
+  display: none;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--burgundy);
+  color: var(--cream);
+  border: 1px dashed var(--cream);
+  padding: 4px;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 2px var(--burgundy),
+    2px 2px 6px rgba(58, 17, 25, 0.22);
+}
+
+.stamp-menu-toggle .stamp-inner-box {
+  border-color: rgba(229, 220, 203, 0.5);
+  padding: 0.3rem 0.65rem;
+}
+
+/* Mobile Stamp Sheet Drawer */
+.stamp-mobile-drawer {
+  padding: 0.85rem;
+  border-top: 1px dashed var(--stamp-edge);
+  background:
+    radial-gradient(
+      ellipse at 50% 46%,
+      rgba(246, 236, 206, 0.62) 20%,
+      rgba(188, 134, 122, 0.2) 70%,
+      rgba(118, 62, 58, 0.34) 100%
+    ),
+    repeating-linear-gradient(0deg, rgba(100, 50, 46, 0.07) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgba(100, 50, 46, 0.07) 0 1px, transparent 1px 16px),
+    var(--cream);
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+}
+
+.stamp-mobile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.stamp-mobile-grid .postage-stamp-link {
+  display: block;
+}
+
+@media (max-width: 1180px) {
+  .postmark-seal {
+    display: none;
+  }
+
+  .stamp-links-desktop {
+    display: none;
+  }
+
+  .stamp-menu-toggle {
+    display: inline-block;
+  }
+
+  .stamp-navbar-spacer {
+    height: 64px;
+  }
+}
+
+@media (max-width: 420px) {
+  .stamp-mobile-grid {
+    grid-template-columns: 1fr;
+  }
+}
