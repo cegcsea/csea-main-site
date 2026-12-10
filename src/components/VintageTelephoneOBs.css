@@ -1,0 +1,323 @@
+.ob-tel-wrapper {
+  --tel-burgundy: #702B3B;
+  --tel-burgundy-dark: #4E1B27;
+  --tel-cream: #F5EBDD;
+  --tel-beige: #D9BFA7;
+  --tel-brass: #C7A054;
+  --tel-ink: #29221F;
+
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.ob-tel-top-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.ob-tel-visual-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+}
+
+.ob-tel-canvas-box {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.ob-tel-canvas-box:active {
+  cursor: grabbing;
+}
+
+.ob-tel-webgl {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.ob-tel-webgl canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.ob-tel-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  color: var(--tel-ink);
+}
+
+.ob-tel-dial-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 520px;
+}
+
+.ob-tel-num-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--tel-ink);
+  background: var(--tel-cream);
+  color: var(--tel-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--tel-ink);
+  cursor: pointer;
+}
+
+.ob-tel-num-btn.is-active,
+.ob-tel-num-btn:hover {
+  background: var(--tel-burgundy);
+  color: var(--tel-cream);
+}
+
+.ob-tel-dial-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ob-tel-pointer-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 2px solid var(--tel-ink);
+  background: var(--tel-cream);
+  box-shadow: 3px 3px 0 var(--tel-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.ob-tel-pointer-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tel-burgundy);
+}
+
+.ob-tel-pointer-title {
+  font-size: 14px;
+  color: var(--tel-ink);
+}
+
+.ob-tel-btn {
+  padding: 6px 12px;
+  border: 2px solid var(--tel-ink);
+  background: var(--tel-cream);
+  color: var(--tel-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--tel-ink);
+  cursor: pointer;
+}
+
+.ob-tel-btn--primary {
+  background: var(--tel-burgundy);
+  color: var(--tel-cream);
+}
+
+.ob-tel-btn:hover {
+  background: var(--tel-beige);
+  color: var(--tel-ink);
+}
+
+.ob-tel-directory-col {
+  border: 2px solid var(--tel-ink);
+  background: var(--tel-cream);
+  box-shadow: 5px 5px 0 var(--tel-ink);
+  padding: 14px 16px;
+}
+
+.ob-tel-dir-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--tel-ink);
+}
+
+.ob-tel-dir-title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  color: var(--tel-burgundy);
+}
+
+.ob-tel-dir-hint {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--tel-burgundy-dark);
+}
+
+.ob-tel-dir-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.ob-tel-dir-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--tel-ink);
+  background: #FFFDF9;
+  color: var(--tel-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ob-tel-dir-btn:hover {
+  background: var(--tel-beige);
+}
+
+.ob-tel-dir-btn.is-active {
+  background: var(--tel-burgundy);
+  color: var(--tel-cream);
+}
+
+.ob-tel-dir-num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ob-tel-dir-cat {
+  font-weight: 600;
+}
+
+.ob-tel-dir-count {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.ob-tel-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.ob-tel-card {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--tel-ink);
+  background: var(--tel-cream);
+  box-shadow: 4px 4px 0 var(--tel-ink);
+  overflow: hidden;
+}
+
+.ob-tel-card-photo-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--tel-beige);
+  border-bottom: 2px solid var(--tel-ink);
+  overflow: hidden;
+}
+
+.ob-tel-card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.ob-tel-card-initials {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--tel-burgundy);
+}
+
+.ob-tel-card-content {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ob-tel-card-name {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  color: var(--tel-ink);
+}
+
+.ob-tel-card-role {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tel-burgundy-dark);
+}
+
+.ob-tel-card-link {
+  margin-top: 6px;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tel-burgundy);
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .ob-tel-top-split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .ob-tel-canvas-box {
+    height: 360px;
+  }
+}

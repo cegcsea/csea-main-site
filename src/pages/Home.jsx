@@ -5,11 +5,14 @@ import { sponsors } from '../data/site.js';
 import SectionTitle from '../components/SectionTitle.jsx';
 import CircularCarousel from '../components/CircularCarousel.jsx';
 import DepthCarousel from '../components/DepthCarousel.jsx';
-import OfficeBearersGallery from '../components/OfficeBearersGallery.jsx';
+import OfficeBearersGallery from '../pages/OfficeBearersGallery.jsx';
 import TeamDeck from '../components/TeamDeck.jsx';
 import TiltedCard from '../components/TiltedCard.jsx';
 import Envelope from '../components/Envelope.jsx';
 import './Home.css';
+import VintageTvBearers from '../components/VintageTvBearers.jsx';
+import VintageCameraAbout from '../components/VintageCameraAbout.jsx';
+import VintageRotaryPhone from '../components/VintageTelephoneOB.jsx';
 
 const createVisionPage = (text, index) => (
   <div className="vintage-vision-card">
@@ -55,55 +58,8 @@ function Home() {
     
     <section id="about" className="section">
       <SectionTitle>About</SectionTitle>
-      <p className="lead">The Computer Science and Engineering Association (CSEA) of College of Engineering Guindy is an association with a legacy of more than 35 years, established for the primary goal of &ldquo;Knowledge Advancement&rdquo;. Being the brainchild of Department of Computer Science and Engineering (DCSE) of CEG, one of the oldest engineering colleges of the country, the association ensures that the role of technocrats and specialists in various industries is implied. It extends to develop and promote the progression of Computer Science and technologies to its students as well as the members of the global community through its rich alumni support. Comprising students and faculty, CSEA is one of the most active Engineering Associations in the city.</p>
-      <div className="linked-list" aria-label="CSEA values linked list">
-        {[
-          ['code.jpg', 'We Code', '1001', '1011'],
-          ['create.jpg', 'We Create', '1011', '1021'],
-          ['learn.jpg', 'We Learn', '1021', '1031'],
-          ['teach.jpg', 'We Teach', '1031', 'NULL'],
-        ].map(([file, title, address, next], index) => (
-          <Fragment key={address}>
-            <article className="linked-list-node">
-              <div className="linked-list-tilt-wrap">
-                <TiltedCard
-                  className="linked-list-tilt"
-                  containerWidth="100%"
-                  containerHeight="100%"
-                  imageWidth="100%"
-                  imageHeight="100%"
-                  rotateAmplitude={28}
-                  scaleOnHover={1.08}
-                  showTooltip={false}
-                  radius={0}
-                  perspective={900}
-                  smoothness={0.25}
-                  glare={0.4}
-                  shadow={0.72}
-                  parallax={1.15}
-                  gyroscope={false}
-                  intro={false}
-                  style={{ '--tc-shadow-color': 'rgba(17, 17, 17, 0.8)' }}
-                >
-                  <div className="linked-list-card">
-                    <div className="linked-list-image">
-                      <div className="linked-list-image-inset">
-                        <img src={`/assets/${file}`} alt={title} width="200" height="200" loading="lazy" />
-                      </div>
-                      <span className="linked-list-title">{title}</span>
-                    </div>
-                    <div className="linked-list-pointer">
-                      <b>{next}</b>
-                    </div>
-                  </div>
-                </TiltedCard>
-              </div>
-              <b className="linked-list-address">{address}</b>
-            </article>
-            {index < 3 && <svg className="linked-list-arrow" viewBox="0 0 64 56" aria-hidden="true"><path className="linked-list-arrow-shadow" d="M2 17h31V4l29 24-29 24V39H2z" /><path className="linked-list-arrow-face" d="M2 17h31V4l29 24-29 24V39H2z" /></svg>}
-          </Fragment>
-        ))}
-      </div>
+      {/*<p className="lead">The Computer Science and Engineering Association (CSEA) of College of Engineering Guindy is an association with a legacy of more than 35 years, established for the primary goal of &ldquo;Knowledge Advancement&rdquo;. Being the brainchild of Department of Computer Science and Engineering (DCSE) of CEG, one of the oldest engineering colleges of the country, the association ensures that the role of technocrats and specialists in various industries is implied. It extends to develop and promote the progression of Computer Science and technologies to its students as well as the members of the global community through its rich alumni support. Comprising students and faculty, CSEA is one of the most active Engineering Associations in the city.</p>*/}
+      <VintageCameraAbout />
     </section>
 
     <section id="vision" className="section vision-folder-section">
@@ -150,7 +106,11 @@ function Home() {
     </section>
     <section id="sponsors" className="section"><SectionTitle>Our Sponsors</SectionTitle><div className="sponsor-carousel-wrap"><CircularCarousel items={sponsors.map((sponsor) => ({ src: sponsor.logo, alt: `${sponsor.name} logo`, title: sponsor.name }))} preset="cylinder" intro="rise" cardWidth={190} aspectRatio={166 / 110} curve={0} gap={18} speed={1} captions={false} depthFade={0} fadeColor="#F8F1E4" innerShade={0} className="sponsor-carousel" /></div></section>
     <section id="team" className="section"><SectionTitle>Team</SectionTitle><TeamDeck members={team} /></section>
-    <section id="bearers" className="section"><span id="obs" className="anchor-alias" aria-hidden="true" /><SectionTitle>Office Bearers</SectionTitle><OfficeBearersGallery data={bearers} /></section>
+    <section id="bearers" className="section">
+      <SectionTitle>Office Bearers</SectionTitle>
+      {/*<VintageTvBearers />*/}
+      <VintageRotaryPhone />
+    </section>
   </main>;
 }
 export default Home;

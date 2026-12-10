@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+.csea-exchange {
+  --ob-burgundy: #702b3b;
+  --ob-cream: #f5ebdd;
+  --ob-beige: #d9bfa7;
+  --ob-ink: #29221f;
+  --ob-rose: #b89582;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(44px, 6vw, 88px) 0 34px;
+  color: var(--ob-ink);
+  background:
+    radial-gradient(ellipse at 50% 74%, rgba(184,149,130,.16), transparent 45%),
+    var(--ob-cream);
+  isolation: isolate;
+}
+.csea-exchange::before {
+  content: ""; position: absolute; inset: 14px;
+  border: 1px solid rgba(112,43,59,.18); pointer-events: none;
+}
+.ob-exchange-heading { text-align: center; position: relative; z-index: 1; margin: 0 auto 38px; padding: 0 18px; }
+.ob-eyebrow { display: block; font: 500 10px/1.5 'DM Mono', monospace; letter-spacing: .2em; color: var(--ob-burgundy); }
+.ob-exchange-heading h2 { margin: 8px 0 2px; font: 600 clamp(42px, 6vw, 76px)/.98 'Playfair Display', Georgia, serif; letter-spacing: -.045em; text-transform: uppercase; color: var(--ob-burgundy); }
+.ob-exchange-heading h2 em { font-weight: 500; text-transform: none; }
+.ob-exchange-heading p { margin: 12px 0 8px; font: 500 13px 'Work Sans', sans-serif; letter-spacing: .04em; }
+.ob-heading-ornament { color: var(--ob-rose); font: 12px 'DM Mono', monospace; letter-spacing: .18em; }
+.ob-exchange-layout { display: flex; flex-direction: column; }
+.ob-profiles-area { order: 1; min-width: 0; width: 100%; }
+.ob-phone-area { order: 2; display: flex; justify-content: center; position: relative; z-index: 2; padding: 24px 12px 0; }
+.ob-default-rows { padding: 12px 0 0; }\n.ob-desktop-rows { display: flex; flex-direction: column; gap: 18px; }\n.ob-mobile-row { display: none; }
+.ob-marquee { position: relative; width: 100%; overflow: hidden; padding: 8px 0 14px; }
+.ob-marquee::before, .ob-marquee::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; width: clamp(24px, 6vw, 90px); pointer-events: none; }
+.ob-marquee::before { left: 0; background: linear-gradient(90deg, var(--ob-cream), transparent); }
+.ob-marquee::after { right: 0; background: linear-gradient(270deg, var(--ob-cream), transparent); }
+.ob-marquee-track { display: flex; width: max-content; gap: 0; animation: ob-marquee var(--ob-duration) linear infinite; will-change: transform; }
+.ob-marquee-group { display: flex; flex: 0 0 auto; gap: 17px; padding-right: 17px; }\n.ob-marquee-right .ob-marquee-track { animation-direction: reverse; }
+.ob-marquee:hover .ob-marquee-track, .ob-marquee:focus-within .ob-marquee-track { animation-play-state: paused; }
+@keyframes ob-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.ob-profile-card {
+  position: relative; display: flex; flex: 0 0 214px; flex-direction: column; width: 214px;
+  padding: 8px 8px 13px; border: 1px solid rgba(112,43,59,.26); border-radius: 2px;
+  color: var(--ob-ink); text-align: left; background: #fbf5eb; cursor: pointer;
+  box-shadow: 3px 4px 0 rgba(112,43,59,.08); transition: transform .28s ease, box-shadow .28s ease, background .28s ease;
+}
+.ob-profile-card::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(184,149,130,.38); pointer-events: none; }
+.ob-profile-card:hover { transform: translateY(-5px) rotate(-.6deg); box-shadow: 5px 10px 18px rgba(41,34,31,.13); background: #fffaf2; }
+.ob-card-photo-wrap { position: relative; display: block; width: 100%; aspect-ratio: 4 / 4.65; overflow: hidden; background: #dfd0bd; }
+.ob-card-photo { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72) sepia(.12); transition: transform .5s ease, filter .4s ease; }
+.ob-profile-card:hover .ob-card-photo { transform: scale(1.045); filter: saturate(1); }
+.ob-photo-fallback { display: grid; width: 100%; height: 100%; place-items: center; color: var(--ob-burgundy); font: 600 42px 'Playfair Display', serif; background: repeating-linear-gradient(135deg,#e8d9c8,#e8d9c8 8px,#e1cfbd 8px,#e1cfbd 16px); }
+.ob-photo-number { position: absolute; bottom: 7px; left: 7px; padding: 3px 5px; color: var(--ob-cream); background: var(--ob-burgundy); font: 9px 'DM Mono', monospace; }
+.ob-card-copy { display: flex; flex-direction: column; gap: 4px; padding: 11px 4px 0; }
+.ob-card-name { font: 600 16px/1.12 'Playfair Display', Georgia, serif; color: var(--ob-burgundy); }
+.ob-card-role { font: 10px/1.35 'DM Mono', monospace; letter-spacing: .04em; color: #75645b; }
+.ob-card-open { position: absolute; right: 12px; bottom: 12px; color: var(--ob-rose); opacity: 0; transform: translate(-3px,3px); transition: .2s; }
+.ob-profile-card:hover .ob-card-open, .ob-profile-card:focus-visible .ob-card-open { opacity: 1; transform: none; }
+.ob-profile-card:focus-visible, .ob-step-button:focus-visible, .ob-dial-label:focus-visible, .ob-reset-button:focus-visible { outline: 3px solid #a65b69; outline-offset: 4px; }
+
+.ob-selected-area { max-width: 1100px; margin: 0 auto; padding: 12px 24px 26px; animation: ob-reveal .45s ease both; }
+@keyframes ob-reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.ob-selected-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 18px; margin: 0 0 18px; border-bottom: 1px solid rgba(112,43,59,.25); padding-bottom: 12px; }
+.ob-selected-heading .ob-eyebrow { flex-basis: 100%; }
+.ob-selected-heading h3 { margin: 0; color: var(--ob-burgundy); font: 600 clamp(28px,4vw,42px) 'Playfair Display',serif; }
+.ob-selected-heading > span:last-child { color: #806e63; font: 10px 'DM Mono',monospace; text-transform: uppercase; letter-spacing: .1em; }
+.ob-selected-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.ob-selected-grid .ob-profile-card { animation: ob-card-in .45s both; animation-delay: calc(var(--card-index) * 65ms); }
+@keyframes ob-card-in { from { opacity: 0; transform: translateY(14px) rotate(-1deg); } to { opacity: 1; transform: none; } }
+.ob-empty-category { text-align: center; padding: 35px 12px; font: italic 17px 'Playfair Display',serif; color: #806e63; }
+
+.ob-telephone-stage { width: min(100%, 550px); display: flex; flex-direction: column; align-items: center; }
+.ob-telephone { position: relative; width: min(100%, 470px); aspect-ratio: 1.12 / 1; filter: drop-shadow(0 20px 20px rgba(41,34,31,.2)); }
+.ob-handset { position: absolute; z-index: 5; left: 18%; top: 1%; width: 64%; height: 14%; }
+.ob-handset-curve { position: absolute; left: 9%; top: 4%; width: 82%; height: 74%; border-top: 17px solid #4a2029; border-radius: 50% 50% 12% 12%; background: linear-gradient(180deg,#a75a62,#702b3b 65%,#3e1d25); box-shadow: inset 0 3px 3px rgba(255,255,255,.35), 0 6px 8px rgba(41,34,31,.3); }
+.ob-handset-ear { position: absolute; z-index: 2; top: 12%; width: 23%; height: 72%; border-radius: 45%; background: linear-gradient(110deg,#4c2029,#9d4d59 35%,#702b3b 65%,#351b20); box-shadow: inset 3px 2px 4px rgba(255,255,255,.25), 2px 5px 7px rgba(0,0,0,.25); }
+.ob-handset-ear-left { left: 0; transform: rotate(-18deg); }
+.ob-handset-ear-right { right: 0; transform: rotate(18deg); }
+.ob-handset-ear i { position: absolute; inset: 28% 24%; border-radius: 50%; background: radial-gradient(circle,#24191a 0 35%,#c79a78 39% 48%,#4a2029 54%); }
+.ob-phone-topline { position: absolute; top: 14%; left: 0; width: 100%; text-align: center; z-index: 4; color: #e4c5a5; font: 500 9px 'DM Mono',monospace; letter-spacing: .2em; text-shadow: 0 1px 2px #351b20; }
+.ob-phone-topline span { color: #d7aa7b; padding: 0 9px; }
+.ob-dial { position: absolute; z-index: 4; top: 19%; left: 50%; width: min(72%, 310px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; touch-action: pan-y; cursor: grab; user-select: none; }
+.ob-dial:active { cursor: grabbing; }
+.ob-dial-shadow { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 48% 42%,#f4e7d4 0 45%,#c5a58b 46% 48%,#4b2029 49% 51%,#8e4651 52% 58%,#3d1b22 59% 62%,#b17c67 63% 65%,#4b2029 66%); box-shadow: inset 0 5px 8px rgba(255,255,255,.55), inset 0 -9px 13px rgba(28,13,15,.5), 0 7px 10px rgba(0,0,0,.28); }
+.ob-dial-rotor { position: absolute; inset: 0; border-radius: 50%; transition: transform .72s cubic-bezier(.18,.82,.22,1); }
+.ob-dial-track { position: absolute; inset: 7%; border: 1px solid rgba(112,43,59,.36); border-radius: 50%; }
+.ob-dial-label { position: absolute; z-index: 2; width: 68px; min-height: 25px; padding: 4px 3px; transform: translate(-50%,-50%); border: 1px solid rgba(112,43,59,.28); border-radius: 2px; background: linear-gradient(#fff9ef,#e7d6c2); color: #4b2930; font: 600 9px/1.1 'DM Mono',monospace; text-align: center; cursor: pointer; box-shadow: 0 2px 3px rgba(41,34,31,.12); transition: background .2s,color .2s,box-shadow .2s; }
+.ob-dial-label:hover, .ob-dial-label.is-active { color: #fff4e7; background: var(--ob-burgundy); box-shadow: 0 2px 7px rgba(41,34,31,.28); }
+.ob-dial-tick { position: absolute; left: 50%; top: 50%; width: 1px; height: 5px; margin-left: -.5px; margin-top: -2px; transform-origin: 50% 2px; background: rgba(80,42,43,.5); }
+.ob-dial-indicator { position: absolute; z-index: 5; left: 50%; top: -3%; width: 0; height: 0; transform: translateX(-50%); border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 19px solid #d5a56f; filter: drop-shadow(0 2px 1px rgba(0,0,0,.45)); }
+.ob-dial-indicator span { position: absolute; left: -3px; top: -19px; width: 6px; height: 6px; border-radius: 50%; background: #fff0cf; }
+.ob-dial-center { position: absolute; z-index: 3; left: 50%; top: 50%; width: 36%; aspect-ratio: 1; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px double #a98269; border-radius: 50%; background: radial-gradient(circle at 35% 28%,#fff8eb,#d8bfa4 75%,#b18a71); box-shadow: inset 0 2px 7px rgba(255,255,255,.8),0 2px 5px rgba(0,0,0,.25); text-align: center; padding: 7px; }
+.ob-center-small, .ob-center-bottom { font: 6px 'DM Mono',monospace; letter-spacing: .1em; color: #6f3a3d; }
+.ob-dial-center strong { display: block; max-width: 100%; margin: 4px 0; color: #702b3b; font: 600 clamp(9px,1.5vw,13px)/1.08 'Playfair Display',serif; }
+.ob-center-rule { width: 45%; border-top: 1px solid #a98269; margin: 2px 0 4px; }
+.ob-phone-base { position: absolute; left: 4%; right: 4%; bottom: 0; height: 69%; border-radius: 48% 48% 17% 17% / 34% 34% 13% 13%; background: linear-gradient(110deg,#3a1b22 0%,#702b3b 17%,#9a4b55 38%,#702b3b 68%,#351a20 100%); border: 2px solid #3e1c23; box-shadow: inset 0 7px 9px rgba(255,255,255,.2),inset 0 -12px 15px rgba(0,0,0,.35); }
+.ob-phone-base::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(226,190,153,.45); border-radius: inherit; }
+.ob-base-grille { position: absolute; left: 50%; bottom: 15%; transform: translateX(-50%); display: grid; grid-template-columns: repeat(3,7px); gap: 6px; padding: 8px 11px; border: 1px solid rgba(224,187,150,.55); border-radius: 20px; background: #3d2025; }
+.ob-base-grille i { width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#c99b7b,#29161b 70%); box-shadow: 0 1px 1px rgba(255,255,255,.3); }
+.ob-base-plaque { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); white-space: nowrap; color: #d8b68f; font: 6px 'DM Mono',monospace; letter-spacing: .16em; }
+.ob-base-screw { position: absolute; top: 17%; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#f2d6ad,#4b252b 65%); }
+.ob-screw-one { left: 12%; }.ob-screw-two { right: 12%; }
+.ob-phone-cord { position: absolute; z-index: 6; right: -4%; bottom: 4%; width: 17%; height: 28%; overflow: visible; }
+.ob-phone-cord path { fill: none; stroke: #49212a; stroke-width: 5; stroke-linecap: round; }
+.ob-telephone-controls { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 10px; }
+.ob-step-button { width: 30px; height: 30px; border: 1px solid rgba(112,43,59,.4); border-radius: 50%; color: var(--ob-burgundy); background: transparent; font-size: 16px; cursor: pointer; transition: .2s; }
+.ob-step-button:hover { color: var(--ob-cream); background: var(--ob-burgundy); }
+.ob-dial-hint { color: #795f55; font: 9px 'DM Mono',monospace; letter-spacing: .12em; text-align: center; }
+.ob-reset-button { margin-top: 11px; padding: 7px 15px; border: 1px solid rgba(112,43,59,.38); border-radius: 2px; color: var(--ob-burgundy); background: transparent; font: 10px 'DM Mono',monospace; letter-spacing: .1em; cursor: pointer; transition: .2s; }
+.ob-reset-button:hover { color: var(--ob-cream); background: var(--ob-burgundy); }
+.ob-data-warning { margin: 20px auto 0; max-width: 900px; padding: 0 20px; color: #8b3b43; font: 11px 'DM Mono',monospace; text-align: center; }
+
+.ob-modal-open { overflow: hidden; }
+.ob-modal-backdrop { position: fixed; z-index: 9999; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(30,20,20,.72); backdrop-filter: blur(4px); animation: ob-fade .2s ease; }
+@keyframes ob-fade { from { opacity: 0; } to { opacity: 1; } }
+.ob-profile-modal { position: relative; display: grid; grid-template-columns: minmax(180px, .85fr) 1fr; width: min(680px,100%); max-height: min(80vh,700px); overflow: auto; padding: 12px; border: 1px solid #b89582; background: #f8efe2; box-shadow: 0 20px 70px rgba(0,0,0,.35); }
+.ob-modal-close { position: absolute; z-index: 2; top: 16px; right: 16px; width: 34px; height: 34px; border: 1px solid rgba(112,43,59,.35); border-radius: 50%; color: var(--ob-burgundy); background: #f8efe2; font-size: 23px; line-height: 1; cursor: pointer; }
+.ob-modal-image { min-height: 260px; background: #dfd0bd; }
+.ob-modal-image img { width: 100%; height: 100%; max-height: 520px; object-fit: cover; }
+.ob-modal-image > span { display: grid; height: 100%; min-height: 260px; place-items: center; color: var(--ob-burgundy); font: 100px 'Playfair Display',serif; }
+.ob-modal-content { align-self: center; padding: 30px clamp(20px,4vw,42px); }
+.ob-modal-content h3 { margin: 10px 0 5px; color: var(--ob-burgundy); font: 600 clamp(27px,4vw,42px)/1.05 'Playfair Display',serif; }
+.ob-modal-role { margin: 0; color: #705e54; font: 11px 'DM Mono',monospace; }
+.ob-modal-category { margin: 20px 0 0; color: var(--ob-burgundy); font: 10px 'DM Mono',monospace; letter-spacing: .12em; text-transform: uppercase; }
+.ob-modal-details { margin-top: 14px; color: #51433c; font: 14px/1.7 'Work Sans',sans-serif; }
+@media (min-width: 900px) {
+  .ob-exchange-layout { display: flex; }
+  .ob-profiles-area { order: 1; }
+  .ob-phone-area { order: 2; padding-top: 18px; }
+  .ob-telephone { width: min(470px, 40vw); }
+}
+@media (max-width: 899px) {
+  .csea-exchange { padding-top: 42px; }
+  .ob-exchange-heading { margin-bottom: 18px; }
+  .ob-exchange-layout { display: flex; flex-direction: column; }
+  .ob-phone-area { order: 1; padding-top: 0; padding-bottom: 14px; }
+  .ob-profiles-area { order: 2; }
+  .ob-telephone { width: min(440px, 94vw); }
+  .ob-default-rows { gap: 0; }
+  .ob-default-rows .ob-marquee:nth-child(2) { display: none; }
+  .ob-default-rows .ob-marquee-track { animation-duration: 38s; }
+  .ob-profile-card { flex-basis: 176px; width: 176px; }
+  .ob-card-name { font-size: 14px; }
+  .ob-selected-area { padding-inline: 18px; }
+}
+@media (max-width: 520px) {
+  .csea-exchange::before { inset: 7px; }
+  .ob-exchange-heading h2 { font-size: 43px; }
+  .ob-telephone { width: min(390px, 100vw); }
+  .ob-dial-label { width: 58px; font-size: 8px; }
+  .ob-dial { width: 72%; }
+  .ob-phone-cord { right: 0; }
+  .ob-telephone-controls { gap: 9px; }
+  .ob-dial-hint { font-size: 8px; letter-spacing: .07em; }
+  .ob-profile-card { flex-basis: 158px; width: 158px; }
+  .ob-marquee-track { gap: 12px; }
+  .ob-profile-modal { grid-template-columns: 1fr; width: min(390px,100%); }
+  .ob-modal-image { max-height: 42vh; min-height: 180px; }
+  .ob-modal-image img { max-height: 42vh; }
+  .ob-modal-content { padding: 22px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-marquee-track { animation: none !important; }
+  .ob-profile-card, .ob-selected-grid .ob-profile-card { animation: none !important; transition: none; }
+  .ob-dial-rotor { transition-duration: .01ms; }
+}

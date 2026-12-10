@@ -1,0 +1,115 @@
+.about-camera-stage-wrap {
+  --cam-burgundy: #702B3B;
+  --cam-burgundy-dark: #4E1B27;
+  --cam-cream: #F5EBDD;
+  --cam-beige: #D9BFA7;
+  --cam-ink: #29221F;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 780px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+.about-camera-canvas-box {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.about-camera-canvas-box:active {
+  cursor: grabbing;
+}
+
+.about-camera-webgl {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.about-camera-webgl canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.about-camera-flash {
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 235, 221, 0.72);
+  pointer-events: none;
+  animation: aboutFlashFade 0.18s ease-out forwards;
+}
+
+@keyframes aboutFlashFade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.about-camera-fallback {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--cam-ink);
+  line-height: 1.6;
+}
+
+.about-camera-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.about-camera-btn {
+  padding: 6px 14px;
+  border: 2px solid var(--cam-ink);
+  background: var(--cam-cream);
+  color: var(--cam-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--cam-ink);
+  cursor: pointer;
+}
+
+.about-camera-btn--primary {
+  background: var(--cam-burgundy);
+  color: var(--cam-cream);
+}
+
+.about-camera-btn:hover {
+  background: var(--cam-beige);
+  color: var(--cam-ink);
+}
+
+@media (max-width: 768px) {
+  .about-camera-canvas-box {
+    height: 380px;
+  }
+
+  .about-camera-btn {
+    padding: 5px 11px;
+    font-size: 11px;
+  }
+}
