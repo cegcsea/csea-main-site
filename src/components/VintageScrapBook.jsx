@@ -122,6 +122,87 @@ function buildOBSpreads(obList) {
   });
 }
 
+function extractDomainName(designation = '') {
+  return designation.replace(/^Secretary\s*-\s*/i, '').trim() || 'Team';
+}
+
+function buildFullTeamSpreads(obList) {
+  const isExec = (m) =>
+    /^(chairperson|vice chairperson|general secretary)$/i.test(
+      (m.designation || '').trim()
+    );
+
+  const chairpersons = obList.filter((m) =>
+    /^chairperson$/i.test((m.designation || '').trim())
+  );
+  const execOthers = obList.filter((m) =>
+    /^(vice chairperson|general secretary)$/i.test((m.designation || '').trim())
+  );
+
+  const spreads = [];
+  const tenureLabel = obList[0]?.year || 'Team';
+
+  if (chairpersons.length > 0 || execOthers.length > 0) {
+    spreads.push({
+      id: `full-exec-${tenureLabel}`,
+      yearLabel: tenureLabel,
+      tabLabel: 'Executive',
+      pageSubtitle: 'Executive Board',
+      leftItems: chairpersons,
+      rightItems: execOthers,
+      leftFooter: 'Chairpersons',
+      rightFooter: 'Vice Chairpersons & General Secretary',
+    });
+  }
+
+  const domainOrder = [];
+  const byDomain = new Map();
+
+  obList
+    .filter((m) => !isExec(m))
+    .forEach((person) => {
+      const domain = extractDomainName(person.designation);
+      if (!byDomain.has(domain)) {
+        byDomain.set(domain, []);
+        domainOrder.push(domain);
+      }
+      byDomain.get(domain).push(person);
+    });
+
+  for (let i = 0; i < domainOrder.length; i += 2) {
+    const leftDomain = domainOrder[i];
+    const rightDomain = domainOrder[i + 1] || null;
+    const leftItems = byDomain.get(leftDomain) || [];
+    const rightItems = rightDomain ? byDomain.get(rightDomain) || [] : [];
+
+    const shortLeft = leftDomain
+      .replace('Quality Assurance and Control', 'QAC')
+      .replace('Industrial Relations', 'IR')
+      .replace('HR & Hospitality', 'HR')
+      .replace('Marketing & Media', 'Media');
+    const shortRight = rightDomain
+      ? rightDomain
+          .replace('Quality Assurance and Control', 'QAC')
+          .replace('Industrial Relations', 'IR')
+          .replace('HR & Hospitality', 'HR')
+          .replace('Marketing & Media', 'Media')
+      : null;
+
+    spreads.push({
+      id: `full-domain-${tenureLabel}-${i}`,
+      yearLabel: tenureLabel,
+      tabLabel: shortRight ? `${shortLeft} & ${shortRight}` : shortLeft,
+      pageSubtitle: rightDomain ? `${leftDomain} · ${rightDomain}` : leftDomain,
+      leftItems,
+      rightItems,
+      leftFooter: leftDomain,
+      rightFooter: rightDomain || 'Office Bearers',
+    });
+  }
+
+  return spreads;
+}
+
 function useIsMobileNotepad(breakpoint = 860) {
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth <= breakpoint : false
@@ -140,7 +221,7 @@ function useIsMobileNotepad(breakpoint = 860) {
 
 function ScrapbookEntry({ person, isFaculty }) {
   const primaryRole = isFaculty ? person.desg2 : person.designation;
-  const secondaryMeta = isFaculty ? person.desg1 : person.year;
+  const secondaryMeta = isFaculty ? person.desg1 : null;
   const link = person.linkedin || person.linkedIn;
 
   return (
@@ -185,10 +266,11 @@ export default function VintageScrapbook({
   mode = 'obs', // 'faculty' | 'obs'
   autoOpenDelayMs = 2500, // Stays still for ~2.5s before opening automatically
 }) {
-  const spreads = useMemo(
-    () => (mode === 'faculty' ? buildFacultySpreads(items) : buildOBSpreads(items)),
-    [items, mode]
-  );
+  const spreads = useMemo(() => {
+    if (mode === 'faculty') return buildFacultySpreads(items);
+    if (mode === 'fullTeam') return buildFullTeamSpreads(items);
+    return buildOBSpreads(items);
+  }, [items, mode]);
 
   const isMobile = useIsMobileNotepad(860);
   const stageRef = useRef(null);
@@ -351,43 +433,110 @@ export default function VintageScrapbook({
 
   return (
     <section className="scrapbook-shell" aria-label={albumTitle}>
-      {/* Top Year Filter Strip & Navigation */}
-      <div className="scrapbook-toolbar">
-        <button
-          type="button"
-          className="scrap-nav-btn"
-          onClick={() => triggerTurn('prev')}
-          disabled={!isOpen || pageIndex === 0}
-          aria-label="Previous tenure page"
+      {/* Top Year / Domain Filter Strip & Navigation */}
+      {isMobile ? (
+        <div
+          className="scrapbook-mobile-filter"
+          role="group"
+          aria-label={mode === 'fullTeam' ? 'Filter by domain' : 'Filter by tenure year'}
         >
-          {isMobile ? '↑ Prev' : '← Prev'}
-        </button>
-
-        <div className="scrap-year-tabs" role="tablist" aria-label="Filter by tenure year">
-          {spreads.map((sp, idx) => (
-            <button
-              key={sp.id}
-              type="button"
-              role="tab"
-              aria-selected={idx === pageIndex}
-              className={`scrap-year-pill ${idx === pageIndex ? 'is-active' : ''}`}
-              onClick={() => navigateToIndex(idx)}
-            >
-              {sp.yearLabel.split('·')[0].trim()}
-            </button>
-          ))}
+          <span className="vintage-stepper-label">
+            {mode === 'fullTeam' ? 'Domain' : 'Tenure Year'}
+          </span>
+          <div className="vintage-stepper">
+            {mode === 'fullTeam' || mode === 'faculty' ? (
+              <>
+                <button
+                  type="button"
+                  className="vintage-stepper-btn"
+                  onClick={() => navigateToIndex(pageIndex + 1)}
+                  disabled={pageIndex >= spreads.length - 1}
+                  aria-label={mode === 'faculty' ? 'Next tenure year' : 'Next domain'}
+                >
+                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                    <polygon points="3,5 13,5 8,12" fill="currentColor" />
+                  </svg>
+                </button>
+                <span className="vintage-stepper-value" aria-live="polite">
+                  {currentSpread.tabLabel || currentSpread.yearLabel.split('·')[0].trim()}
+                </span>
+                <button
+                  type="button"
+                  className="vintage-stepper-btn"
+                  onClick={() => navigateToIndex(pageIndex - 1)}
+                  disabled={pageIndex <= 0}
+                  aria-label={mode === 'faculty' ? 'Previous tenure year' : 'Previous domain'}
+                >
+                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                    <polygon points="3,11 13,11 8,4" fill="currentColor" />
+                  </svg>
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="vintage-stepper-btn"
+                  onClick={() => navigateToIndex(pageIndex - 1)}
+                  disabled={pageIndex <= 0}
+                  aria-label="Previous tenure year"
+                >
+                  ‹
+                </button>
+                <span className="vintage-stepper-value" aria-live="polite">
+                  {currentSpread.tabLabel || currentSpread.yearLabel.split('·')[0].trim()}
+                </span>
+                <button
+                  type="button"
+                  className="vintage-stepper-btn"
+                  onClick={() => navigateToIndex(pageIndex + 1)}
+                  disabled={pageIndex >= spreads.length - 1}
+                  aria-label="Next tenure year"
+                >
+                  ›
+                </button>
+              </>
+            )}
+          </div>
         </div>
+      ) : (
+        <div className="scrapbook-toolbar">
+          <button
+            type="button"
+            className="scrap-nav-btn"
+            onClick={() => triggerTurn('prev')}
+            disabled={!isOpen || pageIndex === 0}
+            aria-label="Previous tenure page"
+          >
+            ← Prev
+          </button>
 
-        <button
-          type="button"
-          className="scrap-nav-btn"
-          onClick={() => triggerTurn('next')}
-          disabled={!isOpen || pageIndex >= spreads.length - 1}
-          aria-label="Next tenure page"
-        >
-          {isMobile ? 'Next ↓' : 'Next →'}
-        </button>
-      </div>
+          <div className="scrap-year-tabs" role="tablist" aria-label="Filter by tenure year">
+            {spreads.map((sp, idx) => (
+              <button
+                key={sp.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === pageIndex}
+                className={`scrap-year-pill ${idx === pageIndex ? 'is-active' : ''}`}
+                onClick={() => navigateToIndex(idx)}
+              >
+                {sp.tabLabel || sp.yearLabel.split('·')[0].trim()}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="scrap-nav-btn"
+            onClick={() => triggerTurn('next')}
+            disabled={!isOpen || pageIndex >= spreads.length - 1}
+            aria-label="Next tenure page"
+          >
+            Next →
+          </button>
+        </div>
+      )}
 
       {/* Centered Single-Page Closed Cover -> Full Two-Page Open Spread */}
       <div
@@ -441,7 +590,10 @@ export default function VintageScrapbook({
             </div>
 
             <footer className="page-footer">
-              <span>{isFaculty ? 'Departmental Leadership' : 'Chairpersons'}</span>
+              <span>
+                {currentSpread.leftFooter ||
+                  (isFaculty ? 'Departmental Leadership' : 'Chairpersons')}
+              </span>
               <span>
                 {isMobile ? 'Swipe or drag up / down' : 'Swipe or drag left / right'}
               </span>
@@ -476,9 +628,10 @@ export default function VintageScrapbook({
 
             <footer className="page-footer">
               <span>
-                {isFaculty
-                  ? 'President & Treasurer'
-                  : 'Vice Chairpersons & Secretariat'}
+                {currentSpread.rightFooter ||
+                  (isFaculty
+                    ? 'President & Treasurer'
+                    : 'Vice Chairpersons & Secretariat')}
               </span>
               <span>
                 {pageIndex + 1} / {spreads.length}
@@ -514,25 +667,27 @@ export default function VintageScrapbook({
         </div>
       </div>
 
-      {/* Bottom Navigation Bar */}
-      <div className="scrapbook-bottom-bar">
-        <button
-          type="button"
-          className="scrap-nav-btn"
-          onClick={() => triggerTurn('prev')}
-          disabled={!isOpen || pageIndex === 0}
-        >
-          {isMobile ? '↑ Previous Page' : '← Previous Page'}
-        </button>
-        <button
-          type="button"
-          className="scrap-nav-btn"
-          onClick={() => triggerTurn('next')}
-          disabled={!isOpen || pageIndex >= spreads.length - 1}
-        >
-          {isMobile ? 'Next Page ↓' : 'Next Page →'}
-        </button>
-      </div>
+      {/* Bottom Navigation Bar (Desktop only) */}
+      {!isMobile && (
+        <div className="scrapbook-bottom-bar">
+          <button
+            type="button"
+            className="scrap-nav-btn"
+            onClick={() => triggerTurn('prev')}
+            disabled={!isOpen || pageIndex === 0}
+          >
+            ← Previous Page
+          </button>
+          <button
+            type="button"
+            className="scrap-nav-btn"
+            onClick={() => triggerTurn('next')}
+            disabled={!isOpen || pageIndex >= spreads.length - 1}
+          >
+            Next Page →
+          </button>
+        </div>
+      )}
     </section>
   );
 }
