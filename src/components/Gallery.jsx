@@ -1,181 +1,156 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { galleryYears, oldTab } from '../data/gallery.js';
+import FilmRoll from './FilmRoll.jsx';
 import SectionTitle from './SectionTitle.jsx';
 import './Gallery.css';
 
-function Gallery() {
-  const initialYear = oldTab ? Math.max(0, Math.min(3, 4 - Number(oldTab))) : 0;
-  const [year, setYear] = useState(initialYear);
-  const [unrolled, setUnrolled] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [selectedPhoto, setSelectedPhoto] = useState(null);
+const slugify = (value) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
 
-  const stageRef = useRef(null);
-  const trackRef = useRef(null);
-  const dragRef = useRef({ active: false, startX: 0, startScrollLeft: 0, moved: false });
+const resolveYearIndex = (tabParam) => {
+  if (!tabParam || !galleryYears.length) return 0;
+  const maxIndex = galleryYears.length - 1;
+  return Math.max(0, Math.min(maxIndex, galleryYears.length - Number(tabParam)));
+};
+
+const supportsHover = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+
+function Gallery() {
+  const [year, setYear] = useState(() => resolveYearIndex(oldTab));
+  const [hoveredRollId, setHoveredRollId] = useState(null);
+  const [focusedRollId, setFocusedRollId] = useState(null);
+  const [canHover, setCanHover] = useState(() => supportsHover());
+  const rollsListRef = useRef(null);
 
   useEffect(() => {
     const updateFromHistory = () => {
       const tab = new URLSearchParams(window.location.search).get('image_tab');
-      setYear(tab ? Math.max(0, Math.min(3, 4 - Number(tab))) : 0);
+      setYear(resolveYearIndex(tab));
     };
     window.addEventListener('popstate', updateFromHistory);
     return () => window.removeEventListener('popstate', updateFromHistory);
   }, []);
 
-  const currentYearData = galleryYears[year] || galleryYears[0];
-  const groups = currentYearData?.groups || [];
-
-  const filmFrames = useMemo(
-    () =>
-      groups.flatMap((group) =>
-        group.files.map((file, index) => ({
-          id: `${group.folder}-${file}`,
-          src: `/${group.folder}/${file}`,
-          alt: `${group.title} photo ${index + 1}`,
-          title: group.title,
-          yearLabel: currentYearData.label,
-          frameNumber: String(index + 1).padStart(2, '0'),
-        }))
-      ),
-    [groups, currentYearData.label]
-  );
-
-  const triggerUnroll = useCallback(() => {
-    setUnrolled(false);
-    setActiveIndex(0);
-    if (trackRef.current) {
-      trackRef.current.scrollTo({ left: 0, behavior: 'auto' });
-    }
-    const raf = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        setUnrolled(true);
-      });
-    });
-    return () => window.cancelAnimationFrame(raf);
+  useEffect(() => {
+    const mq = window.matchMedia?.('(hover: hover) and (pointer: fine)');
+    if (!mq) return undefined;
+    const onChange = () => setCanHover(mq.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
   }, []);
 
-  // Trigger unroll when section enters viewport
-  useEffect(() => {
-    const node = stageRef.current;
-    if (!node) return undefined;
+  const currentYearData = galleryYears[year] || galleryYears[0];
 
-    if (typeof IntersectionObserver === 'undefined') {
-      return triggerUnroll();
+  const validEvents = useMemo(
+    () =>
+      (currentYearData?.events || []).filter(
+        (event) => Array.isArray(event.images) && event.images.length > 0
+      ),
+    [currentYearData]
+  );
+
+  // On mobile/touch (no hover), track the single roll closest to viewport center
+  const updateFocusedRoll = useCallback(() => {
+    if (canHover) return;
+    const container = rollsListRef.current;
+    if (!container) return;
+
+    const sections = Array.from(container.querySelectorAll('[data-roll-id]'));
+    if (!sections.length) {
+      setFocusedRollId(null);
+      return;
     }
 
-    let cancelFrame = null;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          cancelFrame = triggerUnroll();
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
+    const viewportCenter = window.innerHeight / 2;
+    let bestId = null;
+    let bestDist = Infinity;
 
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-      if (cancelFrame) cancelFrame();
-    };
-  }, [triggerUnroll]);
+    sections.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+      const elCenter = rect.top + rect.height / 2;
+      const dist = Math.abs(elCenter - viewportCenter);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestId = el.getAttribute('data-roll-id');
+      }
+    });
 
-  // Step through frames one by one after the film unrolls
+    setFocusedRollId(bestId);
+  }, [canHover]);
+
   useEffect(() => {
-    if (!unrolled || isPaused || selectedPhoto || filmFrames.length <= 1) {
+    if (canHover) {
+      setFocusedRollId(null);
       return undefined;
     }
 
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1 < filmFrames.length ? prev + 1 : 0));
-    }, 1850);
+    let rafId = 0;
+    const handleScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateFocusedRoll();
+      });
+    };
 
-    return () => window.clearInterval(timer);
-  }, [unrolled, isPaused, selectedPhoto, filmFrames.length]);
+    updateFocusedRoll();
+    window.addEventListener('scroll', handleScrollOrResize, { passive: true });
+    window.addEventListener('resize', handleScrollOrResize, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScrollOrResize);
+      window.removeEventListener('resize', handleScrollOrResize);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [canHover, updateFocusedRoll, validEvents]);
 
-  // Smoothly scroll the film strip so the active frame stays centered/in view
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || !unrolled) return;
-    const cardEl = track.children[activeIndex];
-    if (!cardEl) return;
-
-    const targetLeft =
-      cardEl.offsetLeft - track.clientWidth / 2 + cardEl.clientWidth / 2;
-    track.scrollTo({
-      left: Math.max(0, targetLeft),
-      behavior: 'smooth',
+  const handleHoverChange = useCallback((rollId, isHovered) => {
+    setHoveredRollId((prev) => {
+      if (isHovered) return rollId;
+      return prev === rollId ? null : prev;
     });
-  }, [activeIndex, unrolled]);
+  }, []);
+
+  const handleFocusRoll = useCallback(
+    (rollId) => {
+      if (!canHover) {
+        setFocusedRollId(rollId);
+      }
+    },
+    [canHover]
+  );
 
   const chooseYear = (index) => {
     setYear(index);
-    setSelectedPhoto(null);
+    setHoveredRollId(null);
+    setFocusedRollId(null);
     const url = new URL(window.location.href);
-    if (index > 0) url.searchParams.set('image_tab', String(4 - index));
+    if (index > 0) url.searchParams.set('image_tab', String(galleryYears.length - index));
     else url.searchParams.delete('image_tab');
     url.hash = 'gallery';
     window.history.pushState({}, '', url);
-    triggerUnroll();
   };
 
-  const stepFrame = (delta) => {
-    if (!filmFrames.length) return;
-    setUnrolled(true);
-    setActiveIndex(
-      (prev) => (prev + delta + filmFrames.length) % filmFrames.length
-    );
+  const jumpToEvent = (eventId) => {
+    const el = document.getElementById(eventId);
+    if (!el) return;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   };
 
-  const handlePointerDown = (e) => {
-    const track = trackRef.current;
-    if (!track) return;
-    dragRef.current = {
-      active: true,
-      startX: e.clientX,
-      startScrollLeft: track.scrollLeft,
-      moved: false,
-    };
-  };
-
-  const handlePointerMove = (e) => {
-    if (!dragRef.current.active || !trackRef.current) return;
-    const dx = e.clientX - dragRef.current.startX;
-    if (Math.abs(dx) > 5) dragRef.current.moved = true;
-    trackRef.current.scrollLeft = dragRef.current.startScrollLeft - dx;
-  };
-
-  const handlePointerUp = () => {
-    if (!dragRef.current.active || !trackRef.current) return;
-    dragRef.current.active = false;
-
-    const track = trackRef.current;
-    const cards = Array.from(track.children);
-    if (!cards.length) return;
-
-    const center = track.scrollLeft + track.clientWidth / 2;
-    let closestIdx = 0;
-    let bestDist = Infinity;
-    cards.forEach((el, idx) => {
-      const cardCenter = el.offsetLeft + el.clientWidth / 2;
-      const dist = Math.abs(cardCenter - center);
-      if (dist < bestDist) {
-        bestDist = dist;
-        closestIdx = idx;
-      }
-    });
-    setActiveIndex(closestIdx);
-  };
+  const activeAutoRollId = canHover ? hoveredRollId : focusedRollId;
 
   return (
     <section id="gallery" className="section">
       <SectionTitle>Gallery</SectionTitle>
 
       <div className="gallery-filters">
-        <div className="gallery-filter-group">
+        <div className="gallery-filter-group gallery-year-desktop">
           <div className="tabs" role="group" aria-label="Filter by academic year">
             {galleryYears.map((item, index) => (
               <button
@@ -190,153 +165,76 @@ function Gallery() {
             ))}
           </div>
         </div>
-      </div>
 
-      <div
-        ref={stageRef}
-        className={`film-roll-stage ${unrolled ? 'is-unrolled' : 'is-rolled'}`}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        {/* Vintage Burgundy & Cream Film Canister */}
-        <div className="film-canister-unit" aria-hidden="true">
-          <div className="canister-spool-cap" />
-          <div className="canister-body">
-            <span className="canister-brand">CSEA · 35MM</span>
-            <strong className="canister-year">{currentYearData.label}</strong>
-            <span className="canister-count">{filmFrames.length} EXPOSURES</span>
+        <div className="gallery-year-mobile" role="group" aria-label="Select academic year">
+          <span className="gallery-year-mobile-label">Academic Year</span>
+          <div className="gallery-year-stepper">
+            <button
+              type="button"
+              className="gallery-year-step-btn"
+              onClick={() => chooseYear(Math.max(0, year - 1))}
+              disabled={year <= 0}
+              aria-label="Newer academic year"
+            >
+              ‹
+            </button>
+            <span className="gallery-year-current" aria-live="polite">
+              {currentYearData?.label}
+            </span>
+            <button
+              type="button"
+              className="gallery-year-step-btn"
+              onClick={() => chooseYear(Math.min(galleryYears.length - 1, year + 1))}
+              disabled={year >= galleryYears.length - 1}
+              aria-label="Older academic year"
+            >
+              ›
+            </button>
           </div>
-          <div className="canister-spool-cap canister-spool-bottom" />
-          <div className="film-leader-tongue" />
         </div>
 
-        {/* Unrolling Film Strip */}
-        <div className="film-strip-viewport">
-          <div
-            ref={trackRef}
-            className="film-strip-track"
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-          >
-            {filmFrames.map((frame, index) => {
-              const isCurrent = index === activeIndex;
+        {validEvents.length > 1 && (
+          <nav className="gallery-event-pills" aria-label="Jump to event film roll">
+            {validEvents.map((event) => {
+              const eventId = `film-roll-${slugify(currentYearData.label)}-${slugify(event.title)}`;
               return (
-                <article
-                  key={frame.id}
-                  className={`film-frame ${isCurrent ? 'is-active' : ''}`}
-                  onClick={() => {
-                    if (dragRef.current.moved) {
-                      dragRef.current.moved = false;
-                      return;
-                    }
-                    setActiveIndex(index);
-                    setSelectedPhoto(frame);
-                  }}
+                <button
+                  key={event.title}
+                  type="button"
+                  className="gallery-event-pill"
+                  onClick={() => jumpToEvent(eventId)}
                 >
-                  <div className="film-sprocket-row film-sprocket-top" aria-hidden="true" />
-
-                  <div className="film-frame-meta">
-                    <span>FRAME {frame.frameNumber}A</span>
-                    <span>{frame.title}</span>
-                  </div>
-
-                  <div className="film-photo-window">
-                    <img
-                      src={frame.src}
-                      alt={frame.alt}
-                      loading="lazy"
-                      draggable={false}
-                    />
-                  </div>
-
-                  <div className="film-frame-footer">
-                    <span>KODAK-STYLE ARCHIVE</span>
-                    <span>{frame.yearLabel}</span>
-                  </div>
-
-                  <div className="film-sprocket-row film-sprocket-bottom" aria-hidden="true" />
-                </article>
+                  {event.title}
+                </button>
               );
             })}
-          </div>
-        </div>
+          </nav>
+        )}
       </div>
 
-      {/* Film Transport Controls */}
-      <div className="film-controls-bar">
-        <button
-          type="button"
-          className="film-control-btn film-control-secondary"
-          onClick={() => setIsPaused((prev) => !prev)}
-        >
-          {isPaused ? '▶ Resume Roll' : '❚❚ Pause Roll'}
-        </button>
-
-        <div className="film-status-readout">
-          <span>
-            Frame {filmFrames.length ? activeIndex + 1 : 0} of {filmFrames.length}
-          </span>
-          {filmFrames[activeIndex] && (
-            <span className="film-current-event">
-              · {filmFrames[activeIndex].title} ({filmFrames[activeIndex].yearLabel})
-            </span>
-          )}
+      {validEvents.length > 0 ? (
+        <div className="film-rolls-list" ref={rollsListRef}>
+          {validEvents.map((event, index) => {
+            const eventId = `film-roll-${slugify(currentYearData.label)}-${slugify(event.title)}`;
+            return (
+              <FilmRoll
+                key={`${currentYearData.label}-${event.title}`}
+                id={eventId}
+                title={event.title}
+                yearLabel={currentYearData.label}
+                images={event.images}
+                reversed={index % 2 === 1}
+                isAutoSliding={activeAutoRollId === eventId}
+                onHoverChange={handleHoverChange}
+                onFocusRoll={handleFocusRoll}
+              />
+            );
+          })}
         </div>
-
-        <div className="film-controls-right">
-          <button
-            type="button"
-            className="film-control-btn"
-            onClick={() => stepFrame(-1)}
-            aria-label="Previous film frame"
-          >
-            ← Prev Frame
-          </button>
-          <button
-            type="button"
-            className="film-control-btn"
-            onClick={() => stepFrame(1)}
-            aria-label="Next film frame"
-          >
-            Next Frame →
-          </button>
-        </div>
-      </div>
-
-      {/* Lightbox Modal on Frame Click */}
-      {selectedPhoto && (
-        <div
-          className="film-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedPhoto.alt}
-          onClick={() => setSelectedPhoto(null)}
-        >
-          <div
-            className="film-lightbox-card"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="film-lightbox-header">
-              <span>
-                FRAME {selectedPhoto.frameNumber}A · {selectedPhoto.title} (
-                {selectedPhoto.yearLabel})
-              </span>
-              <button
-                type="button"
-                className="film-lightbox-close"
-                onClick={() => setSelectedPhoto(null)}
-                aria-label="Close photo preview"
-              >
-                ✕
-              </button>
-            </div>
-            <div className="film-lightbox-img-wrap">
-              <img src={selectedPhoto.src} alt={selectedPhoto.alt} />
-            </div>
-          </div>
-        </div>
+      ) : (
+        <p className="gallery-empty-state">
+          No gallery photos available for {currentYearData?.label} yet.
+        </p>
       )}
     </section>
   );
