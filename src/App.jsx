@@ -5,11 +5,12 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import CEGBlueprintBg from './CEGBlueprintBg.jsx';
+import HourGlassLoader from './components/HourGlassLoader.jsx';
 
 const FormerTeam = lazy(() => import('./pages/FormerTeam.jsx'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'));
 
-const LOADER_DURATION_MS = 5000;
+const LOADER_DURATION_MS = 10000;
 let hasPlayedLoader = false;
 
 function ScrollToTop() {
@@ -41,6 +42,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <HourGlassLoader duration={750} />
       <CEGBlueprintBg
         loop={false}
         drawSeconds={4.5}

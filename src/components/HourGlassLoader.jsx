@@ -139,7 +139,7 @@ export default function HourglassLoader({ duration = 750 }) {
 
         <div className="hg-loader-caption">
           <span className="hg-loader-tag">CSEA · CEG</span>
-          <strong className="hg-loader-text">Turning the Page…</strong>
+          <strong className="hg-loader-text">Loading…</strong>
         </div>
       </div>
     </div>
