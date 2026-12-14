@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import StampNavbar from './components/StampNavbar.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -10,12 +10,28 @@ const FormerTeam = lazy(() => import('./pages/FormerTeam.jsx'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'));
 
 const LOADER_DURATION_MS = 5000;
+let hasPlayedLoader = false;
 
-export default function App() {
-  const [isLoaded, setIsLoaded] = useState(false);
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
+
+export default function App() {
+  const [isLoaded, setIsLoaded] = useState(hasPlayedLoader);
+
+  useEffect(() => {
+    if (hasPlayedLoader) return undefined;
+
     const timer = window.setTimeout(() => {
+      hasPlayedLoader = true;
       setIsLoaded(true);
     }, LOADER_DURATION_MS);
 
@@ -24,6 +40,7 @@ export default function App() {
 
   return (
     <>
+      <ScrollToTop />
       <CEGBlueprintBg
         loop={false}
         drawSeconds={4.5}

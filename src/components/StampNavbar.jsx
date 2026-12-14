@@ -4,27 +4,21 @@ import { sections, cookiesUrl } from '../data/site.js';
 import './StampNavbar.css';
 
 const NAV_STAMPS = [
-  //{ id: 'home', label: 'Home', code: '01', href: '/' },
-  { id: 'about and vision', label: 'About & Vision', code: '02', href: '/#about' },
-  //{ id: 'vision', label: 'Vision', code: '03', href: '/#vision' },
-  { id: 'events', label: 'Events & Sponsors', code: '04', href: '/#events' },
-  //{ id: 'sponsors', label: 'Sponsors', code: '05', href: '/#sponsors' },
-  { id: 'team and bearers', label: 'Team & Office Bearers', code: '06', href: '/#team' },
-  //{ id: 'bearers', label: 'Office Bearers', code: '07', href: '/#bearers' },
-  { id: 'former', label: 'Former Team', code: '08', href: '/former-team' },
-  { id: 'gallery', label: 'Gallery', code: '09', href: '/gallery' },
-  { id: 'cookies', label: "Cookies'26 ↗", code: '10', href: cookiesUrl, external: true },
+  { id: 'home', label: 'Home', code: '01', href: '/' },
+  { id: 'former', label: 'Former Team', code: '02', href: '/former-team' },
+  { id: 'gallery', label: 'Gallery', code: '03', href: '/gallery' },
+  { id: 'cookies', label: "Cookies'26 ↗", code: '04', href: cookiesUrl, external: true },
   {
     id: 'study',
     label: 'Study Materials ↗',
-    code: '11',
+    code: '05',
     href: 'https://drive.google.com/drive/folders/1K5URK7ZMEXfmAE0yy2e5qN0xqSfJ8LnL?usp=sharing',
     external: true,
   },
   {
     id: 'placement',
     label: 'Placements ↗',
-    code: '12',
+    code: '06',
     href: 'https://placement.cseaceg.org.in',
     external: true,
   },
@@ -64,7 +58,7 @@ export default function StampNavbar() {
   const checkActive = (item) => {
     if (item.external) return false;
     if (item.href === '/') {
-      return location.pathname === '/' && !activeSection;
+      return location.pathname === '/';
     }
     if (item.href.startsWith('/#')) {
       return location.pathname === '/' && activeSection === item.href.slice(2);
@@ -141,7 +135,7 @@ export default function StampNavbar() {
               />
               <span className="stamp-brand-text">
                 <strong>CSEA · CEG</strong>
-                <small>EST. 1989 · MADRAS</small>
+                <small>EST. 1991 · MADRAS</small>
               </span>
             </span>
           </Link>
