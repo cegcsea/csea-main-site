@@ -1,4 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Playfair+Display:wght@700;900&family=UnifrakturMaguntia&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Playfair+Display:wght@700;900&family=UnifrakturMaguntia&display=swap');
+
+/* Place your font files in /public/fonts/ if you have local copies */
+@font-face {
+  font-family: 'AlgerianCustom';
+  src:
+    local('Algerian'),
+    local('Algerian Regular'),
+    url('/fonts/Algerian.woff2') format('woff2'),
+    url('/fonts/Algerian.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BlackadderCustom';
+  src:
+    local('Blackadder ITC'),
+    local('Blackadder ITC Regular'),
+    url('/fonts/BlackadderITC.woff2') format('woff2'),
+    url('/fonts/BlackadderITC.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NewspaperCustom';
+  src:
+    local('Newspaper'),
+    local('Newspaper Regular'),
+    url('/fonts/Newspaper.woff2') format('woff2'),
+    url('/fonts/Newspaper.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 .footer.footer--newspaper {
   --paper-cream: #F8F1E4;
@@ -6,6 +43,10 @@
   --news-burgundy: #7B1E3A;
   --news-burgundy-deep: #581227;
   --news-ink: #171210;
+
+  --font-algerian: 'AlgerianCustom', 'Algerian', 'Cinzel', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-blackadder: 'BlackadderCustom', 'Blackadder ITC', 'UnifrakturMaguntia', 'Newsreader', cursive, serif;
+  --font-newspaper: 'NewspaperCustom', 'Newspaper', 'Cinzel', 'Playfair Display', Georgia, 'Times New Roman', serif;
 
   margin-top: 24px;
   padding: 18px max(calc((100vw - 1160px) / 2), 20px) 16px;
@@ -32,11 +73,11 @@
 
 .footer-masthead-title {
   display: inline-block;
-  font-family: 'UnifrakturMaguntia', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-algerian);
   font-weight: 900;
-  font-size: 38px;
-  line-height: 1;
-  letter-spacing: 0.04em;
+  font-size: 56px; /* increase or decrease this value (e.g. 48px–68px) */
+  line-height: 1.05;
+  letter-spacing: 0.06em;
   color: var(--paper-cream);
   text-shadow: 2px 2px 0 rgba(23, 18, 16, 0.45);
 }
@@ -62,14 +103,18 @@
   border-bottom: 1px dashed rgba(248, 241, 228, 0.35);
 }
 
-.footer--newspaper p {
+.footer--newspaper p.footer-dateline-text {
   margin: 0;
-  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-  font-size: 14px;
+  font-family: var(--font-blackadder);
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
   color: var(--paper-cream);
 }
 
 .footer-sep {
+  font-family: var(--font-blackadder);
+  font-size: 20px;
   color: var(--paper-cream-soft);
   font-weight: 700;
 }
@@ -116,9 +161,11 @@
 
 .footer-contact-name {
   display: block;
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-blackadder);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
   color: var(--news-ink);
 }
 
@@ -415,9 +462,18 @@
   .footer.footer--newspaper {
     padding: 16px 16px 14px;
   }
-
+  
   .footer-masthead-title {
-    font-size: 32px;
+    font-size: 44px; /* mobile size */
+    line-height: 1.05;
+  }
+
+  .footer--newspaper p.footer-dateline-text {
+    font-size: 19px;
+  }
+
+  .footer-contact-name {
+    font-size: 20px;
   }
 
   .footer-sep {

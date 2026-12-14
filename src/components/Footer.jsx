@@ -25,9 +25,9 @@ function Footer() {
       </div>
 
       <div className="footer-dateline">
-        <p>Department of Computer Science and Engineering</p>
+        <p className="footer-dateline-text">Department of Computer Science and Engineering</p>
         <span className="footer-sep" aria-hidden="true">·</span>
-        <p>CEG Campus, Anna University, Chennai - 25.</p>
+        <p className="footer-dateline-text">CEG Campus, Anna University, Chennai - 25.</p>
       </div>
 
       <div className="footer-contacts">
