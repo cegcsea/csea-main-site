@@ -1,37 +1,37 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { sections, cookiesUrl } from '../data/site.js';
+import { sections } from '../data/site.js';
 import DepthText from './DepthText.jsx';
-import TextLoop from './TextLoop.jsx';
 import Shuffle from './Shuffle.jsx';
 import './Header.css';
 
 const nodes = [
-  { id: 'home', label: 'Home', kind: 'wine', x: 20, y: 23, href: '/' },
-  { id: 'about', label: 'About', kind: 'rose', x: 33, y: 29, href: '/#about' },
-  { id: 'vision', label: 'Vision', kind: 'wine', x: 43, y: 15, href: '/#vision' },
-  { id: 'former', label: 'Former Team', kind: 'white', x: 41, y: 49, href: '/former-team' },
-  { id: 'study', label: 'Study Materials ↗', kind: 'wine', x: 36, y: 78, href: 'https://drive.google.com/drive/folders/1K5URK7ZMEXfmAE0yy2e5qN0xqSfJ8LnL?usp=sharing', external: true },
-  { id: 'events', label: 'Events', kind: 'white', x: 56, y: 30, href: '/#events' },
-  { id: 'sponsors', label: 'Sponsors', kind: 'rose', x: 71, y: 18, href: '/#sponsors' },
-  { id: 'team', label: 'Team', kind: 'white', x: 85, y: 32, href: '/#team' },
-  { id: 'cookies', label: "Cookies'26", kind: 'wine', x: 69, y: 52, href: cookiesUrl, external: true },
-  { id: 'gallery', label: 'Gallery', kind: 'rose', x: 55, y: 62, href: '/gallery' },
-  { id: 'bearers', label: 'Office Bearers', kind: 'rose', x: 82, y: 66, href: '/#bearers' },
-  { id: 'placement', label: 'Placement Experiences ↗', kind: 'white', x: 64, y: 81, href: 'https://placement.cseaceg.org.in', external: true },
+  { id: 'about', label: 'About', kind: 'rose', x: 34, y: 24, href: '/#about' },
+  { id: 'vision', label: 'Vision', kind: 'wine', x: 40, y: 74, href: '/#vision' },
+  { id: 'events', label: 'Events', kind: 'white', x: 58, y: 34, href: '/#events' },
+  { id: 'sponsors', label: 'Sponsors', kind: 'rose', x: 64, y: 76, href: '/#sponsors' },
+  { id: 'team', label: 'Team', kind: 'white', x: 84, y: 26, href: '/#team' },
+  { id: 'bearers', label: 'Office Bearers', kind: 'rose', x: 85, y: 66, href: '/#bearers' },
 ];
 const edges = [
-  ['home', 'about'], ['home', 'csea'], ['about', 'csea'], ['about', 'vision'],
-  ['vision', 'events'], ['vision', 'former'], ['former', 'csea'], ['former', 'study'],
-  ['former', 'gallery'], ['csea', 'study'], ['study', 'placement'], ['events', 'sponsors'],
-  ['events', 'cookies'], ['sponsors', 'team'], ['team', 'bearers'], ['cookies', 'bearers'],
-  ['cookies', 'gallery'], ['gallery', 'placement'],
+  ['csea', 'about'],
+  ['csea', 'vision'],
+  ['about', 'vision'],
+  ['about', 'events'],
+  ['vision', 'sponsors'],
+  ['events', 'sponsors'],
+  ['events', 'team'],
+  ['sponsors', 'bearers'],
+  ['team', 'bearers'],
 ];
 const points = { csea: [14, 49], ...Object.fromEntries(nodes.map((node) => [node.id, [node.x, node.y]])) };
 
 function Header() {
   const [active, setActive] = useState('');
   const [pointer, setPointer] = useState(null);
+  const [extendedBranch, setExtendedBranch] = useState(null);
+  const centerRef = useRef(null);
+  const overlayRef = useRef(null);
   const location = useLocation();
 
   const updateMagnification = (event) => {
@@ -50,7 +50,10 @@ function Header() {
   };
 
   useEffect(() => {
-    if (location.pathname !== '/') return undefined;
+    if (location.pathname !== '/') {
+      setExtendedBranch(null);
+      return undefined;
+    }
     const observed = sections.map((id) => document.getElementById(id)).filter(Boolean);
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) setActive(entry.target.id);
@@ -59,55 +62,129 @@ function Header() {
     return () => observer.disconnect();
   }, [location.pathname]);
 
+  const computeBranchGeometry = useCallback((nodeId, label) => {
+    const targetEl = document.getElementById(nodeId);
+    if (!targetEl) return null;
+
+    const targetRect = targetEl.getBoundingClientRect();
+    const overlayRect = overlayRef.current?.getBoundingClientRect();
+
+    const originTop = overlayRect ? overlayRect.top : -window.scrollY;
+    const containerWidth = overlayRect ? overlayRect.width : document.documentElement.clientWidth;
+
+    const endY = Math.max(90, targetRect.top - originTop + 28);
+    const railX = containerWidth - (window.innerWidth <= 700 ? 28 : 44);
+
+    return {
+      id: nodeId,
+      label,
+      railX,
+      endY,
+      docHeight: Math.max(document.documentElement.scrollHeight, endY + 80),
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!extendedBranch) return undefined;
+    const handleResize = () => {
+      const updated = computeBranchGeometry(extendedBranch.id, extendedBranch.label);
+      if (updated) setExtendedBranch(updated);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [extendedBranch, computeBranchGeometry]);
+
+  const handleNodeNavigate = (event, node) => {
+    if (!node.href.startsWith('/#') || location.pathname !== '/') return;
+    const sectionId = node.href.slice(2);
+    const targetEl = document.getElementById(sectionId);
+    if (!targetEl) return;
+
+    event.preventDefault();
+    setActive(sectionId);
+
+    const geom = computeBranchGeometry(sectionId, node.label);
+    if (geom) setExtendedBranch(geom);
+
+    const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - 84);
+    window.scrollTo({ top, behavior: 'smooth' });
+  };
+
+  const handleBackToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.setTimeout(() => {
+      setExtendedBranch(null);
+    }, 380);
+  };
+
   const onHome = location.pathname === '/';
   return <>
   <header className={`network-header${onHome ? ' home-network-layout' : ''}`}>
     {onHome && <div className="welcome-panel"><div className="hero-copy"><p className="eyebrow"><Shuffle text="Welcome to" /></p><h1><DepthText text="CSEA" faceColor="#7B1E3A" layers={34} depth={4.5} depthColor="#FFFFFF" extrusionColor="#7B1E3A" gradientDepth={false} hoverPush={0.5} float={false} tilt={7.5} pointerTracking smoothing={0.14} perspective={900} autoOrbit orbitSpeed={0.35} fontSize="clamp(3rem,12vw,7rem)" fontWeight={900} shadow outline={false} intro className="welcome-csea-ink" /></h1><p><Shuffle text="College of Engineering Guindy" /></p><a className="button" href="#events">Explore events</a></div></div>}
-    <nav className="network-nav" aria-label="Main navigation" onPointerMove={updateMagnification} onPointerLeave={() => setPointer(null)}>
+    <nav className="network-nav network-nav--animated" aria-label="Main navigation" onPointerMove={updateMagnification} onPointerLeave={() => setPointer(null)}>
       <svg className="network-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {edges.map(([from, to]) => <line key={`${from}-${to}`} x1={points[from][0]} y1={points[from][1]} x2={points[to][0]} y2={points[to][1]} />)}
+        {edges.map(([from, to], idx) => (
+          <line
+            key={`${from}-${to}`}
+            x1={points[from][0]}
+            y1={points[from][1]}
+            x2={points[to][0]}
+            y2={points[to][1]}
+            style={{ '--edge-delay': `${0.14 + idx * 0.08}s` }}
+          />
+        ))}
       </svg>
-      <Link className="network-center" style={{ "--node-scale": magnificationAt(points.csea) }} to="/" aria-label="CSEA home"><img src="/assets/csea-root-pc.png" alt="" /></Link>
-      {nodes.map((node) => {
-        const label = node.external
-          ? <a href={node.href} target="_blank" rel="noopener noreferrer">{node.label}</a>
-          : node.href === '/'
-            ? <Link to="/">{node.label}</Link>
-            : node.href === '/gallery'
-              ? <Link to="/gallery">{node.label}</Link>
-              : node.href === '/former-team'
-                ? <Link to="/former-team">{node.label}</Link>
-                : <a href={node.href} onClick={() => setActive(node.href.slice(2))}>{node.label}</a>;
-        const isActive = (node.href.startsWith('/#') && location.pathname === '/' && active === node.href.slice(2)) || (node.href === '/gallery' && location.pathname === '/gallery') || (node.href === '/former-team' && location.pathname === '/former-team');
-        return <div key={node.id} className={`network-node ${node.kind}${isActive ? ' active' : ''}`} style={{ '--x': `${node.x}%`, '--y': `${node.y}%`, '--node-scale': magnificationAt(points[node.id]) }}>{label}</div>;
+      <Link ref={centerRef} className="network-center" style={{ "--node-scale": magnificationAt(points.csea) }} to="/" aria-label="CSEA home"><img src="/assets/csea-cream.png" alt="CSEA logo" /></Link>
+      {nodes.map((node, idx) => {
+        const isActive =
+          (node.href.startsWith('/#') && location.pathname === '/' && active === node.href.slice(2)) ||
+          extendedBranch?.id === node.id;
+        return (
+          <div
+            key={node.id}
+            className={`network-node ${node.kind}${isActive ? ' active' : ''}`}
+            style={{
+              '--x': `${node.x}%`,
+              '--y': `${node.y}%`,
+              '--node-scale': magnificationAt(points[node.id]),
+              '--node-delay': `${0.16 + idx * 0.11}s`,
+            }}
+          >
+            <a href={node.href} onClick={(e) => handleNodeNavigate(e, node)}>
+              {node.label}
+            </a>
+          </div>
+        );
       })}
     </nav>
   </header>
-  <div className="network-divider">
-    <TextLoop
-      text="we code ✦ we create ✦ we learn ✦ we teach"
-      shape="wave"
-      speed={60}
-      direction="forward"
-      separator="✦"
-      curviness={26}
-      tilt={0}
-      fontSize={15}
-      fontWeight={800}
-      letterSpacing={2}
-      uppercase={false}
-      ribbon
-      ribbonColor="#7B1E3A"
-      ribbonWidth={23}
-      edgeFade={0}
-      cross={false}
-      crossAngle={16}
-      draggable={false}
-      scrollBoost={0}
-      outline={false}
-      pauseOnHover
-    />
-  </div>
+  {onHome && (
+    <div
+      ref={overlayRef}
+      className="graph-extension-overlay"
+      style={{ height: extendedBranch ? `${extendedBranch.docHeight}px` : '0px' }}
+      aria-live="polite"
+    >
+      {extendedBranch && (
+        <button
+          type="button"
+          className="graph-extension-back-circle"
+          style={{
+            left: `${extendedBranch.railX}px`,
+            top: `${extendedBranch.endY}px`,
+          }}
+          onClick={handleBackToTop}
+          aria-label={`Back to hero from ${extendedBranch.label}`}
+          title="Back to top"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="graph-extension-arrow">
+            <path d="M12 19V5m0 0-6 6m6-6 6 6" />
+          </svg>
+        </button>
+      )}
+    </div>
+  )}
+  {onHome && <div className="network-divider-spacer" aria-hidden="true" />}
   </>;
 }
 export default Header;
