@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import './HourglassLoader.css';
+import './HourGlassLoader.css';
 
 export default function HourglassLoader({ duration = 750 }) {
   const location = useLocation();
