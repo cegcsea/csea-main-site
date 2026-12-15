@@ -1,6 +1,11 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
+/*
+const INK = '#7B1E3A';
+const INK_FAINT = '#A65B70'; // Lighter shade for secondary lines
+const PAPER = '#e5dccb';*/
+
 const INK = '#64322e';       // Burgundy-sepia drafting ink
 const INK_FAINT = '#8a5a54'; // Secondary construction & dust lines
 const PAPER = '#e5dccb';     // Aged cream parchment
@@ -423,6 +428,7 @@ export default function CEGBlueprintBg({
         {/* Shifted down so top navbar has clean breathing room */}
         <g transform={`translate(0, ${navbarOffset})`}>
           {/* Left architectural scale ticks */}
+          {/*
           <g stroke={INK_FAINT} fill={INK_FAINT} fontFamily="Georgia, serif" fontSize="11">
             <line x1="34" y1="70" x2="34" y2="610" strokeWidth="0.8" />
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n, i) => {
@@ -435,7 +441,7 @@ export default function CEGBlueprintBg({
               );
             })}
           </g>
-
+          */}
           {/* Subtle vintage burgundy dust specks */}
           <g fill={INK_FAINT}>
             {dust.map((d, i) => (
