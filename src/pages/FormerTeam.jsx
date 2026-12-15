@@ -6,7 +6,7 @@ import {
   formerObsBefore2024,
 } from '../data/formerBearers.js';
 import SectionTitle from '../components/SectionTitle.jsx';
-import VintageScrapbook from '../components/VintageScrapbook.jsx';
+import VintageScrapbook from '../components/VintageScrapBook.jsx';
 import './FormerTeam.css';
 
 const OB_BOOKS = [
