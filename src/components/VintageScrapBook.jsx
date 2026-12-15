@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import './VintageScrapbook.css';
+import './VintageScrapBook.css';
 
 function parseTenureRange(yearStr = '') {
   const nums = (yearStr.match(/\d{2,4}/g) || []).map((raw) => {
