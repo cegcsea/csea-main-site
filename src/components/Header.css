@@ -11,29 +11,30 @@
   z-index: 5;
   width: 100%;
   min-height: calc(100vh - 84px);
-  padding: 20px clamp(20px, 3.2vw, 48px) 24px;
+  padding: clamp(16px, 2.4vh, 32px) clamp(20px, 4vw, 64px) clamp(20px, 3vh, 36px);
   pointer-events: none;
 }
 
 .csea-hero__inner {
   width: 100%;
-  max-width: 1460px;
-  min-height: calc(100vh - 128px);
+  max-width: min(1440px, 94vw);
+  min-height: calc(100vh - 132px);
   margin: 0 auto;
   display: flex;
   flex-direction: row;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 20px;
+  gap: clamp(16px, 3vw, 48px);
 }
 
-/* Laptop / Desktop: big logos grouped in top-left space */
+/* Laptop / Desktop: big logos grouped dynamically in top-left space */
 .csea-hero__logos {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
+  gap: clamp(6px, 0.8vw, 14px);
   flex: 0 0 auto;
-  padding-top: 4px;
+  margin-top: clamp(12px, 2.6vh, 34px);
+  margin-left: clamp(16px, 6.5vw, 120px);
   pointer-events: auto;
 }
 
@@ -45,29 +46,29 @@
 
 .csea-hero__logo-img--csea {
   width: auto;
-  height: clamp(104px, 9.5vw, 148px);
-  max-width: 240px;
+  height: clamp(160px, 16.5vw, 240px);
+  max-width: clamp(170px, 18vw, 240px);
   object-fit: contain;
 }
 
 .csea-hero__logo-img--ceg {
   width: auto;
-  height: clamp(96px, 8.8vw, 136px);
-  max-width: 250px;
+  height: clamp(140px, 13.5vw, 196px);
+  max-width: clamp(180px, 19vw, 250px);
   object-fit: contain;
 }
 
 .csea-hero__logo-divider {
   width: 1.5px;
-  height: 68px;
+  height: clamp(44px, 5vw, 68px);
   background: rgba(41, 34, 31, 0.32);
 }
 
 /* Laptop / Desktop: center-aligned copy block in top-right space */
 .csea-hero__copy {
-  max-width: clamp(320px, 27vw, 400px);
-  margin-left: auto;
-  padding-top: 2px;
+  max-width: clamp(300px, 27vw, 405px);
+  margin-top: clamp(12px, 2.6vh, 34px);
+  margin-right: clamp(16px, 8.5vw, 165px);
   text-align: center;
   color: #29221F;
   pointer-events: auto;
@@ -76,7 +77,7 @@
 .csea-hero__eyebrow {
   margin: 0 0 6px;
   font-family: 'Cinzel', Georgia, serif;
-  font-size: 11px;
+  font-size: clamp(0.625rem, 0.78vw, 0.72rem);
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -126,58 +127,62 @@
   outline: 1px solid rgba(123, 30, 58, 0.35);
   outline-offset: 2px;
   font-family: 'Cinzel', Georgia, serif;
-  font-size: 10px;
+  font-size: clamp(0.56rem, 0.72vw, 0.65rem);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #7B1E3A;
 }
 
-/* Mobile & portrait screens: bigger logos above building, center-aligned copy below building */
+/* Mobile & portrait screens ONLY */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .csea-hero {
-    min-height: 74svh;
-    padding: 8px 14px 12px;
+    min-height: 94svh;
+    padding: clamp(12px, 2vh, 20px) clamp(12px, 4vw, 20px) clamp(20px, 3vh, 32px);
   }
 
   .csea-hero__inner {
-    min-height: calc(74svh - 20px);
+    max-width: 100%;
+    min-height: calc(82svh - 40px);
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: clamp(12px, 2.5vh, 24px);
   }
 
   .csea-hero__logos {
-    gap: 14px;
-    padding-top: 0;
+    gap: clamp(10px, 3.2vw, 18px);
+    margin-top: clamp(10px, 3.0vh, 320px);
+    margin-left: 0;
   }
 
   .csea-hero__logo-img--csea {
-    height: 66px;
-    max-width: 155px;
+    width: auto;
+    height: clamp(150px, 36vw, 220px);
+    max-width: 46vw;
   }
 
   .csea-hero__logo-img--ceg {
-    height: 62px;
-    max-width: 170px;
+    width: auto;
+    height: clamp(140px, 33vw, 200px);
+    max-width: 48vw;
   }
 
   .csea-hero__logo-divider {
-    height: 40px;
+    height: clamp(38px, 9.5vw, 54px);
   }
 
   .csea-hero__copy {
     max-width: 100%;
     width: 100%;
-    margin-left: 0;
-    margin-top: auto;
-    padding-top: 8px;
+    margin: auto auto 0;
+    margin-right: 0;
+    padding-top: clamp(24px, 5vh, 52px);
     text-align: center;
   }
 
   .csea-hero__eyebrow {
-    font-size: 9px;
+    font-size: clamp(0.52rem, 2.3vw, 0.6rem);
     letter-spacing: 0.2em;
     margin-bottom: 2px;
   }
@@ -185,6 +190,8 @@
   .csea-hero__title {
     font-size: clamp(1.05rem, 4.1vw, 1.32rem);
     line-height: 1.12;
+    align-items: justify;
+    justify-content: center;
   }
 
   .csea-hero__tagline {
@@ -201,8 +208,7 @@
 
   .csea-hero__seal {
     padding: 3.5px 8px;
-    font-size: 8px;
+    font-size: clamp(0.48rem, 2vw, 0.54rem);
     letter-spacing: 0.14em;
   }
 }
-

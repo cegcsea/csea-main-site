@@ -3,7 +3,7 @@ import './Header.css';
 
 const HERO_CONTENT = {
   eyebrow: 'WELCOME TO',
-  title: 'COMPUTER SCIENCE AND ENGINEERING ASSOCIATION · CSEA',
+  title: 'COMPUTER SCIENCE AND ENGINEERING ASSOCIATION · CSEA ',
   tagline: 'A Community Beyond Classrooms.',
   legacy: 'Building a Legacy of Knowledge, Creativity and Excellence Since 1991.',
   seal: 'BY STUDENTS. FOR STUDENTS.',
@@ -16,7 +16,7 @@ const LOGOS = {
     alt: 'CSEA Logo',
   },
   ceg: {
-    src: '/assets/ceg logo full.png',
+    src: '/assets/ceg-burgundy.png',
     alt: 'CEG Anna University Logo',
   },
 };
