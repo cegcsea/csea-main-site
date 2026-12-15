@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import obs from '../data/bearers.js';
-import './VintageTelephoneOBs.css';
+import './VintageTelephoneOB.css';
 
 const DIAL_CATEGORIES = [
   { num: 1, category: 'Chairperson' },
@@ -22,6 +22,8 @@ const DIAL_CATEGORIES = [
 
 const TOTAL_DIALS = DIAL_CATEGORIES.length; // 14
 
+// Rotating dialWheel by -angleForDialNumber(dialNum) brings dialNum's button
+// to the top pointer (12 o'clock / +Y in dialMount local space).
 function angleForDialNumber(dialNum) {
   const index = Math.max(0, Math.min(TOTAL_DIALS - 1, dialNum - 1));
   return (index * Math.PI * 2) / TOTAL_DIALS;
@@ -40,6 +42,7 @@ function createAntiqueBrassDialTexture(activeDialNum) {
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
+
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
 
@@ -50,15 +53,16 @@ function createAntiqueBrassDialTexture(activeDialNum) {
   ctx.clearRect(0, 0, size, size);
 
   const brassGrad = ctx.createRadialGradient(
-    cx - 100,
-    cy - 120,
-    30,
+    cx - 90,
+    cy - 110,
+    25,
     cx,
     cy,
     outerR
   );
+
   brassGrad.addColorStop(0, '#F0D58E');
-  brassGrad.addColorStop(0.6, '#C49A4B');
+  brassGrad.addColorStop(0.62, '#C49A4B');
   brassGrad.addColorStop(1, '#7A5922');
 
   ctx.fillStyle = brassGrad;
@@ -66,75 +70,119 @@ function createAntiqueBrassDialTexture(activeDialNum) {
   ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.lineWidth = 12;
+  ctx.lineWidth = 16;
   ctx.strokeStyle = '#29221F';
   ctx.beginPath();
   ctx.arc(cx, cy, outerR - 8, 0, Math.PI * 2);
   ctx.stroke();
 
-  const buttonOrbitR = 376;
+  const buttonOrbitR = 374;
 
   for (let i = 0; i < TOTAL_DIALS; i++) {
     const dialNum = i + 1;
     const isSelected = dialNum === activeDialNum;
+
     const theta = -Math.PI / 2 + (i * Math.PI * 2) / TOTAL_DIALS;
 
     const bx = cx + Math.cos(theta) * buttonOrbitR;
     const by = cy + Math.sin(theta) * buttonOrbitR;
 
-    // Each number is a complete, raised-looking finger button.
-    const buttonRadius = isSelected ? 48 : 43;
+    const buttonRadius = isSelected ? 64 : 58;
+
     const buttonGrad = ctx.createRadialGradient(
-      bx - 10, by - 12, 4, bx, by, buttonRadius
+      bx - 15,
+      by - 17,
+      4,
+      bx,
+      by,
+      buttonRadius
     );
+
     buttonGrad.addColorStop(0, isSelected ? '#FFFDF0' : '#F8E8B7');
     buttonGrad.addColorStop(0.72, isSelected ? '#E9D39B' : '#D7B66D');
     buttonGrad.addColorStop(1, '#8A642B');
 
     ctx.fillStyle = buttonGrad;
+
     ctx.beginPath();
     ctx.arc(bx, by, buttonRadius, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.lineWidth = isSelected ? 8 : 6;
+    ctx.lineWidth = isSelected ? 10 : 8;
     ctx.strokeStyle = '#29221F';
     ctx.stroke();
 
-    // The number sits inside the circular button, not beside it.
+    ctx.beginPath();
+    ctx.arc(bx, by, buttonRadius - 8, 0, Math.PI * 2);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255, 253, 240, 0.65)';
+    ctx.stroke();
+
     ctx.save();
     ctx.translate(bx, by);
     ctx.fillStyle = isSelected ? '#702B3B' : '#181413';
-    ctx.font = isSelected ? 'bold 43px Georgia, serif' : 'bold 37px Georgia, serif';
+    ctx.font = isSelected
+      ? 'Bold 100px Georgia, "Times New Roman", serif'
+      : 'Bold 90px Georgia, "Times New Roman", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = isSelected ? '#702B3B' : '#181413';
+    ctx.strokeText(String(dialNum), 0, 2);
     ctx.fillText(String(dialNum), 0, 2);
     ctx.restore();
   }
-
-  // Center medallion
-  ctx.fillStyle = '#F5EBDD';
-  ctx.beginPath();
-  ctx.arc(cx, cy, 152, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.lineWidth = 10;
-  ctx.strokeStyle = '#702B3B';
-  ctx.stroke();
-
-  ctx.fillStyle = '#702B3B';
-  ctx.font = 'bold 46px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(`#${activeDialNum}`, cx, cy - 12);
-
-  ctx.fillStyle = '#29221F';
-  ctx.font = 'bold 20px Georgia, serif';
-  ctx.fillText('DIAL 1–14', cx, cy + 32);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 16;
   tex.needsUpdate = true;
+
+  return tex;
+}
+
+// Stationary upright center medallion so the active number never tilts or rotates
+function createUprightCenterMedallionTexture(activeDialNum) {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const cx = size / 2;
+  const cy = size / 2;
+
+  ctx.clearRect(0, 0, size, size);
+
+  ctx.fillStyle = '#F5EBDD';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 224, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.lineWidth = 18;
+  ctx.strokeStyle = '#702B3B';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, 204, 0, Math.PI * 2);
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#C7A054';
+  ctx.stroke();
+
+  ctx.fillStyle = '#702B3B';
+  ctx.font = 'Bold 168px Georgia, "Times New Roman", serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(activeDialNum), cx, cy + 6);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 16;
+  tex.needsUpdate = true;
+
   return tex;
 }
 
@@ -170,120 +218,134 @@ function createDialPointerTexture() {
   return tex;
 }
 
-function buildAntiqueBlackBrassTelephone(activeDialNum) {
+function buildBurgundyBrassTelephone(activeDialNum) {
   const root = new THREE.Group();
 
-  const pianoBlackMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#141213'),
+  const glossyBurgundyMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#702B3B'),
     roughness: 0.18,
-    metalness: 0.22,
-    clearcoat: 0.85,
+    metalness: 0.2,
+    clearcoat: 0.88,
     clearcoatRoughness: 0.14,
   });
 
-  const matteBlackMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#1E1A1B'),
-    roughness: 0.45,
-    metalness: 0.3,
+  const deepBurgundyMat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color('#4E1B27'),
+    roughness: 0.4,
+    metalness: 0.25,
   });
 
   const antiqueBrassMat = new THREE.MeshStandardMaterial({
     color: new THREE.Color('#C7A054'),
-    roughness: 0.28,
-    metalness: 0.85,
+    roughness: 0.26,
+    metalness: 0.86,
   });
 
-  // 1. Wide lower desk base (kept below and behind the front dial so it never clips)
   const lowerPlinth = new THREE.Mesh(
-    new THREE.BoxGeometry(2.76, 0.22, 2.5),
-    pianoBlackMat
+    new THREE.BoxGeometry(2.84, 0.22, 2.54),
+    glossyBurgundyMat
   );
-  lowerPlinth.position.set(0, -1.04, -0.05);
+  lowerPlinth.position.set(0, -1.04, -0.02);
   root.add(lowerPlinth);
 
-  const baseBody = new THREE.Mesh(
-    new THREE.BoxGeometry(2.44, 0.52, 2.1),
-    pianoBlackMat
+  const midSteppedBase = new THREE.Mesh(
+    new THREE.BoxGeometry(2.56, 0.22, 2.24),
+    deepBurgundyMat
   );
-  baseBody.position.set(0, -0.68, -0.14);
-  root.add(baseBody);
+  midSteppedBase.position.set(0, -0.85, -0.06);
+  root.add(midSteppedBase);
 
-  // Rear column rising to cradle
-  const rearColumn = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.46, 0.72, 0.68, 28),
-    pianoBlackMat
+  const slopedBody = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.66, 1.48, 0.82, 4, 1),
+    glossyBurgundyMat
   );
-  rearColumn.scale.set(1.08, 1, 0.95);
-  rearColumn.position.set(0, -0.16, -0.38);
-  root.add(rearColumn);
+  slopedBody.rotation.y = Math.PI / 4;
+  slopedBody.scale.set(1.06, 1, 0.96);
+  slopedBody.position.set(0, -0.34, -0.14);
+  root.add(slopedBody);
 
-  // 2. Cradle & curved handset resting cleanly above
   const cradleShelf = new THREE.Mesh(
-    new THREE.BoxGeometry(1.56, 0.15, 0.64),
-    pianoBlackMat
+    new THREE.BoxGeometry(1.52, 0.16, 0.64),
+    glossyBurgundyMat
   );
-  cradleShelf.position.set(0, 0.22, -0.36);
+  cradleShelf.position.set(0, 0.16, -0.26);
   root.add(cradleShelf);
 
   const leftProng = new THREE.Mesh(
-    new THREE.BoxGeometry(0.14, 0.24, 0.2),
-    pianoBlackMat
+    new THREE.BoxGeometry(0.14, 0.26, 0.22),
+    glossyBurgundyMat
   );
-  leftProng.position.set(-0.56, 0.37, -0.32);
+  leftProng.position.set(-0.56, 0.32, -0.22);
 
   const rightProng = new THREE.Mesh(
-    new THREE.BoxGeometry(0.14, 0.24, 0.2),
-    pianoBlackMat
+    new THREE.BoxGeometry(0.14, 0.26, 0.22),
+    glossyBurgundyMat
   );
-  rightProng.position.set(0.56, 0.37, -0.32);
+  rightProng.position.set(0.56, 0.32, -0.22);
   root.add(leftProng, rightProng);
 
   const handsetGroup = new THREE.Group();
-  handsetGroup.position.set(0, 0.56, -0.32);
+  handsetGroup.position.set(0, 0.52, -0.22);
 
   const arcCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-1.14, -0.06, 0.02),
-    new THREE.Vector3(-0.74, 0.16, 0.06),
-    new THREE.Vector3(0, 0.24, 0.08),
-    new THREE.Vector3(0.74, 0.16, 0.06),
-    new THREE.Vector3(1.14, -0.06, 0.02),
+    new THREE.Vector3(-1.18, -0.05, 0.02),
+    new THREE.Vector3(-0.76, 0.18, 0.06),
+    new THREE.Vector3(0, 0.26, 0.08),
+    new THREE.Vector3(0.76, 0.18, 0.06),
+    new THREE.Vector3(1.18, -0.05, 0.02),
   ]);
   const handsetGrip = new THREE.Mesh(
-    new THREE.TubeGeometry(arcCurve, 40, 0.105, 18, false),
-    pianoBlackMat
+    new THREE.TubeGeometry(arcCurve, 44, 0.108, 18, false),
+    glossyBurgundyMat
   );
 
   const leftEarBulb = new THREE.Mesh(
-    new THREE.SphereGeometry(0.28, 28, 20),
-    pianoBlackMat
+    new THREE.SphereGeometry(0.3, 28, 22),
+    glossyBurgundyMat
   );
-  leftEarBulb.scale.set(1.05, 0.78, 1.05);
-  leftEarBulb.position.set(-1.14, -0.14, 0.02);
+  leftEarBulb.scale.set(1.06, 0.82, 1.06);
+  leftEarBulb.position.set(-1.18, -0.14, 0.02);
+
+  const leftBrassRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.285, 0.015, 12, 36),
+    antiqueBrassMat
+  );
+  leftBrassRing.rotation.x = Math.PI / 2;
+  leftBrassRing.position.set(-1.18, -0.26, 0.02);
 
   const leftEarRim = new THREE.Mesh(
     new THREE.CylinderGeometry(0.24, 0.27, 0.08, 28),
-    matteBlackMat
+    deepBurgundyMat
   );
-  leftEarRim.position.set(-1.14, -0.32, 0.02);
+  leftEarRim.position.set(-1.18, -0.32, 0.02);
 
   const rightMouthBulb = new THREE.Mesh(
-    new THREE.SphereGeometry(0.29, 28, 20),
-    pianoBlackMat
+    new THREE.SphereGeometry(0.31, 28, 22),
+    glossyBurgundyMat
   );
-  rightMouthBulb.scale.set(1.05, 0.8, 1.05);
-  rightMouthBulb.position.set(1.14, -0.14, 0.02);
+  rightMouthBulb.scale.set(1.06, 0.84, 1.06);
+  rightMouthBulb.position.set(1.18, -0.14, 0.02);
+
+  const rightBrassRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.295, 0.015, 12, 36),
+    antiqueBrassMat
+  );
+  rightBrassRing.rotation.x = Math.PI / 2;
+  rightBrassRing.position.set(1.18, -0.27, 0.02);
 
   const rightMouthRim = new THREE.Mesh(
     new THREE.CylinderGeometry(0.25, 0.28, 0.08, 28),
-    matteBlackMat
+    deepBurgundyMat
   );
-  rightMouthRim.position.set(1.14, -0.33, 0.02);
+  rightMouthRim.position.set(1.18, -0.33, 0.02);
 
   handsetGroup.add(
     handsetGrip,
     leftEarBulb,
+    leftBrassRing,
     leftEarRim,
     rightMouthBulb,
+    rightBrassRing,
     rightMouthRim
   );
   root.add(handsetGroup);
@@ -294,38 +356,38 @@ function buildAntiqueBlackBrassTelephone(activeDialNum) {
   for (let i = 0; i <= totalSamples; i++) {
     const t = i / totalSamples;
     const angle = t * Math.PI * 2 * coilTurns;
-    const coilR = 0.06;
-    const x = -1.24 - t * 0.18 + Math.cos(angle) * coilR;
-    const y = 0.24 - t * 1.24 + Math.sin(angle) * coilR * 0.45;
-    const z = -0.24 + t * 0.48 + Math.sin(angle) * coilR;
+    const coilR = 0.055;
+    const x = -1.28 - t * 0.16 + Math.cos(angle) * coilR;
+    const y = 0.22 - t * 1.2 + Math.sin(angle) * coilR * 0.45;
+    const z = -0.18 + t * 0.42 + Math.sin(angle) * coilR;
     cordPts.push(new THREE.Vector3(x, y, z));
   }
   const coiledCord = new THREE.Mesh(
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cordPts), 120, 0.023, 10, false),
-    matteBlackMat
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cordPts), 120, 0.022, 10, false),
+    deepBurgundyMat
   );
   root.add(coiledCord);
 
-  // 3. Fully clear, unobstructed 1-14 rotary dial mounted on front-lower bracket
   const dialMount = new THREE.Group();
-  dialMount.position.set(0, -0.26, 0.88);
-  dialMount.rotation.x = -0.45;
+  dialMount.position.set(0, -0.32, 0.72);
+  dialMount.rotation.x = -0.52;
+
+  const dialRadius = 0.40;
 
   const dialBezelRing = new THREE.Mesh(
-    new THREE.TorusGeometry(0.74, 0.045, 18, 56),
+    new THREE.TorusGeometry(dialRadius + 0.032, 0.032, 18, 56),
     antiqueBrassMat
   );
-  dialBezelRing.position.z = 0.05;
+  dialBezelRing.position.z = 0.035;
   dialMount.add(dialBezelRing);
 
   const dialBacking = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.72, 0.75, 0.1, 48),
-    matteBlackMat
+    new THREE.CylinderGeometry(dialRadius + 0.015, dialRadius + 0.03, 0.08, 48),
+    deepBurgundyMat
   );
   dialBacking.rotation.x = Math.PI / 2;
   dialMount.add(dialBacking);
 
-  // Pointer mark at 12 o'clock above the rotating dial
   const pointerTex = createDialPointerTexture();
   if (pointerTex) {
     const pointerMat = new THREE.MeshBasicMaterial({
@@ -334,16 +396,15 @@ function buildAntiqueBlackBrassTelephone(activeDialNum) {
       toneMapped: false,
     });
     const pointerMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.36, 0.18),
+      new THREE.PlaneGeometry(0.24, 0.12),
       pointerMat
     );
-    pointerMesh.position.set(0, 0.88, 0.12);
+    pointerMesh.position.set(0, dialRadius + 0.11, 0.09);
     dialMount.add(pointerMesh);
   }
 
-  // Rotating 1-14 dial wheel
   const dialWheel = new THREE.Group();
-  dialWheel.position.z = 0.08;
+  dialWheel.position.z = 0.06;
 
   const dialTex = createAntiqueBrassDialTexture(activeDialNum);
   const dialMat = new THREE.MeshBasicMaterial({
@@ -353,7 +414,7 @@ function buildAntiqueBlackBrassTelephone(activeDialNum) {
   });
 
   const dialDiscMesh = new THREE.Mesh(
-    new THREE.CircleGeometry(0.69, 64),
+    new THREE.CircleGeometry(dialRadius, 64),
     dialMat
   );
   dialDiscMesh.name = 'antique-rotary-dial';
@@ -361,12 +422,27 @@ function buildAntiqueBlackBrassTelephone(activeDialNum) {
 
   dialWheel.rotation.z = angleForDialNumber(activeDialNum);
   dialMount.add(dialWheel);
+
+  // Stationary upright center medallion mounted in front of dialWheel
+  const medallionTex = createUprightCenterMedallionTexture(activeDialNum);
+  const medallionMat = new THREE.MeshBasicMaterial({
+    map: medallionTex,
+    transparent: true,
+    toneMapped: false,
+  });
+  const centerMedallionMesh = new THREE.Mesh(
+    new THREE.CircleGeometry(dialRadius * 0.315, 48),
+    medallionMat
+  );
+  centerMedallionMesh.position.z = 0.065;
+  dialMount.add(centerMedallionMesh);
+
   root.add(dialMount);
 
-  root.position.set(0, 0.24, 0);
+  root.position.set(0, 0.2, 0);
   root.rotation.set(0.16, 0.06, 0);
 
-  return { root, dialWheel, dialDiscMesh };
+  return { root, dialWheel, dialDiscMesh, centerMedallionMesh };
 }
 
 function getInitials(name) {
@@ -378,7 +454,7 @@ function getInitials(name) {
     .join('');
 }
 
-function VintageTelephoneOBs() {
+function VintageTelephoneOB() {
   const [selectedDial, setSelectedDial] = useState(1);
   const [webglFailed, setWebglFailed] = useState(false);
   const [brokenImages, setBrokenImages] = useState({});
@@ -386,6 +462,7 @@ function VintageTelephoneOBs() {
   const mountRef = useRef(null);
   const dialWheelRef = useRef(null);
   const dialDiscMeshRef = useRef(null);
+  const centerMedallionMeshRef = useRef(null);
   const cameraRef = useRef(null);
   const targetWheelRotRef = useRef(angleForDialNumber(1));
   const selectedDialRef = useRef(1);
@@ -403,14 +480,28 @@ function VintageTelephoneOBs() {
 
   const refreshDialTexture = useCallback((dialNum) => {
     const mesh = dialDiscMeshRef.current;
-    if (!mesh || !mesh.material) return;
-    const nextTex = createAntiqueBrassDialTexture(dialNum);
-    if (!nextTex) return;
-    if (mesh.material.map) {
-      mesh.material.map.dispose();
+    if (mesh?.material) {
+      const nextTex = createAntiqueBrassDialTexture(dialNum);
+      if (nextTex) {
+        if (mesh.material.map) {
+          mesh.material.map.dispose();
+        }
+        mesh.material.map = nextTex;
+        mesh.material.needsUpdate = true;
+      }
     }
-    mesh.material.map = nextTex;
-    mesh.material.needsUpdate = true;
+
+    const medallion = centerMedallionMeshRef.current;
+    if (medallion?.material) {
+      const nextMedallionTex = createUprightCenterMedallionTexture(dialNum);
+      if (nextMedallionTex) {
+        if (medallion.material.map) {
+          medallion.material.map.dispose();
+        }
+        medallion.material.map = nextMedallionTex;
+        medallion.material.needsUpdate = true;
+      }
+    }
   }, []);
 
   const selectDial = useCallback(
@@ -420,11 +511,11 @@ function VintageTelephoneOBs() {
       setSelectedDial(normalized);
       refreshDialTexture(normalized);
 
+      const currentRot = dialWheelRef.current
+        ? dialWheelRef.current.rotation.z
+        : targetWheelRotRef.current;
       const desiredAngle = angleForDialNumber(normalized);
-      targetWheelRotRef.current = shortestAngleTarget(
-        desiredAngle,
-        targetWheelRotRef.current
-      );
+      targetWheelRotRef.current = shortestAngleTarget(desiredAngle, currentRot);
     },
     [refreshDialTexture]
   );
@@ -476,10 +567,11 @@ function VintageTelephoneOBs() {
 
     scene.add(ambient, keyLight, rimLight, dialLight);
 
-    const { root: phoneRig, dialWheel, dialDiscMesh } =
-      buildAntiqueBlackBrassTelephone(selectedDialRef.current);
+    const { root: phoneRig, dialWheel, dialDiscMesh, centerMedallionMesh } =
+      buildBurgundyBrassTelephone(selectedDialRef.current);
     dialWheelRef.current = dialWheel;
     dialDiscMeshRef.current = dialDiscMesh;
+    centerMedallionMeshRef.current = centerMedallionMesh;
     scene.add(phoneRig);
 
     let rafId = 0;
@@ -534,9 +626,6 @@ function VintageTelephoneOBs() {
     };
   }, []);
 
-  // Convert a screen pointer position into the rotating dial's local XY plane.
-  // Using the actual 3D dial plane (rather than horizontal pixel movement) makes
-  // dragging work in every direction, including on the tilted perspective dial.
   const getDialLocalPoint = (clientX, clientY) => {
     const container = mountRef.current;
     const camera = cameraRef.current;
@@ -576,23 +665,30 @@ function VintageTelephoneOBs() {
     return dialMount ? dialMount.worldToLocal(worldPoint) : null;
   };
 
+  // Clockwise angle from top (+Y) in dialMount local space: 0 at top, +PI/2 at right (+X)
   const angleAtPointer = (clientX, clientY) => {
     const localPoint = getDialLocalPoint(clientX, clientY);
     if (!localPoint) return null;
 
     const radius = Math.hypot(localPoint.x, localPoint.y);
-    if (radius < 0.20 || radius > 0.82) return null;
+    if (radius < 0.14 || radius > 0.58) return null;
 
-    // Zero is 12 o'clock; positive angles travel clockwise around the dial.
     return Math.atan2(localPoint.x, localPoint.y);
   };
 
+  // Account for current wheel rotation so clicking any button returns its true dial number
   const pickDialFromPointer = (clientX, clientY) => {
-    const angle = angleAtPointer(clientX, clientY);
-    if (angle === null) return null;
+    const screenAngle = angleAtPointer(clientX, clientY);
+    if (screenAngle === null) return null;
+
+    const wheelRot = dialWheelRef.current
+      ? dialWheelRef.current.rotation.z
+      : targetWheelRotRef.current;
+    const unrotatedAngle = screenAngle + wheelRot;
 
     const slice = (Math.PI * 2) / TOTAL_DIALS;
-    const normalizedAngle = (angle + Math.PI * 2) % (Math.PI * 2);
+    const normalizedAngle =
+      ((unrotatedAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
     return (Math.round(normalizedAngle / slice) % TOTAL_DIALS) + 1;
   };
 
@@ -618,14 +714,12 @@ function VintageTelephoneOBs() {
     const nextAngle = angleAtPointer(e.clientX, e.clientY);
     if (nextAngle === null) return;
 
-    // Wrap the angular difference into [-PI, PI] to avoid jumps at 0/360°.
     let delta = nextAngle - drag.lastAngle;
     delta = Math.atan2(Math.sin(delta), Math.cos(delta));
     drag.lastAngle = nextAngle;
 
     if (Math.abs(delta) > 0.006) {
       drag.moved = true;
-      // Three.js positive Z is counter-clockwise; our dial angle is clockwise.
       targetWheelRotRef.current -= delta;
     }
   };
@@ -644,11 +738,15 @@ function VintageTelephoneOBs() {
       return;
     }
 
-    // Number i is aligned with the fixed top pointer at rotation i * slice.
+    // Current wheel rotation maps dial index k to top when wheelRot ≈ -k * slice
     const slice = (Math.PI * 2) / TOTAL_DIALS;
-    const nearestIndex =
-      Math.round(targetWheelRotRef.current / slice) % TOTAL_DIALS;
-    selectDial(nearestIndex + 1);
+    const effectiveRot = dialWheelRef.current
+      ? dialWheelRef.current.rotation.z
+      : targetWheelRotRef.current;
+    const indexAtTop =
+      (((Math.round(effectiveRot / slice) % TOTAL_DIALS) + TOTAL_DIALS) %
+        TOTAL_DIALS);
+    selectDial(indexAtTop + 1);
   };
 
   const handlePointerUp = (e) => finishDialDrag(e);
@@ -668,7 +766,7 @@ function VintageTelephoneOBs() {
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             role="img"
-            aria-label={`Antique black and brass 3D rotary telephone set to number ${activeEntry.num} (${activeEntry.category}). Click or drag numbers 1 to 14 toward the top pointer mark.`}
+            aria-label={`Burgundy and brass 3D rotary telephone set to number ${activeEntry.num} (${activeEntry.category}). Click or drag numbers 1 to 14 toward the top pointer mark.`}
           >
             {webglFailed ? (
               <div className="ob-tel-fallback">
@@ -679,25 +777,13 @@ function VintageTelephoneOBs() {
             )}
           </div>
 
-          <div className="ob-tel-dial-buttons" role="group" aria-label="Dial numbers 1 to 14">
-            {DIAL_CATEGORIES.map((item) => (
-              <button
-                key={item.num}
-                type="button"
-                className={`ob-tel-num-btn ${item.num === selectedDial ? 'is-active' : ''}`}
-                onClick={() => selectDial(item.num)}
-                aria-pressed={item.num === selectedDial}
-              >
-                {item.num}
-              </button>
-            ))}
-          </div>
+          
         </div>
 
         <aside className="ob-tel-directory-col" aria-label="Telephone Dial Directory 1 to 14">
           <div className="ob-tel-dir-header">
             <h3 className="ob-tel-dir-title">Telephone Directory (1–14)</h3>
-            <span className="ob-tel-dir-hint">Click number to rotate to ▲</span>
+            <span className="ob-tel-dir-hint">Rotate the dial or click number to rotate to ▲</span>
           </div>
 
           <ul className="ob-tel-dir-list">
@@ -771,4 +857,4 @@ function VintageTelephoneOBs() {
   );
 }
 
-export default VintageTelephoneOBs;
+export default VintageTelephoneOB;
