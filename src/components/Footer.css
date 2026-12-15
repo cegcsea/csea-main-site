@@ -161,11 +161,9 @@
 
 .footer-contact-name {
   display: block;
-  font-family: var(--font-blackadder);
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-weight: 700;
-  font-size: 22px;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+  font-size: 15px;
   color: var(--news-ink);
 }
 

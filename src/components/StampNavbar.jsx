@@ -22,6 +22,13 @@ const NAV_STAMPS = [
     href: 'https://placement.cseaceg.org.in',
     external: true,
   },
+  {
+    id: 'grievances',
+    label: 'Grievances ↗',
+    code: '07',
+    href: 'https://grievances.cseaceg.org.in',
+    external: true,
+  }
 ];
 
 export default function StampNavbar() {

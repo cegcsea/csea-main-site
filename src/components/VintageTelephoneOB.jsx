@@ -692,29 +692,6 @@ function VintageTelephoneOBs() {
               </button>
             ))}
           </div>
-
-          <div className="ob-tel-dial-controls">
-            <button
-              type="button"
-              className="ob-tel-btn"
-              onClick={() => selectDial(selectedDial - 1)}
-            >
-              Prev (#{selectedDial === 1 ? TOTAL_DIALS : selectedDial - 1})
-            </button>
-
-            <div className="ob-tel-pointer-readout">
-              <span className="ob-tel-pointer-badge">Pointer ▲ #{activeEntry.num}</span>
-              <strong className="ob-tel-pointer-title">{activeEntry.category}</strong>
-            </div>
-
-            <button
-              type="button"
-              className="ob-tel-btn ob-tel-btn--primary"
-              onClick={() => selectDial(selectedDial + 1)}
-            >
-              Next (#{selectedDial === TOTAL_DIALS ? 1 : selectedDial + 1})
-            </button>
-          </div>
         </div>
 
         <aside className="ob-tel-directory-col" aria-label="Telephone Dial Directory 1 to 14">

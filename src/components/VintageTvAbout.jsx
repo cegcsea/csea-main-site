@@ -21,7 +21,7 @@ const ABOUT_CHANNELS = [
       'Student & faculty association under DCSE, CEG',
       'Global alumni network & peer learning',
     ],
-    badgeText: 'EST. 1989 · CEG',
+    badgeText: 'EST. 1991 · CEG',
   },
   {
     id: 'community',
@@ -319,13 +319,7 @@ function VintageTvAbout({ channels = ABOUT_CHANNELS }) {
                 </button>
               </div>
 
-              <button
-                type="button"
-                className="vtv-static-toggle"
-                onClick={() => triggerStaticBurst(650)}
-              >
-                STATIC
-              </button>
+              
 
               {/* Horizontal Speaker Slats */}
               <div className="vtv-speaker-grille" aria-hidden="true">

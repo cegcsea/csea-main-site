@@ -10,7 +10,7 @@ import HourGlassLoader from './components/HourGlassLoader.jsx';
 const FormerTeam = lazy(() => import('./pages/FormerTeam.jsx'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'));
 
-const LOADER_DURATION_MS = 10000;
+const LOADER_DURATION_MS = 5000;
 let hasPlayedLoader = false;
 
 function ScrollToTop() {
