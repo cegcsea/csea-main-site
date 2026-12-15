@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const INK = '#64322e';       // Burgundy-sepia drafting ink
 const INK_FAINT = '#8a5a54'; // Secondary construction & dust lines
@@ -261,9 +262,46 @@ export default function CEGBlueprintBg({
   holdSeconds = 3,
   navbarOffset = 56,
   opacity = 0.92,
+  loaderPhase = false,
 }) {
   const strokes = useMemo(() => buildCEGStrokes(), []);
   const dust = useMemo(() => buildVintageDust(95), []);
+  const svgRef = useRef(null);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return undefined;
+
+    let rafId = 0;
+    const updateScrollZoom = () => {
+      rafId = 0;
+      const progress = loaderPhase
+        ? 0
+        : pathname !== '/'
+          ? 1
+          : Math.min(1, Math.max(0, window.scrollY / Math.max(320, window.innerHeight * 0.72)));
+
+      const scale = 1 + progress * 2.8;
+      const nextOpacity = Math.max(0, opacity * (1 - progress));
+      svg.style.transform = `scale(${scale.toFixed(3)})`;
+      svg.style.opacity = nextOpacity.toFixed(3);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScrollZoom);
+    };
+
+    updateScrollZoom();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [loaderPhase, opacity, pathname]);
 
   const textAppearAt = Math.max(2, drawSeconds * 0.94);
   const totalCycle = drawSeconds + holdSeconds;
@@ -334,9 +372,16 @@ export default function CEGBlueprintBg({
       <style>{css}</style>
 
       <svg
+        ref={svgRef}
         viewBox="0 0 1200 740"
         preserveAspectRatio="xMidYMid meet"
-        style={{ width: '100%', height: '100%', opacity }}
+        style={{
+          width: '100%',
+          height: '100%',
+          opacity,
+          transformOrigin: '50% 80%',
+          willChange: 'transform, opacity',
+        }}
       >
         <defs>
           {/* Soft aged parchment mottling & paper grain */}
