@@ -498,6 +498,7 @@
   }
 
   .footer-bottom-bar {
+    position: relative;
     flex-direction: column;
     justify-content: center;
     gap: 8px;
@@ -509,21 +510,31 @@
     justify-content: center;
   }
 
+  .footer-tech-crew-wrap {
+    position: static;
+  }
+
   .footer-tech-crew-popover {
-    left: 50%;
-    right: auto;
-    transform: translate(-50%, 4px);
+    left: 0;
+    right: 0;
+    bottom: 28px;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 8px;
+    transform: translateY(4px);
   }
 
   .footer-tech-crew-wrap:hover .footer-tech-crew-popover,
   .footer-tech-crew-wrap:focus-within .footer-tech-crew-popover {
-    transform: translate(-50%, 0);
+    transform: translateY(0);
+  }
+
+  .footer-tech-crew-card {
+    width: min(320px, 100%);
   }
 
   .footer-tech-crew-card::after {
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%) rotate(45deg);
+    display: none;
   }
 
   .footer-tech-crew-list {

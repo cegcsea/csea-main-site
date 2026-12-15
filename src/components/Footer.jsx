@@ -83,14 +83,12 @@ function Footer() {
             <span className="footer-tech-crew-popover" role="region" aria-label="Tech Crew 26-27">
               <span className="footer-tech-crew-card">
                 <span className="footer-tech-crew-header">
-                  <span className="footer-tech-crew-kicker">Editorial Colophon</span>
                   <span className="footer-tech-crew-title-row">
                     <span className="footer-tech-crew-title">Tech Crew 26–27</span>
-                    <span className="footer-tech-crew-badge">4 Members</span>
                   </span>
                 </span>
                 <span className="footer-tech-crew-list">
-                  {TECH_CREW.map(({ name, linkedin }, idx) => (
+                  {TECH_CREW.map(({ name, linkedin }) => (
                     <a
                       key={name}
                       href={linkedin}
@@ -98,9 +96,6 @@ function Footer() {
                       rel="noopener noreferrer"
                       className="footer-tech-crew-link"
                     >
-                      <span className="footer-tech-crew-index">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
                       <span className="footer-tech-crew-name">{name}</span>
                       <span className="footer-tech-crew-li-pill" aria-hidden="true">
                         <svg viewBox="0 0 24 24" className="footer-tech-crew-li-icon">
