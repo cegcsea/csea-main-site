@@ -1,71 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import './VintageTvAbout.css';
 
-const ABOUT_CHANNELS = [
-  {
-    id: 'legacy',
-    band: 'LEGACY',
-    code: 'CH 01',
-    title: '35+ Years of Knowledge Advancement',
-    subtitle: 'Computer Science & Engineering Association · CEG',
-    summary:
-      'The Computer Science and Engineering Association (CSEA) of College of Engineering Guindy is an association with a legacy of more than 35 years, established for the primary goal of "Knowledge Advancement".',
-    mobileSummary:
-      'CSEA at CEG has a 35+ year legacy of "Knowledge Advancement" within DCSE.',
-    highlights: [
-      'Brainchild of the Department of Computer Science and Engineering (DCSE) at CEG',
-      'Bridges students, faculty, and a global alumni network',
-      'One of the most active engineering associations in Chennai',
-    ],
-    mobileHighlights: [
-      'Student & faculty association under DCSE, CEG',
-      'Global alumni network & peer learning',
-    ],
-    badgeText: 'EST. 1991 · CEG',
-  },
-  {
-    id: 'community',
-    band: 'COMMUNITY',
-    code: 'CH 02',
-    title: 'Technocrats, Specialists & Global Reach',
-    subtitle: 'Advancing Computer Science Across Generations',
-    summary:
-      'CSEA ensures that the role of technocrats and specialists in various industries is well represented while promoting the progression of Computer Science and emerging technologies for students and the global community.',
-    mobileSummary:
-      'Promotes Computer Science and emerging tech across students and global alumni.',
-    highlights: [
-      'Peer-driven technical culture and collaborative learning',
-      'Strong alumni mentorship connecting campus to industry',
-      'Platform for innovation, research, and leadership',
-    ],
-    mobileHighlights: [
-      'Industry & alumni guidance for students',
-      'Culture of innovation and collaboration',
-    ],
-    badgeText: 'DCSE · MADRAS',
-  },
-  {
-    id: 'mission',
-    band: 'MISSION',
-    code: 'CH 03',
-    title: 'By the Students, For the Students',
-    subtitle: 'Interactive Growth & Technological Awareness',
-    summary:
-      'From hands-on workshops and technical sessions to department-wide initiatives, CSEA fosters an interactive environment where students learn from one another and stay at the forefront of computing.',
-    mobileSummary:
-      'Interactive workshops, sessions, and events built by students for students.',
-    highlights: [
-      'Student-led sessions, hackathons, and technical events',
-      'Encourages practical problem-solving and community impact',
-      'Celebrates both technical depth and creative collaboration',
-    ],
-    mobileHighlights: [
-      'Student-run sessions & technical events',
-      'Hands-on growth & community spirit',
-    ],
-    badgeText: 'CSEA · LIVE',
-  },
-];
+const ABOUT_PARAGRAPH =
+  'The Computer Science and Engineering Association (CSEA) of College of Engineering Guindy is an association with a legacy of more than 35 years, established for the primary goal of “Knowledge Advancement”. Being the brainchild of Department of Computer Science and Engineering (DCSE) of CEG, one of the oldest engineering colleges of the country, the association ensures that the role of technocrats and specialists in various industries is implied. It extends to develop and promote the progression of Computer Science and technologies to its students as well as the members of the global community through its rich alumni support. Comprising students and faculty, CSEA is one of the most active Engineering Associations in the city.';
 
 function StaticGrainCanvas({ active }) {
   const canvasRef = useRef(null);
@@ -127,210 +64,167 @@ function StaticGrainCanvas({ active }) {
   );
 }
 
-function VintageTvAbout({ channels = ABOUT_CHANNELS }) {
-  const safeChannels = useMemo(
-    () => (Array.isArray(channels) && channels.length > 0 ? channels : ABOUT_CHANNELS),
-    [channels]
-  );
+function randomSliceVars(leftMin, leftMax, dy) {
+  const left = Math.round(leftMin + Math.random() * (leftMax - leftMin));
+  const width = 14;
+  const right = Math.max(4, 100 - left - width);
+  const top = Math.round(20 + Math.random() * 34);
+  const height = 24;
+  const bottom = Math.max(12, 100 - top - height);
+  return {
+    clipPath: `inset(${top}% ${right}% ${bottom}% ${left}%)`,
+    '--glitch-dy': `${dy}px`,
+  };
+}
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isStatic, setIsStatic] = useState(true);
-  const [isPaused, setIsPaused] = useState(false);
-  const tuneTimerRef = useRef(null);
+function VintageTvAbout() {
+  const [isStatic, setIsStatic] = useState(false);
+  const [glitchSlices, setGlitchSlices] = useState(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const wrapperRef = useRef(null);
+  const timerRef = useRef(null);
+  const glitchTimerRef = useRef(null);
+  const hasScrolledInRef = useRef(false);
 
-  const triggerStaticBurst = useCallback((durationMs = 340) => {
+  const triggerSignalLoss = useCallback((durationMs = 1000) => {
     setIsStatic(true);
-    if (tuneTimerRef.current) clearTimeout(tuneTimerRef.current);
-    tuneTimerRef.current = setTimeout(() => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
       setIsStatic(false);
     }, durationMs);
   }, []);
 
+  const triggerGlitch = useCallback((durationMs = 260) => {
+    setGlitchSlices(null);
+    if (glitchTimerRef.current) window.clearTimeout(glitchTimerRef.current);
+    window.requestAnimationFrame(() => {
+      setGlitchSlices({
+        key: Date.now(),
+        a: randomSliceVars(10, 34, -4),
+        b: randomSliceVars(54, 76, 4),
+      });
+    });
+    glitchTimerRef.current = window.setTimeout(() => {
+      setGlitchSlices(null);
+    }, durationMs);
+  }, []);
+
   useEffect(() => {
-    triggerStaticBurst(750);
+    const el = wrapperRef.current;
+    if (!el) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasScrolledInRef.current) {
+            hasScrolledInRef.current = true;
+            triggerSignalLoss(1000);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
     return () => {
-      if (tuneTimerRef.current) clearTimeout(tuneTimerRef.current);
+      observer.disconnect();
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (glitchTimerRef.current) window.clearTimeout(glitchTimerRef.current);
     };
-  }, [triggerStaticBurst]);
+  }, [triggerSignalLoss]);
 
-  const currentChannel = safeChannels[currentIndex] || safeChannels[0];
-
-  const handleSelectChannel = useCallback(
-    (index) => {
-      setCurrentIndex(index);
-      triggerStaticBurst(340);
-    },
-    [triggerStaticBurst]
-  );
-
-  const handlePrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + safeChannels.length) % safeChannels.length);
-    triggerStaticBurst(240);
-  }, [safeChannels.length, triggerStaticBurst]);
-
-  const handleNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % safeChannels.length);
-    triggerStaticBurst(240);
-  }, [safeChannels.length, triggerStaticBurst]);
-
-  // Auto-advance every 3 seconds
   useEffect(() => {
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || isPaused || safeChannels.length <= 1) return undefined;
+    if (!isHovered) return undefined;
 
+    triggerGlitch();
     const interval = window.setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % safeChannels.length);
-      setIsStatic(true);
-      if (tuneTimerRef.current) clearTimeout(tuneTimerRef.current);
-      tuneTimerRef.current = window.setTimeout(() => {
-        setIsStatic(false);
-      }, 240);
-    }, 3000);
+      triggerGlitch();
+    }, 2000);
 
     return () => window.clearInterval(interval);
-  }, [isPaused, safeChannels.length]);
+  }, [isHovered, triggerGlitch]);
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'ArrowLeft') {
+  const handleTvKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      handlePrev();
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      handleNext();
+      triggerGlitch();
     }
   };
 
-  const knobRotation = (currentIndex * 45) % 360;
-
-  return (
-    <div
-      className="vtv-wrapper"
-      onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={() => setIsPaused(false)}
-      tabIndex={0}
-      aria-label="Vintage TV About CSEA Viewer"
-    >
-      {/* Channel Selector Buttons */}
-      <div className="vtv-filter-bar" role="group" aria-label="Select About CSEA broadcast channel">
-        {safeChannels.map((ch, idx) => {
-          const active = idx === currentIndex;
-          return (
-            <button
-              key={ch.id}
-              type="button"
-              className={`vtv-cat-btn ${active ? 'is-active' : ''}`}
-              aria-pressed={active}
-              onClick={() => handleSelectChannel(idx)}
-            >
-              <span>{ch.code}</span>
-              <span className="vtv-cat-count">{ch.band}</span>
-            </button>
-          );
-        })}
+  const broadcastMarkup = (
+    <>
+      <div className="vtv-ch-header">
+        <span>CSEA · CEG</span>
+        <span>EST. 1991</span>
       </div>
 
-      {/* Vintage TV Set Built with CSS + SVG */}
-      <div className="vtv-set">
-        {/* Rabbit-Ear Antenna SVG */}
-        <svg className="vtv-antenna" viewBox="0 0 220 90" aria-hidden="true">
-          <line x1="110" y1="78" x2="36" y2="12" stroke="#29221F" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="36" cy="12" r="5" fill="#702B3B" stroke="#29221F" strokeWidth="2" />
-          <line x1="110" y1="78" x2="184" y2="12" stroke="#29221F" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="184" cy="12" r="5" fill="#702B3B" stroke="#29221F" strokeWidth="2" />
-          <ellipse cx="110" cy="80" rx="26" ry="9" fill="#F5EBDD" stroke="#29221F" strokeWidth="3" />
-        </svg>
+      <div className="vtv-about-body">
+        <p className="vtv-about-summary">{ABOUT_PARAGRAPH}</p>
+      </div>
 
+      <div className="vtv-details-box">
+        <span className="vtv-about-footer-note">
+          COLLEGE OF ENGINEERING, GUINDY
+        </span>
+        <span className="vtv-about-footer-note">
+          ANNA UNIVERSITY
+        </span>
+      </div>
+    </>
+  );
+
+  return (
+    <div ref={wrapperRef} className="vtv-wrapper" aria-label="About CSEA">
+      {/* Vintage TV Set Built with CSS */}
+      <div
+        className="vtv-set"
+        role="button"
+        tabIndex={0}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onClick={() => triggerGlitch()}
+        onKeyDown={handleTvKeyDown}
+        aria-label="About CSEA television — hover or click for glitch effect"
+      >
         {/* Main Vintage Cabinet */}
         <div className="vtv-cabinet">
           <div className="vtv-cabinet-inner">
             {/* CRT Screen Bezel & Display */}
             <div className="vtv-crt-bezel">
-              <div className="vtv-crt-screen">
+              <div className={`vtv-crt-screen${glitchSlices ? ' is-glitching' : ''}`}>
                 <StaticGrainCanvas active={isStatic} />
 
-                <div className={`vtv-broadcast-content ${isStatic ? 'is-tuning' : ''}`}>
-                  <div className="vtv-ch-header">
-                    <span>
-                      {currentChannel.code} / {String(safeChannels.length).padStart(2, '0')}
-                    </span>
-                    <span>{currentChannel.band}</span>
-                  </div>
-
-                  <div className="vtv-about-body">
-                    <h3 className="vtv-ob-name">{currentChannel.title}</h3>
-                    <p className="vtv-ob-role">{currentChannel.subtitle}</p>
-
-                    <p className="vtv-about-summary vtv-about-summary--desktop">
-                      {currentChannel.summary}
-                    </p>
-                    <p className="vtv-about-summary vtv-about-summary--mobile">
-                      {currentChannel.mobileSummary || currentChannel.summary}
-                    </p>
-
-                    <ul className="vtv-about-highlights vtv-about-highlights--desktop">
-                      {currentChannel.highlights.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                    <ul className="vtv-about-highlights vtv-about-highlights--mobile">
-                      {(currentChannel.mobileHighlights || currentChannel.highlights).map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="vtv-details-box">
-                    <span className="vtv-about-footer-note">
-                      COLLEGE OF ENGINEERING, GUINDY · ANNA UNIVERSITY
-                    </span>
-                  </div>
+                <div className={`vtv-broadcast-content${isStatic ? ' is-tuning' : ''}`}>
+                  {broadcastMarkup}
                 </div>
+
+                {glitchSlices && (
+                  <>
+                    <div
+                      key={`${glitchSlices.key}-a`}
+                      className="vtv-broadcast-content vtv-glitch-slice vtv-glitch-slice--a"
+                      style={glitchSlices.a}
+                      aria-hidden="true"
+                    >
+                      {broadcastMarkup}
+                    </div>
+                    <div
+                      key={`${glitchSlices.key}-b`}
+                      className="vtv-broadcast-content vtv-glitch-slice vtv-glitch-slice--b"
+                      style={glitchSlices.b}
+                      aria-hidden="true"
+                    >
+                      {broadcastMarkup}
+                    </div>
+                  </>
+                )}
 
                 {/* CRT Scanlines & Vignette Overlay */}
                 <div className="vtv-crt-scanlines" aria-hidden="true" />
                 <div className="vtv-crt-vignette" aria-hidden="true" />
               </div>
             </div>
-
-            {/* Right Control Panel (Desktop) / Bottom Control Strip (Portrait Mobile) */}
-            <aside className="vtv-control-panel" aria-label="TV channel controls">
-              <div className="vtv-badge">{currentChannel.badgeText}</div>
-
-              <div className="vtv-knob-group">
-                <div
-                  className="vtv-rotary-knob"
-                  style={{ transform: `rotate(${knobRotation}deg)` }}
-                  aria-hidden="true"
-                >
-                  <span className="vtv-knob-pointer" />
-                </div>
-                <span className="vtv-knob-label">BAND</span>
-              </div>
-
-              <div className="vtv-nav-buttons">
-                <button type="button" className="vtv-nav-btn" onClick={handlePrev}>
-                  PREV
-                </button>
-                <button type="button" className="vtv-nav-btn" onClick={handleNext}>
-                  NEXT
-                </button>
-              </div>
-
-              
-
-              {/* Horizontal Speaker Slats */}
-              <div className="vtv-speaker-grille" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-                <span />
-                <span />
-                <span />
-              </div>
-            </aside>
           </div>
         </div>
 
