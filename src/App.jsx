@@ -6,6 +6,7 @@ import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import CEGBlueprintBg from './CEGBlueprintBg.jsx';
 import HourGlassLoader from './components/HourGlassLoader.jsx';
+import LoaderPaperNote from './components/LoaderPaperNote.jsx';
 
 const FormerTeam = lazy(() => import('./pages/FormerTeam.jsx'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'));
@@ -49,6 +50,8 @@ export default function App() {
         navbarOffset={78}
         loaderPhase={!isLoaded}
       />
+
+      {!isLoaded && <LoaderPaperNote />}
 
       {isLoaded && (
         <>

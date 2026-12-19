@@ -144,6 +144,7 @@
   .csea-hero__inner {
     max-width: 100%;
     min-height: calc(82svh - 40px);
+    padding-top: clamp(210px, 31vh, 265px);
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
@@ -151,33 +152,38 @@
   }
 
   .csea-hero__logos {
-    gap: clamp(10px, 3.2vw, 18px);
-    margin-top: clamp(10px, 3.0vh, 320px);
-    margin-left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 340px;
+    padding-inline: clamp(8px, 3vw, 20px);
+    gap: clamp(16px, 5vw, 30px);
+    margin: auto 0;
+    animation: mobileHeroLogosIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
   }
 
   .csea-hero__logo-img--csea {
     width: auto;
-    height: clamp(150px, 36vw, 220px);
-    max-width: 46vw;
+    height: clamp(108px, 26vw, 146px);
+    max-width: 44vw;
   }
 
   .csea-hero__logo-img--ceg {
     width: auto;
-    height: clamp(140px, 33vw, 200px);
-    max-width: 48vw;
+    height: clamp(104px, 25vw, 140px);
+    max-width: 44vw;
   }
 
   .csea-hero__logo-divider {
-    height: clamp(38px, 9.5vw, 54px);
+    height: clamp(32px, 8vw, 48px);
   }
 
   .csea-hero__copy {
     max-width: 100%;
     width: 100%;
-    margin: auto auto 0;
-    margin-right: 0;
-    padding-top: clamp(24px, 5vh, 52px);
+    margin: 0 auto clamp(24px, 4.5vh, 48px);
+    padding-top: 0;
     text-align: center;
   }
 
@@ -210,5 +216,22 @@
     padding: 3.5px 8px;
     font-size: clamp(0.48rem, 2vw, 0.54rem);
     letter-spacing: 0.14em;
+  }
+}
+
+@keyframes mobileHeroLogosIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csea-hero__logos {
+    animation: none;
   }
 }

@@ -332,6 +332,15 @@ export default function CEGBlueprintBg({
       92% { opacity: 0.85; }
       100% { opacity: 0; }
     }
+    @media (max-width: 900px), (max-aspect-ratio: 1/1) {
+      .ceg-blueprint-svg {
+        width: 112% !important;
+        max-width: none !important;
+        height: auto !important;
+        margin-left: -6%;
+        margin-top: clamp(52px, 7.5vh, 78px);
+      }
+    }
   `;
 
   return (
@@ -378,6 +387,7 @@ export default function CEGBlueprintBg({
 
       <svg
         ref={svgRef}
+        className="ceg-blueprint-svg"
         viewBox="0 0 1200 740"
         preserveAspectRatio="xMidYMid meet"
         style={{
