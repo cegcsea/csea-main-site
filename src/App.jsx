@@ -27,7 +27,9 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   const [isLoaded, setIsLoaded] = useState(hasPlayedLoader);
+  const isHome = pathname === '/';
 
   useEffect(() => {
     if (hasPlayedLoader) return undefined;
@@ -51,7 +53,7 @@ export default function App() {
         loaderPhase={!isLoaded}
       />
 
-      {!isLoaded && <LoaderPaperNote />}
+      {!isLoaded && isHome && <LoaderPaperNote />}
 
       {isLoaded && (
         <>

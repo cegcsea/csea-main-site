@@ -341,6 +341,13 @@ export default function CEGBlueprintBg({
         margin-left: -6%;
         margin-top: clamp(52px, 7.5vh, 78px);
       }
+
+      .ceg-blueprint-svg.ceg-blueprint-svg--centered {
+        width: 100% !important;
+        height: 100% !important;
+        margin-left: 0;
+        margin-top: 0;
+      }
     }
   `;
 
@@ -392,7 +399,7 @@ export default function CEGBlueprintBg({
 
       <svg
         ref={svgRef}
-        className="ceg-blueprint-svg"
+        className={`ceg-blueprint-svg${loaderPhase && pathname !== '/' ? ' ceg-blueprint-svg--centered' : ''}`}
         viewBox="0 0 1200 740"
         preserveAspectRatio="xMidYMid meet"
         style={{
