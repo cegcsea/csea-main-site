@@ -22,13 +22,15 @@ export default function TeamDeck({
   logoSrc = '/assets/csea-burgundy.png',
 }) {
   const sectionRef = useRef(null);
+  const cardRefs = useRef([]);
   const timersRef = useRef([]);
   const isMobile = useIsMobile(680);
 
-  // 0 = only deck visible, 1..3 = cards dealt and flipped one by one
+  // Desktop: dealtCount 0..3; Mobile: per-card dealtMap triggered on focus of each card
   const [dealtCount, setDealtCount] = useState(0);
+  const [dealtMap, setDealtMap] = useState({});
   const [flippedMap, setFlippedMap] = useState({});
-  const [hasTriggeredScroll, setHasTriggeredScroll] = useState(false);
+  const hasTriggeredRef = useRef(false);
 
   const orderedMembers = members.slice(0, 3);
 
@@ -44,8 +46,8 @@ export default function TeamDeck({
 
     const total = orderedMembers.length;
     for (let i = 0; i < total; i++) {
-      const dealDelay = 200 + i * 620;
-      const flipDelay = dealDelay + 240;
+      const dealDelay = 120 + i * 420;
+      const flipDelay = dealDelay + 220;
 
       const dealId = window.setTimeout(() => {
         setDealtCount(i + 1);
@@ -60,37 +62,81 @@ export default function TeamDeck({
   };
 
   useEffect(() => {
+    clearTimers();
+
+    if (isMobile) {
+      const cards = cardRefs.current.slice(0, orderedMembers.length).filter(Boolean);
+      if (cards.length === 0) return undefined;
+
+      if (typeof IntersectionObserver === 'undefined') {
+        const allTrue = {};
+        cards.forEach((_, i) => {
+          allTrue[i] = true;
+        });
+        setDealtMap(allTrue);
+        setFlippedMap(allTrue);
+        return undefined;
+      }
+
+      const triggeredCards = new Set();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const idx = Number(entry.target.dataset.cardIndex);
+            if (!Number.isInteger(idx) || triggeredCards.has(idx)) return;
+            triggeredCards.add(idx);
+            observer.unobserve(entry.target);
+
+            setDealtMap((prev) => ({ ...prev, [idx]: true }));
+            const flipId = window.setTimeout(() => {
+              setFlippedMap((prev) => ({ ...prev, [idx]: true }));
+            }, 220);
+            timersRef.current.push(flipId);
+          });
+        },
+        {
+          threshold: 0.45,
+          rootMargin: '-10% 0px -10% 0px',
+        }
+      );
+
+      cards.forEach((el) => observer.observe(el));
+      return () => {
+        observer.disconnect();
+      };
+    }
+
     const node = sectionRef.current;
-    if (!node || hasTriggeredScroll) return;
+    if (!node || hasTriggeredRef.current) return undefined;
 
     if (typeof IntersectionObserver === 'undefined') {
-      setHasTriggeredScroll(true);
+      hasTriggeredRef.current = true;
       runDealSequence();
-      return;
+      return undefined;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         const hit = entries.some((entry) => entry.isIntersecting);
-        if (hit) {
-          setHasTriggeredScroll(true);
+        if (hit && !hasTriggeredRef.current) {
+          hasTriggeredRef.current = true;
           observer.disconnect();
           runDealSequence();
         }
       },
       {
-        threshold: 0.25,
-        rootMargin: '0px 0px -30px 0px',
+        threshold: 0.08,
+        rootMargin: '0px 0px -20px 0px',
       }
     );
 
     observer.observe(node);
     return () => {
       observer.disconnect();
-      clearTimers();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasTriggeredScroll, orderedMembers.length]);
+  }, [isMobile, orderedMembers.length]);
 
   useEffect(() => {
     return () => clearTimers();
@@ -98,12 +144,6 @@ export default function TeamDeck({
 
   const toggleCardFlip = (idx) => {
     setFlippedMap((prev) => ({ ...prev, [idx]: !prev[idx] }));
-  };
-
-  // Single click/tap on deck deals all 3 cards one by one (or replays when already dealt)
-  const handleDeckClick = () => {
-    setHasTriggeredScroll(true);
-    runDealSequence();
   };
 
   return (
@@ -114,12 +154,16 @@ export default function TeamDeck({
       {/* Revealed Cards (Above Deck on Desktop, Below Deck on Mobile) */}
       <div className="revealed-cards-row" aria-live="polite">
         {orderedMembers.map((person, idx) => {
-          const isDealt = idx < dealtCount;
+          const isDealt = isMobile ? Boolean(dealtMap[idx]) : idx < dealtCount;
           const isFlipped = Boolean(flippedMap[idx]);
 
           return (
             <div
               key={person.id ?? person.name ?? idx}
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
+              data-card-index={idx}
               className={`playing-card-slot ${isDealt ? 'is-dealt' : 'is-in-deck'} ${
                 isFlipped ? 'is-flipped' : ''
               }`}
@@ -184,44 +228,6 @@ export default function TeamDeck({
             </div>
           );
         })}
-      </div>
-
-      {/* Burgundy Card Deck */}
-      <div className="deck-bottom-dock">
-        <button
-          type="button"
-          className="burgundy-card-deck"
-          onClick={handleDeckClick}
-          aria-label="Tap to deal all three CSEA team cards one by one"
-        >
-          <span className="deck-layer deck-layer-3" aria-hidden="true" />
-          <span className="deck-layer deck-layer-2" aria-hidden="true" />
-          <span className="deck-top-card">
-            <span className="deck-inner-border">
-              <img
-                src={logoSrc}
-                alt="CSEA Burgundy Deck Logo"
-                className="deck-logo-img"
-                loading="lazy"
-              />
-              <span className="card-back-label">CSEA · CEG</span>
-              <span className="deck-caption">
-                {dealtCount > 0 && dealtCount < orderedMembers.length
-                  ? `Dealing ${dealtCount} / ${orderedMembers.length}`
-                  : dealtCount === orderedMembers.length
-                  ? 'Tap to Deal Again'
-                  : 'Tap to Deal'}
-              </span>
-            </span>
-          </span>
-        </button>
-        {/*
-        <p className="deck-helper-text">
-          {isMobile
-            ? 'Tap the deck once to deal all 3 cards downward · Tap a card to flip'
-            : 'Scroll or tap the deck to deal HOD, President & Treasurer · Tap a card to flip'}
-        </p>
-        */}
       </div>
     </div>
   );
