@@ -1,124 +1,20 @@
-/* Mobile-only pen scratching text reveal synced to 4.5s building draw; desktop untouched */
+/* Mobile-only pen-writing loader synced to 4.5s building draw; desktop untouched */
 .loader-paper-stage {
   display: none;
 }
 
-@keyframes loaderScratchReveal {
-  0% {
-    clip-path: inset(0 0 98% 0);
+@keyframes loaderNormalArrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-
-  14% {
-    clip-path: inset(0 0 90% 0);
-  }
-
-  24% {
-    clip-path: inset(0 0 78% 0);
-  }
-
-  34% {
-    clip-path: inset(0 0 68% 0);
-  }
-
-  46% {
-    clip-path: inset(0 0 56% 0);
-  }
-
-  58% {
-    clip-path: inset(0 0 44% 0);
-  }
-
-  70% {
-    clip-path: inset(0 0 32% 0);
-  }
-
-  82% {
-    clip-path: inset(0 0 20% 0);
-  }
-
-  92% {
-    clip-path: inset(0 0 10% 0);
-  }
-
-  100% {
-    clip-path: inset(0 0 0% 0);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@keyframes loaderPenScratchPath {
-  0% {
-    left: 28%;
-    top: 2%;
-    opacity: 0;
-    transform: translate(-47px, -47px) rotate(0deg);
-  }
-
-  6% {
-    left: 34%;
-    top: 5%;
-    opacity: 1;
-    transform: translate(-47px, -47px) rotate(-3deg);
-  }
-
-  14% {
-    left: 66%;
-    top: 10%;
-    transform: translate(-47px, -47px) rotate(4deg);
-  }
-
-  24% {
-    left: 16%;
-    top: 22%;
-    transform: translate(-47px, -47px) rotate(-4deg);
-  }
-
-  34% {
-    left: 84%;
-    top: 32%;
-    transform: translate(-47px, -47px) rotate(4deg);
-  }
-
-  46% {
-    left: 20%;
-    top: 44%;
-    transform: translate(-47px, -47px) rotate(-4deg);
-  }
-
-  58% {
-    left: 78%;
-    top: 56%;
-    transform: translate(-47px, -47px) rotate(4deg);
-  }
-
-  70% {
-    left: 18%;
-    top: 68%;
-    transform: translate(-47px, -47px) rotate(-4deg);
-  }
-
-  82% {
-    left: 82%;
-    top: 80%;
-    transform: translate(-47px, -47px) rotate(4deg);
-  }
-
-  92% {
-    left: 30%;
-    top: 90%;
-    opacity: 1;
-    transform: translate(-47px, -47px) rotate(-3deg);
-  }
-
-  100% {
-    left: 66%;
-    top: 96%;
-    opacity: 0;
-    transform: translate(-43px, -53px) rotate(6deg);
-  }
-}
-
-@media (max-width: 900px),
-(max-aspect-ratio: 1/1) {
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .loader-paper-stage {
     position: fixed;
     inset: 0;
@@ -127,41 +23,53 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding: calc(64px + clamp(12px, 2vh, 20px)) clamp(12px, 4vw, 20px) clamp(20px, 3vh, 32px);
+    padding: calc(76px + clamp(12px, 2vh, 20px)) clamp(12px, 4vw, 20px) clamp(20px, 3vh, 32px);
   }
 
   .loader-paper-inner {
     width: 100%;
+    max-width: 100%;
     min-height: calc(82svh - 40px);
+    padding-top: clamp(270px, 36vh, 290px);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    gap: clamp(12px, 2.5vh, 24px);
   }
 
   .loader-scratch-slot {
     position: relative;
     width: 100%;
-    margin-bottom: clamp(24px, 4.5vh, 48px);
   }
 
   .loader-scratch-copy {
-    margin: 0 !important;
     padding-top: 0 !important;
-    clip-path: inset(0 0 100% 0);
-    animation: loaderScratchReveal 4.5s linear 0s forwards;
+  }
+
+  .loader-title-word {
+    white-space: pre-wrap;
+  }
+
+  .loader-title-char {
+    opacity: 0;
+  }
+
+  .loader-hidden-placeholder {
+    visibility: hidden;
   }
 
   .loader-pen-rig {
     position: absolute;
-    left: 28%;
-    top: 4%;
+    left: 0;
+    top: 0;
     width: 56px;
     height: 56px;
     z-index: 4;
+    opacity: 0;
     pointer-events: none;
+    will-change: transform, opacity;
     filter: drop-shadow(2px 4px 4px rgba(36, 25, 22, 0.25));
-    animation: loaderPenScratchPath 4.5s linear 0s forwards;
   }
 
   .loader-pen-svg {
@@ -171,10 +79,21 @@
   }
 }
 
+@media (max-width: 768px) {
+  .loader-paper-stage {
+    padding-top: calc(64px + clamp(12px, 2vh, 20px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .loader-scratch-copy {
+  .loader-title-char {
+    opacity: 1 !important;
+  }
+
+  .loader-arrive {
     animation: none;
-    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+    transform: none;
   }
 
   .loader-pen-rig {

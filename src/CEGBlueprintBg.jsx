@@ -281,15 +281,16 @@ export default function CEGBlueprintBg({
     let rafId = 0;
     const updateScrollZoom = () => {
       rafId = 0;
+      const isMobile = window.matchMedia('(max-width: 900px), (max-aspect-ratio: 1/1)').matches;
       const progress = loaderPhase
         ? 0
         : pathname !== '/'
           ? 1
           : Math.min(1, Math.max(0, window.scrollY / Math.max(320, window.innerHeight * 0.72)));
 
-      const scale = 1 + progress * 2.8;
+      const scale = isMobile ? 1 : 1 + progress * 2.8;
       const nextOpacity = Math.max(0, opacity * (1 - progress));
-      svg.style.transform = `scale(${scale.toFixed(3)})`;
+      svg.style.transform = isMobile ? 'none' : `scale(${scale.toFixed(3)})`;
       svg.style.opacity = nextOpacity.toFixed(3);
     };
 
@@ -348,7 +349,11 @@ export default function CEGBlueprintBg({
       aria-hidden="true"
       style={{
         position: 'fixed',
-        inset: 0,
+        top: 0,
+        left: 0,
+        right: 0,
+        height: '100lvh',
+        minHeight: '100vh',
         zIndex: -1,
         overflow: 'hidden',
         pointerEvents: 'none',

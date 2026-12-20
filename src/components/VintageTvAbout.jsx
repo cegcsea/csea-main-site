@@ -187,6 +187,12 @@ function VintageTvAbout() {
         onKeyDown={handleTvKeyDown}
         aria-label="About CSEA television — hover or click for glitch effect"
       >
+        {/* Small Left & Right TV Horns */}
+        <div className="vtv-horns" aria-hidden="true">
+          <span className="vtv-horn vtv-horn--left" />
+          <span className="vtv-horn vtv-horn--right" />
+        </div>
+
         {/* Main Vintage Cabinet */}
         <div className="vtv-cabinet">
           <div className="vtv-cabinet-inner">

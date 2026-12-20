@@ -3,7 +3,9 @@ import './Header.css';
 
 const HERO_CONTENT = {
   eyebrow: 'WELCOME TO',
-  title: 'COMPUTER SCIENCE AND ENGINEERING ASSOCIATION · CSEA ',
+  titleMain: 'COMPUTER SCIENCE AND ENGINEERING ASSOCIATION',
+  titleSep: ' · ',
+  titleCeg: 'CEG',
   tagline: 'A Community Beyond Classrooms.',
   legacy: 'Building a Legacy of Knowledge, Creativity and Excellence Since 1991.',
   seal: 'BY STUDENTS. FOR STUDENTS.',
@@ -54,7 +56,11 @@ function Header() {
 
         <div className="csea-hero__copy">
           <p className="csea-hero__eyebrow">{HERO_CONTENT.eyebrow}</p>
-          <h1 className="csea-hero__title">{HERO_CONTENT.title}</h1>
+          <h1 className="csea-hero__title">
+            {HERO_CONTENT.titleMain}
+            <span className="csea-hero__title-sep">{HERO_CONTENT.titleSep}</span>
+            <span className="csea-hero__title-ceg">{HERO_CONTENT.titleCeg}</span>
+          </h1>
           <p className="csea-hero__tagline">{HERO_CONTENT.tagline}</p>
           <p className="csea-hero__legacy">{HERO_CONTENT.legacy}</p>
           <div className="csea-hero__seal-wrap">

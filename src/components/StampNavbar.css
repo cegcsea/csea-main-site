@@ -1,4 +1,16 @@
+@keyframes stampNavbarArrive {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .stamp-navbar {
+  animation: stampNavbarArrive 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   --ink: #64322e;
   --burgundy: #7b1e3a;
   --burgundy-deep: #481020;
@@ -300,6 +312,12 @@
 
   .stamp-navbar-spacer {
     height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-navbar {
+    animation: none;
   }
 }
 
