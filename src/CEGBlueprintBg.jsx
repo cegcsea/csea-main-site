@@ -490,11 +490,11 @@ export default function CEGBlueprintBg({
                   style={
                     loop
                       ? {
-                          animation: `cegDrawLoop ${totalCycle}s ease-out ${delay.toFixed(2)}s infinite`,
-                        }
+                        animation: `cegDrawLoop ${totalCycle}s ease-out ${delay.toFixed(2)}s infinite`,
+                      }
                       : {
-                          animation: `cegDrawOnce ${dur.toFixed(2)}s ease-out ${delay.toFixed(2)}s forwards`,
-                        }
+                        animation: `cegDrawOnce ${dur.toFixed(2)}s ease-out ${delay.toFixed(2)}s forwards`,
+                      }
                   }
                 />
               );

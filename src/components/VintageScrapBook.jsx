@@ -273,6 +273,43 @@ export default function VintageScrapbook({
   }, [items, mode]);
 
   const isMobile = useIsMobileNotepad(860);
+  const isFaculty = mode === 'faculty';
+
+  const mobilePages = useMemo(() => {
+    const pages = [];
+    spreads.forEach((sp) => {
+      if (sp.leftItems.length > 0) {
+        pages.push({
+          id: `${sp.id}-L`,
+          tabLabel: sp.tabLabel || sp.yearLabel.split('·')[0].trim(),
+          era: sp.yearLabel,
+          footerLeft:
+            sp.leftFooter || (isFaculty ? 'Departmental Leadership' : 'Chairpersons'),
+          layoutClass: isFaculty
+            ? 'layout-faculty-left'
+            : `layout-ob-left-${sp.leftItems.length}`,
+          items: sp.leftItems,
+        });
+      }
+      if (sp.rightItems.length > 0) {
+        pages.push({
+          id: `${sp.id}-R`,
+          tabLabel: sp.tabLabel || sp.yearLabel.split('·')[0].trim(),
+          era: sp.pageSubtitle,
+          footerLeft:
+            sp.rightFooter ||
+            (isFaculty ? 'President & Treasurer' : 'Vice Chairpersons & Secretariat'),
+          layoutClass: isFaculty
+            ? 'layout-faculty-right'
+            : `layout-ob-right-${sp.rightItems.length}`,
+          items: sp.rightItems,
+        });
+      }
+    });
+    return pages;
+  }, [spreads, isFaculty]);
+
+  const totalPages = isMobile ? mobilePages.length : spreads.length;
   const stageRef = useRef(null);
 
   const [hasReachedCover, setHasReachedCover] = useState(false);
@@ -328,7 +365,7 @@ export default function VintageScrapbook({
 
   useEffect(() => {
     setPageIndex(0);
-  }, [mode, spreads.length]);
+  }, [mode, totalPages]);
 
   useEffect(() => {
     return () => {
@@ -338,7 +375,7 @@ export default function VintageScrapbook({
   }, []);
 
   const navigateToIndex = (targetIdx) => {
-    if (targetIdx < 0 || targetIdx >= spreads.length) return;
+    if (targetIdx < 0 || targetIdx >= totalPages) return;
     setHasReachedCover(true);
 
     if (!isOpen) {
@@ -364,14 +401,14 @@ export default function VintageScrapbook({
       setIsOpen(true);
       return;
     }
-    if (dir === 'next' && pageIndex < spreads.length - 1) {
+    if (dir === 'next' && pageIndex < totalPages - 1) {
       navigateToIndex(pageIndex + 1);
     } else if (dir === 'prev' && pageIndex > 0) {
       navigateToIndex(pageIndex - 1);
     }
   };
 
-  // Horizontal swipe/drag on desktop/book; vertical swipe/drag on mobile notepad
+  // Horizontal swipe/drag on both desktop book and mobile single-page horizontal book
   const handlePointerDown = (e) => {
     if (!isOpen) return;
     if (e.target.closest('button, a')) return;
@@ -394,12 +431,8 @@ export default function VintageScrapbook({
         Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
     }
 
-    if (isMobile) {
-      if (dragStartRef.current.lockedAxis === 'y') {
-        if (e.cancelable) e.preventDefault();
-        setDragDelta(Math.max(-140, Math.min(140, dy)));
-      }
-    } else if (dragStartRef.current.lockedAxis === 'x') {
+    if (dragStartRef.current.lockedAxis === 'x') {
+      if (isMobile && e.cancelable) e.preventDefault();
       setDragDelta(Math.max(-140, Math.min(140, dx)));
     }
   };
@@ -418,17 +451,14 @@ export default function VintageScrapbook({
     }
   };
 
-  const currentSpread = spreads[pageIndex] || spreads[0];
-  const isFaculty = mode === 'faculty';
+  const safeIndex = Math.min(pageIndex, Math.max(0, totalPages - 1));
+  const currentSpread = spreads[Math.min(safeIndex, Math.max(0, spreads.length - 1))] || spreads[0];
+  const currentMobilePage = mobilePages[safeIndex] || mobilePages[0];
 
   const interactiveTransform = isDragging
-    ? isMobile
-      ? `perspective(1300px) rotateX(${(-dragDelta * 0.08).toFixed(2)}deg) translateY(${(
-          dragDelta * 0.14
-        ).toFixed(1)}px)`
-      : `perspective(1500px) rotateY(${(dragDelta * 0.07).toFixed(2)}deg) translateX(${(
-          dragDelta * 0.14
-        ).toFixed(1)}px)`
+    ? `perspective(1500px) rotateY(${(dragDelta * 0.07).toFixed(2)}deg) translateX(${(
+        dragDelta * 0.14
+      ).toFixed(1)}px)`
     : undefined;
 
   return (
@@ -444,59 +474,27 @@ export default function VintageScrapbook({
             {mode === 'fullTeam' ? 'Domain' : 'Tenure Year'}
           </span>
           <div className="vintage-stepper">
-            {mode === 'fullTeam' || mode === 'faculty' ? (
-              <>
-                <button
-                  type="button"
-                  className="vintage-stepper-btn"
-                  onClick={() => navigateToIndex(pageIndex + 1)}
-                  disabled={pageIndex >= spreads.length - 1}
-                  aria-label={mode === 'faculty' ? 'Next tenure year' : 'Next domain'}
-                >
-                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                    <polygon points="3,5 13,5 8,12" fill="currentColor" />
-                  </svg>
-                </button>
-                <span className="vintage-stepper-value" aria-live="polite">
-                  {currentSpread.tabLabel || currentSpread.yearLabel.split('·')[0].trim()}
-                </span>
-                <button
-                  type="button"
-                  className="vintage-stepper-btn"
-                  onClick={() => navigateToIndex(pageIndex - 1)}
-                  disabled={pageIndex <= 0}
-                  aria-label={mode === 'faculty' ? 'Previous tenure year' : 'Previous domain'}
-                >
-                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                    <polygon points="3,11 13,11 8,4" fill="currentColor" />
-                  </svg>
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  className="vintage-stepper-btn"
-                  onClick={() => navigateToIndex(pageIndex - 1)}
-                  disabled={pageIndex <= 0}
-                  aria-label="Previous tenure year"
-                >
-                  ‹
-                </button>
-                <span className="vintage-stepper-value" aria-live="polite">
-                  {currentSpread.tabLabel || currentSpread.yearLabel.split('·')[0].trim()}
-                </span>
-                <button
-                  type="button"
-                  className="vintage-stepper-btn"
-                  onClick={() => navigateToIndex(pageIndex + 1)}
-                  disabled={pageIndex >= spreads.length - 1}
-                  aria-label="Next tenure year"
-                >
-                  ›
-                </button>
-              </>
-            )}
+            <button
+              type="button"
+              className="vintage-stepper-btn"
+              onClick={() => navigateToIndex(safeIndex - 1)}
+              disabled={safeIndex <= 0}
+              aria-label="Previous page"
+            >
+              ‹
+            </button>
+            <span className="vintage-stepper-value" aria-live="polite">
+              {currentMobilePage?.tabLabel || ''}
+            </span>
+            <button
+              type="button"
+              className="vintage-stepper-btn"
+              onClick={() => navigateToIndex(safeIndex + 1)}
+              disabled={safeIndex >= totalPages - 1}
+              aria-label="Next page"
+            >
+              ›
+            </button>
           </div>
         </div>
       ) : (
@@ -538,10 +536,10 @@ export default function VintageScrapbook({
         </div>
       )}
 
-      {/* Centered Single-Page Closed Cover -> Full Two-Page Open Spread */}
+      {/* Centered Single-Page Closed Cover -> Open Book */}
       <div
         ref={stageRef}
-        className={`book-stage ${isMobile ? 'is-notepad-mobile' : 'is-book-desktop'} ${
+        className={`book-stage ${isMobile ? 'is-horizontal-mobile' : 'is-book-desktop'} ${
           isOpen ? 'is-open' : 'is-closed'
         }`}
         onPointerDown={handlePointerDown}
@@ -552,7 +550,7 @@ export default function VintageScrapbook({
           if (dragStartRef.current.active) finishPointerDrag();
         }}
       >
-        {/* Two-Page Spread */}
+        {/* Book Spread (Desktop: 2 pages, Mobile: 1 horizontal page) */}
         <div
           className={`book-spread ${
             flipDirection === 'next'
@@ -566,78 +564,91 @@ export default function VintageScrapbook({
           {/* Paper Curl Overlay During Turn */}
           <div className="page-curl-sheet" aria-hidden="true" />
 
-          {/* Left / Top Page */}
-          <div
-            className={`book-page book-page-left ${
-              isFaculty
-                ? 'layout-faculty-left'
-                : `layout-ob-left-${currentSpread.leftItems.length}`
-            }`}
-          >
-            <header className="page-header">
-              <span className="page-folio">Folio {pageIndex * 2 + 1}</span>
-              <span className="page-era">{currentSpread.yearLabel}</span>
-            </header>
+          {isMobile && currentMobilePage ? (
+            <>
+              <div className="book-spine book-spine--mobile-left" aria-hidden="true" />
+              <div className={`book-page book-page-single ${currentMobilePage.layoutClass}`}>
+                <header className="page-header">
+                  <span className="page-folio">Folio {safeIndex + 1}</span>
+                </header>
 
-            <div className="page-entries">
-              {currentSpread.leftItems.map((person, idx) => (
-                <ScrapbookEntry
-                  key={`${currentSpread.id}-L-${person.id || person.name}-${idx}`}
-                  person={person}
-                  isFaculty={isFaculty}
-                />
-              ))}
-            </div>
+                <div className="page-entries">
+                  {currentMobilePage.items.map((person, idx) => (
+                    <ScrapbookEntry
+                      key={`${currentMobilePage.id}-${person.id || person.name}-${idx}`}
+                      person={person}
+                      isFaculty={isFaculty}
+                    />
+                  ))}
+                </div>
 
-            <footer className="page-footer">
-              <span>
-                {currentSpread.leftFooter ||
-                  (isFaculty ? 'Departmental Leadership' : 'Chairpersons')}
-              </span>
-              <span>
-                {isMobile ? 'Swipe or drag up / down' : 'Swipe or drag left / right'}
-              </span>
-            </footer>
-          </div>
+                <footer className="page-footer">
+                  <span>CSEA</span>
+                  <span>
+                    {safeIndex + 1} / {totalPages} · Swipe ◄ ►
+                  </span>
+                </footer>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Left Page */}
+              <div
+                className={`book-page book-page-left ${
+                  isFaculty
+                    ? 'layout-faculty-left'
+                    : `layout-ob-left-${currentSpread.leftItems.length}`
+                }`}
+              >
+                <header className="page-header">
+                  <span className="page-folio">Folio {pageIndex * 2 + 1}</span>
+                </header>
 
-          {/* Center / Middle Spine Crease */}
-          <div className="book-spine" aria-hidden="true" />
+                <div className="page-entries">
+                  {currentSpread.leftItems.map((person, idx) => (
+                    <ScrapbookEntry
+                      key={`${currentSpread.id}-L-${person.id || person.name}-${idx}`}
+                      person={person}
+                      isFaculty={isFaculty}
+                    />
+                  ))}
+                </div>
 
-          {/* Right / Bottom Page */}
-          <div
-            className={`book-page book-page-right ${
-              isFaculty
-                ? 'layout-faculty-right'
-                : `layout-ob-right-${currentSpread.rightItems.length}`
-            }`}
-          >
-            <header className="page-header">
-              <span className="page-era">{currentSpread.pageSubtitle}</span>
-              <span className="page-folio">Folio {pageIndex * 2 + 2}</span>
-            </header>
+                <footer className="page-footer">
+                  <span>CSEA</span>
+                </footer>
+              </div>
 
-            <div className="page-entries">
-              {currentSpread.rightItems.map((person, idx) => (
-                <ScrapbookEntry
-                  key={`${currentSpread.id}-R-${person.id || person.name}-${idx}`}
-                  person={person}
-                  isFaculty={isFaculty}
-                />
-              ))}
-            </div>
+              {/* Center Spine Crease */}
+              <div className="book-spine" aria-hidden="true" />
 
-            <footer className="page-footer">
-              <span>
-                {currentSpread.rightFooter ||
-                  (isFaculty
-                    ? 'President & Treasurer'
-                    : 'Vice Chairpersons & Secretariat')}
-              </span>
-              <span>
-                {pageIndex + 1} / {spreads.length}
-              </span>
-            </footer>
-          </div>
+              {/* Right Page */}
+              <div
+                className={`book-page book-page-right ${
+                  isFaculty
+                    ? 'layout-faculty-right'
+                    : `layout-ob-right-${currentSpread.rightItems.length}`
+                }`}
+              >
+                <div className="page-entries">
+                  {currentSpread.rightItems.map((person, idx) => (
+                    <ScrapbookEntry
+                      key={`${currentSpread.id}-R-${person.id || person.name}-${idx}`}
+                      person={person}
+                      isFaculty={isFaculty}
+                    />
+                  ))}
+                </div>
+
+                <footer className="page-footer">
+                  <span />
+                  <span>
+                    {pageIndex + 1} / {spreads.length}
+                  </span>
+                </footer>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Single-Page Centered Closed Cover */}
