@@ -273,6 +273,39 @@
   scrollbar-color: rgba(248, 241, 228, 0.55) transparent;
 }
 
+.event-depth-card__actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.event-depth-card__visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border: 1.5px solid var(--vintage-ink);
+  background: var(--vintage-cream);
+  color: var(--vintage-ink);
+  box-shadow: 2px 2px 0 var(--vintage-ink);
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.event-depth-card__visit-btn:hover,
+.event-depth-card__visit-btn:focus-visible {
+  background: #fff;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--vintage-ink);
+  outline: none;
+}
+
 @media (max-width: 700px) {
   .event-depth-carousel {
     height: 620px;

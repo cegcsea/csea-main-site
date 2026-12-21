@@ -288,16 +288,12 @@ const DepthCarousel = ({
     [setFocus]
   );
 
-  // Automatic one-by-one shifting without any scroll trigger
+  // Automatic one-by-one shifting even while hovered or focused
   useEffect(() => {
     reducedRef.current =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!autoplay || reducedRef.current || count < 2) return;
-
-    const root = rootRef.current;
-    let hovered = false;
-    let focused = false;
 
     const stop = () => {
       if (autoTimerRef.current) {
@@ -309,37 +305,14 @@ const DepthCarousel = ({
     const start = () => {
       stop();
       autoTimerRef.current = window.setInterval(() => {
-        if (!hovered && !focused) {
-          navigateBy(1);
-        }
+        navigateBy(1);
       }, Math.max(cfgRef.current.autoplayDelay, 800));
     };
 
-    const onEnter = () => {
-      hovered = true;
-    };
-    const onLeave = () => {
-      hovered = false;
-    };
-    const onFocusIn = () => {
-      focused = true;
-    };
-    const onFocusOut = () => {
-      focused = false;
-    };
-
-    root?.addEventListener('mouseenter', onEnter);
-    root?.addEventListener('mouseleave', onLeave);
-    root?.addEventListener('focusin', onFocusIn);
-    root?.addEventListener('focusout', onFocusOut);
     start();
 
     return () => {
       stop();
-      root?.removeEventListener('mouseenter', onEnter);
-      root?.removeEventListener('mouseleave', onLeave);
-      root?.removeEventListener('focusin', onFocusIn);
-      root?.removeEventListener('focusout', onFocusOut);
     };
   }, [autoplay, autoplayDelay, count, navigateBy]);
 
@@ -419,6 +392,20 @@ const DepthCarousel = ({
                   <h3>{item.title}</h3>
                   {item.subtitle && <small>{item.subtitle}</small>}
                   {item.description && <p>{item.description}</p>}
+                  {item.url && (
+                    <div className="event-depth-card__actions">
+                      <a
+                        className="event-depth-card__visit-btn"
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={e => e.stopPropagation()}
+                        onPointerDown={e => e.stopPropagation()}
+                      >
+                        Visit Site ↗
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
             </article>

@@ -1,4 +1,4 @@
-import { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import team from '../data/team.js';
 import bearers from '../data/bearers.js';
@@ -15,14 +15,69 @@ import './Home.css';
 import VintageTvAbout from '../components/VintageTvAbout.jsx';
 import VintageRotaryPhone from '../components/VintageTelephoneOB.jsx';
 
-const createVisionPage = (text, index) => (
-  <div className="vintage-vision-card">
-    <div className="vintage-vision-inner">
-      <span className="vintage-vision-crest">CSEA · {index + 1}</span>
-      <p className="vintage-vision-text">{text}</p>
+function VisionCard({ text, index }) {
+  const textRef = useRef(null);
+  const [scrollState, setScrollState] = useState({ scrollable: false, progress: 0 });
+
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el) return undefined;
+
+    const update = () => {
+      const maxScroll = el.scrollHeight - el.clientHeight;
+      if (maxScroll <= 2) {
+        setScrollState({ scrollable: false, progress: 0 });
+      } else {
+        setScrollState({
+          scrollable: true,
+          progress: Math.min(1, Math.max(0, el.scrollTop / maxScroll)),
+        });
+      }
+    };
+
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text]);
+
+  const handleScroll = (e) => {
+    const el = e.currentTarget;
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    if (maxScroll <= 2) return;
+    setScrollState({
+      scrollable: true,
+      progress: Math.min(1, Math.max(0, el.scrollTop / maxScroll)),
+    });
+  };
+
+  return (
+    <div className="vintage-vision-card">
+      <div className="vintage-vision-inner">
+        <span className="vintage-vision-crest">CSEA · {index + 1}</span>
+        <div className="vintage-vision-text-wrap">
+          <p
+            ref={textRef}
+            className="vintage-vision-text"
+            onScroll={handleScroll}
+          >
+            {text}
+          </p>
+          {scrollState.scrollable && (
+            <div className="vintage-vision-glow-rail" aria-hidden="true">
+              <span
+                className="vintage-vision-glow-comet"
+                style={{ '--scroll-progress': scrollState.progress }}
+              />
+            </div>
+          )}
+        </div>
+      </div>
     </div>
-  </div>
-);
+  );
+}
+
+const createVisionPage = (text, index) => <VisionCard text={text} index={index} />;
 
 const visionItems = [
   {
@@ -46,11 +101,11 @@ const visionItems = [
 ];
 
 const eventItems = [
-  { image: '/assets/sync_new.png', imageBackground: '#111', alt: 'SYNC symposium logo', title: 'SYNC', subtitle: 'Intra-college symposium', description: 'Sync is an intra-college symposium hosted by the Department of Computer Science. The event identifies and nurtures talent through overnight hackathons, workshops, coding events, creative activities, and opportunities for inter-department collaboration.' },
-  { image: "/assets/abacus'25_logo_black.png", imageBackground: '#fff', alt: 'ABACUS logo', title: 'ABACUS', subtitle: 'Annual technical symposium', description: 'The association’s annual technical symposium brings students from many colleges together for hackathons, workshops, all-night coding events, non-technical competitions, and professional seminars. It gives students a platform to showcase their technical skills and connect with internship opportunities.' },
-  { image: '/assets/reach.png', imageBackground: '#111', alt: 'REACH event artwork', title: 'REACH', subtitle: 'Technical outreach initiative', description: 'As part of ABACUS, CSEA organizes REACH to expand technical exposure and awareness among students across Tamil Nadu. Workshops, technical and non-technical events, and placement sessions create opportunities for learning and collaboration.' },
-  { image: '/assets/hackz.png', imageBackground: '#111', alt: 'HackZ event artwork', title: 'HACKZ', subtitle: '24-hour national-level hackathon', description: 'HackZ brings students together to solve real-world challenges through technology and innovation. Teams progress from an online ideation round to an onsite 24-hour prototyping challenge at CEG, guided by industry professionals and academic experts.' },
-  { image: '/assets/e.jpg', imageBackground: '#111', alt: 'Technology artwork for Freshers’ Day', title: 'FRESHERS’ DAY', subtitle: 'A welcome to new students', description: 'Freshers’ Day welcomes new students to the department with fun and creative activities. It helps juniors and seniors build relationships, learn from one another, and gives new students a friendly start at CEG.' },
+  { image: '/assets/sync_new.png', imageBackground: '#111', alt: 'SYNC symposium logo', title: 'SYNC', subtitle: 'Intra-college symposium', url: 'https://sync.cseaceg.org.in', description: 'Sync is an intra-college symposium hosted by the Department of Computer Science. The event identifies and nurtures talent through overnight hackathons, workshops, coding events, creative activities, and opportunities for inter-department collaboration.' },
+  { image: "/assets/abacus'25_logo_black.png", imageBackground: '#fff', alt: 'ABACUS logo', title: 'ABACUS', subtitle: 'Annual technical symposium', url: 'https://abacus.org.in', description: 'The association’s annual technical symposium brings students from many colleges together for hackathons, workshops, all-night coding events, non-technical competitions, and professional seminars. It gives students a platform to showcase their technical skills and connect with internship opportunities.' },
+  { image: '/assets/reach.png', imageBackground: '#111', alt: 'REACH event artwork', title: 'REACH', subtitle: 'Technical outreach initiative', url: 'https://reach.abacus.org.in', description: 'As part of ABACUS, CSEA organizes REACH to expand technical exposure and awareness among students across Tamil Nadu. Workshops, technical and non-technical events, and placement sessions create opportunities for learning and collaboration.' },
+  { image: '/assets/hackz.png', imageBackground: '#111', alt: 'HackZ event artwork', title: 'HACKZ', subtitle: '24-hour national-level hackathon', url: 'https://hackz.cseaceg.org.in', description: 'HackZ brings students together to solve real-world challenges through technology and innovation. Teams progress from an online ideation round to an onsite 24-hour prototyping challenge at CEG, guided by industry professionals and academic experts.' },
+  { image: '/assets/e.jpg', imageBackground: '#111', alt: 'Technology artwork for Rookie Fest (Freshers’ Day)', title: 'ROOKIE FEST', subtitle: "Freshers' Day", description: 'Freshers’ Day welcomes new students to the department with fun and creative activities. It helps juniors and seniors build relationships, learn from one another, and gives new students a friendly start at CEG.' },
   { image: '/assets/team.jpg', imageBackground: '#111', alt: 'Students collaborating for Alumni Meet', title: 'ALUMNI MEET', subtitle: 'An annual alumni gathering', description: 'The annual Alumni Meet brings department alumni and current students together to share experiences, build connections, and discuss opportunities in industry. Alumni guide students through conversations and collaborative activities.' },
 ];
 
@@ -129,7 +184,7 @@ function Home() {
           blur={0.5}
           duration={700}
           autoplay
-          autoplayDelay={3800}
+          autoplayDelay={5000}
           loop
           showControls
           showIndicators
