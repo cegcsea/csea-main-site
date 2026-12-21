@@ -7,6 +7,7 @@ import {
 } from '../data/formerBearers.js';
 import SectionTitle from '../components/SectionTitle.jsx';
 import VintageScrapbook from '../components/VintageScrapBook.jsx';
+import VintageDropdownStepper from '../components/VintageDropdownStepper.jsx';
 import './FormerTeam.css';
 
 const OB_BOOKS = [
@@ -78,36 +79,29 @@ function FormerTeam() {
         role="group"
         aria-label="Select office bearers tenure book"
       >
-        <span className="vintage-stepper-label">Academic Year</span>
-        <div className="vintage-stepper">
-          <button
-            type="button"
-            className="vintage-stepper-btn"
-            onClick={() => {
-              const idx = OB_BOOKS.findIndex((b) => b.id === activeBook.id);
-              if (idx > 0) setSelectedBookId(OB_BOOKS[idx - 1].id);
-            }}
-            disabled={OB_BOOKS[0].id === activeBook.id}
-            aria-label="Newer office bearers book"
-          >
-            ‹
-          </button>
-          <span className="vintage-stepper-value" aria-live="polite">
-            {activeBook.label}
-          </span>
-          <button
-            type="button"
-            className="vintage-stepper-btn"
-            onClick={() => {
-              const idx = OB_BOOKS.findIndex((b) => b.id === activeBook.id);
-              if (idx < OB_BOOKS.length - 1) setSelectedBookId(OB_BOOKS[idx + 1].id);
-            }}
-            disabled={OB_BOOKS[OB_BOOKS.length - 1].id === activeBook.id}
-            aria-label="Older office bearers book"
-          >
-            ›
-          </button>
-        </div>
+        <VintageDropdownStepper
+          label="Academic Year"
+          options={OB_BOOKS.map((book) => ({
+            value: book.id,
+            label: book.label,
+          }))}
+          activeValue={activeBook.id}
+          activeLabel={activeBook.label}
+          onSelect={(val) => setSelectedBookId(val)}
+          onPrev={() => {
+            const idx = OB_BOOKS.findIndex((b) => b.id === activeBook.id);
+            if (idx > 0) setSelectedBookId(OB_BOOKS[idx - 1].id);
+          }}
+          onNext={() => {
+            const idx = OB_BOOKS.findIndex((b) => b.id === activeBook.id);
+            if (idx < OB_BOOKS.length - 1) setSelectedBookId(OB_BOOKS[idx + 1].id);
+          }}
+          disablePrev={OB_BOOKS[0].id === activeBook.id}
+          disableNext={OB_BOOKS[OB_BOOKS.length - 1].id === activeBook.id}
+          prevAriaLabel="Newer office bearers book"
+          nextAriaLabel="Older office bearers book"
+          selectAriaLabel="Select office bearers academic year"
+        />
       </div>
 
       <VintageScrapbook

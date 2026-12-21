@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import VintageDropdownStepper from './VintageDropdownStepper.jsx';
 import './VintageScrapBook.css';
 
 function parseTenureRange(yearStr = '') {
@@ -274,14 +275,37 @@ export default function VintageScrapbook({
 
   const isMobile = useIsMobileNotepad(860);
   const isFaculty = mode === 'faculty';
+  const isFullTeam = mode === 'fullTeam';
 
   const mobilePages = useMemo(() => {
     const pages = [];
     spreads.forEach((sp) => {
+      const fallbackTab = sp.tabLabel || sp.yearLabel.split('·')[0].trim();
+
+      if (isFaculty) {
+        const combined = [...sp.leftItems, ...sp.rightItems];
+        if (combined.length > 0) {
+          pages.push({
+            id: `${sp.id}-M`,
+            tabLabel: fallbackTab,
+            era: sp.yearLabel,
+            footerLeft: 'Departmental Leadership',
+            layoutClass: 'layout-faculty-mobile',
+            items: combined,
+          });
+        }
+        return;
+      }
+
+      const isExecSpread = isFullTeam && sp.id.startsWith('full-exec-');
       if (sp.leftItems.length > 0) {
         pages.push({
           id: `${sp.id}-L`,
-          tabLabel: sp.tabLabel || sp.yearLabel.split('·')[0].trim(),
+          tabLabel: isExecSpread
+            ? 'Executives'
+            : isFullTeam && sp.leftFooter
+            ? sp.leftFooter
+            : fallbackTab,
           era: sp.yearLabel,
           footerLeft:
             sp.leftFooter || (isFaculty ? 'Departmental Leadership' : 'Chairpersons'),
@@ -294,7 +318,11 @@ export default function VintageScrapbook({
       if (sp.rightItems.length > 0) {
         pages.push({
           id: `${sp.id}-R`,
-          tabLabel: sp.tabLabel || sp.yearLabel.split('·')[0].trim(),
+          tabLabel: isExecSpread
+            ? 'Executives'
+            : isFullTeam && sp.rightFooter
+            ? sp.rightFooter
+            : fallbackTab,
           era: sp.pageSubtitle,
           footerLeft:
             sp.rightFooter ||
@@ -307,7 +335,19 @@ export default function VintageScrapbook({
       }
     });
     return pages;
-  }, [spreads, isFaculty]);
+  }, [spreads, isFaculty, isFullTeam]);
+
+  const mobileFilterOptions = useMemo(() => {
+    const seen = new Set();
+    const opts = [];
+    mobilePages.forEach((p, idx) => {
+      if (!seen.has(p.tabLabel)) {
+        seen.add(p.tabLabel);
+        opts.push({ label: p.tabLabel, pageIdx: idx });
+      }
+    });
+    return opts;
+  }, [mobilePages]);
 
   const totalPages = isMobile ? mobilePages.length : spreads.length;
   const stageRef = useRef(null);
@@ -454,6 +494,8 @@ export default function VintageScrapbook({
   const safeIndex = Math.min(pageIndex, Math.max(0, totalPages - 1));
   const currentSpread = spreads[Math.min(safeIndex, Math.max(0, spreads.length - 1))] || spreads[0];
   const currentMobilePage = mobilePages[safeIndex] || mobilePages[0];
+  const activeMobileFilterIdx =
+    mobileFilterOptions.find((o) => o.label === currentMobilePage?.tabLabel)?.pageIdx ?? 0;
 
   const interactiveTransform = isDragging
     ? `perspective(1500px) rotateY(${(dragDelta * 0.07).toFixed(2)}deg) translateX(${(
@@ -470,32 +512,23 @@ export default function VintageScrapbook({
           role="group"
           aria-label={mode === 'fullTeam' ? 'Filter by domain' : 'Filter by tenure year'}
         >
-          <span className="vintage-stepper-label">
-            {mode === 'fullTeam' ? 'Domain' : 'Tenure Year'}
-          </span>
-          <div className="vintage-stepper">
-            <button
-              type="button"
-              className="vintage-stepper-btn"
-              onClick={() => navigateToIndex(safeIndex - 1)}
-              disabled={safeIndex <= 0}
-              aria-label="Previous page"
-            >
-              ‹
-            </button>
-            <span className="vintage-stepper-value" aria-live="polite">
-              {currentMobilePage?.tabLabel || ''}
-            </span>
-            <button
-              type="button"
-              className="vintage-stepper-btn"
-              onClick={() => navigateToIndex(safeIndex + 1)}
-              disabled={safeIndex >= totalPages - 1}
-              aria-label="Next page"
-            >
-              ›
-            </button>
-          </div>
+          <VintageDropdownStepper
+            label={mode === 'fullTeam' ? 'Domain' : 'Tenure Year'}
+            options={mobileFilterOptions.map((opt) => ({
+              value: opt.pageIdx,
+              label: opt.label,
+            }))}
+            activeValue={activeMobileFilterIdx}
+            activeLabel={currentMobilePage?.tabLabel || ''}
+            onSelect={(val) => navigateToIndex(Number(val))}
+            onPrev={() => navigateToIndex(safeIndex - 1)}
+            onNext={() => navigateToIndex(safeIndex + 1)}
+            disablePrev={safeIndex <= 0}
+            disableNext={safeIndex >= totalPages - 1}
+            prevAriaLabel="Previous page"
+            nextAriaLabel="Next page"
+            selectAriaLabel={mode === 'fullTeam' ? 'Select domain' : 'Select tenure year'}
+          />
         </div>
       ) : (
         <div className="scrapbook-toolbar">

@@ -111,6 +111,116 @@
   cursor: not-allowed;
 }
 
+.vintage-stepper-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.vintage-stepper-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: #481020;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0 1.6rem 0 0.75rem;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.vintage-stepper-trigger:hover,
+.vintage-stepper-trigger.is-open {
+  background: rgba(123, 30, 58, 0.08);
+}
+
+.vintage-stepper-trigger:focus-visible {
+  outline: 2px solid #7b1e3a;
+  outline-offset: -2px;
+}
+
+.vintage-stepper-trigger-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vintage-stepper-caret {
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 0.85rem;
+  color: #7b1e3a;
+  transition: transform 160ms ease;
+}
+
+.vintage-stepper-trigger.is-open .vintage-stepper-caret {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.vintage-stepper-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  margin: 0;
+  padding: 0.3rem 0;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #efe6d5;
+  border: 2px solid #5a1529;
+  box-shadow: 4px 6px 0 rgba(48, 14, 21, 0.28);
+}
+
+.vintage-stepper-menu li + li {
+  border-top: 1px dashed rgba(100, 50, 46, 0.22);
+}
+
+.vintage-stepper-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.62rem 0.9rem;
+  border: none;
+  background: transparent;
+  color: #481020;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.vintage-stepper-option:hover,
+.vintage-stepper-option:focus-visible {
+  background: rgba(123, 30, 58, 0.12);
+  outline: none;
+}
+
+.vintage-stepper-option.is-selected {
+  background: #7b1e3a;
+  color: #efe6d5;
+  font-weight: 700;
+}
+
 .vintage-stepper-value {
   min-height: 44px;
   display: flex;

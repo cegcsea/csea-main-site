@@ -226,7 +226,7 @@ export const formerObs2025_26 = [
   {
     id: 29,
     name: "Ahalya V S",
-    designation: "Quality Assurance and Control",
+    designation: "QAC",
     year: "2025 - 26",
     linkedin: "https://www.linkedin.com/in/vs-ahalya",
     imgUrl: "/Team 2025-2026/Ahalya_.jpg",
@@ -477,7 +477,7 @@ export const formerObs2024_25 = [
   {
     id: 29,
     name: "Puvis K",
-    designation: "Quality Assurance and Control",
+    designation: "QAC",
     year: "2024 - 25",
     linkedin: "https://www.linkedin.com/in/puvis/",
     imgUrl: "/Team 2024-2025/Puvis.JPG",

@@ -339,7 +339,7 @@ export default function CEGBlueprintBg({
         max-width: none !important;
         height: auto !important;
         margin-left: -6%;
-        margin-top: clamp(52px, 7.5vh, 78px);
+        margin-top: clamp(30px, 4.5vh, 52px);
       }
 
       .ceg-blueprint-svg.ceg-blueprint-svg--centered {
